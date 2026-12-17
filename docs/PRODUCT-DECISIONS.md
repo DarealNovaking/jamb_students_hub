@@ -12,10 +12,20 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 ## Confirmed feature decisions
 
 - **Course & Institution Matcher:** Option C was selected. Support both searching by a preferred course and exploring matching courses/institutions from score and UTME subjects.
-- **Admission Chances Calculator:** included.
+- **Admission Chances Calculator:** included. Use a staged, evidence-led approach (see below).
 - **O'Level Checker:** included.
 - **Subject Combination Checker:** included.
 - **Admission News:** included as a small, curated section.
+
+## Admission Chances Calculator — scope decision
+
+- The calculator should begin as a reliable admission assessment tool, not attempt comprehensive admission prediction from day one.
+- Initial capability should focus on verified eligibility checks and aggregate calculations where the institution publishes a verifiable formula.
+- Historical admission competitiveness comparisons may be added where credible, relevant and dated data is available.
+- The feature should expand gradually as reliable data becomes available; missing historical data must not block useful verified eligibility and aggregate assessments.
+- Do not manufacture admission probabilities, rankings or confidence levels from insufficient evidence.
+- Clearly distinguish verified eligibility, calculated aggregates and historical competitiveness context. Never imply that any of these guarantees admission.
+- The calculator may use the shared O'Level and UTME requirements data; the standalone O'Level Checker remains an independently useful feature.
 
 ## Confirmed exclusions
 
@@ -66,3 +76,4 @@ These are not decisions yet and must not be treated as settled:
 ## Change log
 
 - 2026-12-17 — Initial repository documentation created from the decisions established during product refinement.
+- 2026-12-17 — Confirmed a staged approach for the Admission Chances Calculator: start with verified eligibility and published aggregate formulas; add historical competitiveness assessment only when credible data is available.
