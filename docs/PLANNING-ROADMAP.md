@@ -2,7 +2,7 @@
 
 The project is intentionally being planned before implementation. Work through these stages in order.
 
-## Stage 1 — Functional blueprint (current next step)
+## Stage 1 — Functional blueprint (current)
 
 Define each of the five core tools in practical terms:
 - Candidate inputs.
@@ -12,7 +12,11 @@ Define each of the five core tools in practical terms:
 - Results shown to the candidate.
 - Explanations, warnings and edge cases.
 
-Start with the Course & Institution Matcher. Its two supported workflows are already agreed; do not reopen that choice unless the project owner asks.
+The Course & Institution Matcher has been worked through as the first feature. Its two supported workflows are agreed:
+- Search using a preferred course, JAMB score and four UTME subjects.
+- Explore possible courses and institutions using JAMB score and four UTME subjects, without choosing a course first.
+
+The next feature being defined is the Admission Chances Calculator. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
 
 ## Stage 2 — Data requirements and governance
 
@@ -63,6 +67,6 @@ Testing should cover:
 
 ## Current checkpoint
 
-**Completed:** Initial concept scope and major product boundaries recorded.  
-**Next:** Build the functional blueprint, beginning with Course & Institution Matcher.  
+**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed.  
+**In progress:** Functional blueprint for the Admission Chances Calculator.  
 **Not started:** Hosting/deployment selection and application development.
