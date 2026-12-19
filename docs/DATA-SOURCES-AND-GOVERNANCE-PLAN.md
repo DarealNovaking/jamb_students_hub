@@ -190,9 +190,22 @@ Coverage should expand based on verified records, not on a headline number of in
 - JAMB has stated that there is no uniform national UTME cut-off for all institutions; institutions set their own requirements. JAMB also explains that aggregate rankings may combine UTME, Post-UTME/Post-A'Level and O'Level components.
 - Official institution notices demonstrate material differences in formulas. For example, University of Ilorin's 2026/2027 notice describes UTME/A'Level, Post-UTME and O'Level components; KWASU's 2026/2027 notice describes UTME and relevant O'Level grades; FUSTECH's published guidelines describe a UTME/O'Level screening calculation.
 - These examples are evidence that formulas differ, not reusable templates for other institutions. Each institution's current notice must be collected and interpreted separately.
-- FUTA's 2026/2027 notice calls its exercise a “Post-UTME screening exercise” and specifies eligibility and registration conditions, but the notice located in this research does not publish an aggregate formula or state enough to establish a separate Post-UTME test score. This is a useful example: do not infer a calculator formula from the label “Post-UTME screening”. Until an official formula and actual scoring method are located, FUTA's aggregate calculation must remain unavailable. Source: https://futa.edu.ng/news/1399-extension-of-registration-for-screening-exercise-for-utme-and-direct-entry-candidates-for-the-2026-2027-undergraduate-admissions
+- FUTA's 2026/2027 notice calls its exercise a “Post-UTME screening exercise” and specifies eligibility and registration conditions, but the notice located in this research does not publish an aggregate formula or establish the scoring components. Do not infer a formula from the label “Post-UTME screening”. Until the official formula and actual scoring method are located, FUTA's aggregate calculation must remain unavailable. Source: https://futa.edu.ng/news/1399-extension-of-registration-for-screening-exercise-for-utme-and-direct-entry-candidates-for-the-2026-2027-undergraduate-admissions
+- UNILAG's 2026/2027 notice confirms an online Post-UTME screening exercise and eligibility conditions. A separate official Admission Office page lists a 50% JAMB, 20% O'Level and 30% Post-UTME modality for 2025/2026. That older formula must not be carried into 2026/2027 without a current-cycle confirmation. Sources: https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/ and https://counselling.unilag.edu.ng/notices.html
 
-## 10. Open Stage 2 work
+## 10. Representative formula cases for designing and testing the engine
+
+These are research cases to validate that the data model can represent different methods. They are not blanket approvals to publish live calculators until each current formula and all course-level details are verified.
+
+- **Hybrid JAMB + Post-UTME + O'Level:** University of Ilorin 2026/2027 notice explicitly states 50% UTME/A'Level, 30% Post-UTME screening and 20% for five relevant O'Level grades.
+- **Credential-screening aggregate:** KWASU 2026/2027 notice states 70% UTME/DE and 30% for five relevant O'Level grades, with a one-sitting exception for MBBS.
+- **Grade-point credential screening:** FUSTECH 2026/2027 guidelines describe 70% UTME and 30% from five relevant O'Level subjects, with an explicit grade-point mapping and one-sitting rule.
+- **Post-UTME test method with cycle-specific formula caution:** UNILAG's current 2026/2027 notice confirms an online Post-UTME screening exercise. Its Admission Office page currently surfaced a 2025/2026 50/20/30 modality; that previous-cycle formula is not valid for 2026/2027 unless a current notice confirms it.
+- **Ambiguous method / formula not located:** FUTA's 2026/2027 notice uses the phrase “Post-UTME screening exercise” but the located notice does not specify the aggregate formula or components. The calculator must show formula unavailable until official scoring details are confirmed.
+
+These cases provide coverage for hybrid, screening, grade-point and Post-UTME workflows, plus the critical “do not calculate when unknown” state.
+
+## 11. Open Stage 2 work
 
 - Determine the exact source hierarchy for difficult cases where JAMB IBASS and an institution notice differ.
 - Build the initial institution/course catalogue and decide the pilot coverage.
