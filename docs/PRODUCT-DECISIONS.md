@@ -135,3 +135,11 @@ These are not decisions yet and must not be treated as settled:
 - Live calculator activation requires a complete current-cycle formula and verified programme-level inputs. If not complete, show formula unavailable/incomplete and do not calculate.
 - Detailed schema: `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. Updated source/conflict and maintenance plan: `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`.
 - Stage 2 remains in progress. Do not begin UX planning until at least one candidate launch programme's full current-cycle data is verified and the practical update rhythm is documented.
+
+
+## Data maintenance cadence and pilot guardrails — 2026-12-19
+
+- Owner review rhythm: monthly official-source sweep outside active admission periods; one or two checks weekly for pilot institutions during active screening periods; weekly review of published time-sensitive Admission Updates; immediate recheck when an official correction/extension/withdrawal is reported.
+- A passed deadline does not automatically mean a notice is expired; check whether an official extension or replacement exists.
+- FUSTECH Epe is a useful formula and programme-requirement schema test case, but its undergraduate portal currently displays no active 2026/2027 session. Do not treat it as a live current-cycle calculator launch until an active applicable cycle is confirmed.
+- No institution is yet approved as a live calculator launch candidate solely from the research examples. A live calculator requires a complete current-cycle formula, verified programme-specific scored subjects and eligibility rules, and a reproducible test calculation.
