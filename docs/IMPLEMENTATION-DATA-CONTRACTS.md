@@ -1,0 +1,112 @@
+# Implementation Data Contracts
+
+These contracts define the JSON stored in `admission_rules.rule_data` and `aggregate_formula_components.configuration`. They are deliberately explicit so the public tools and the admin dashboard use one shared data model.
+
+## General publication rules
+
+- A public tool may use only records where both `is_verified = 1` and `is_published = 1`.
+- Each rule must reference a source record with an official source URL and a checked date.
+- Candidate-facing tools automatically use the latest applicable published cycle. Candidates never select the cycle.
+- A missing, incomplete, or unsupported rule must produce an unavailable state, never an inferred result.
+- Store cycle values in a consistent sortable format such as `2026/2027`.
+- Do not store candidate scores or grades in D1.
+
+## UTME rule (`rule_type = utme`)
+
+```json
+{
+  "min_utme_score": 180,
+  "required_subjects": [
+    "English Language",
+    "Physics",
+    "Chemistry",
+    "Biology"
+  ],
+  "alternative_subject_groups": []
+}
+```
+
+- `required_subjects` contains subjects that must all be present in the candidate's four UTME subjects.
+- Each `alternative_subject_groups` entry is a group where at least one listed subject must be selected.
+- Use canonical subject names. The search API normalizes common aliases such as Use of English and English Language.
+- The minimum UTME score is an eligibility threshold, not an aggregate score component unless the institution's published formula explicitly says so.
+
+## O'Level rule (`rule_type = olevel`)
+
+```json
+{
+  "required_credits": [
+    "English Language",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology"
+  ],
+  "minimum_grade": "C6",
+  "max_sittings": 2,
+  "accepted_exam_bodies": ["WAEC", "NECO", "NABTEB"],
+  "allow_combined_bodies": true
+}
+```
+
+- `required_credits` lists the subjects required for the programme.
+- `minimum_grade`, accepted examination bodies, sitting limit and combination rules must reflect the cited programme/cycle source.
+- Do not infer that two sittings or cross-body combinations are accepted from general practice.
+
+## Aggregate rule (`rule_type = aggregate`)
+
+The aggregate rule is a source-backed publication gate. Its component rows live in `aggregate_formula_components`.
+
+### UTME normalized component
+
+```json
+{
+  "kind": "utme_normalized",
+  "max_score": 400
+}
+```
+
+### Post-UTME normalized component
+
+```json
+{
+  "kind": "post_utme_normalized",
+  "max_score": 100
+}
+```
+
+### O'Level grade-points component
+
+```json
+{
+  "kind": "olevel_grade_points",
+  "subject_keys": [
+    "English Language",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Biology"
+  ],
+  "grade_points": {
+    "A1": 8,
+    "B2": 7,
+    "B3": 6,
+    "C4": 5,
+    "C5": 4,
+    "C6": 3
+  },
+  "max_points": 40
+}
+```
+
+Each component row separately stores `component_key`, `label`, `weight` and `sort_order`. Weights must total exactly 100 (tolerance 0.01). The calculation engine retains full precision internally and rounds only the displayed final result to two decimal places.
+
+The first supported calculation types are normalized UTME, normalized Post-UTME and O'Level grade-points. If an institution publishes a different scoring method (for example, bonuses, sitting penalties, best-of-two rules, subject-specific scales or another transformation), do not approximate it with these types. Keep the programme's aggregate unavailable until that exact method is implemented and tested.
+
+## Admission update fields
+
+Admission update records must include a factual summary, issuer, category, original source URL, publication date, applicable cycle where relevant, last-checked date and status. Only `current` and `updated` notices are returned by the public feed. Expired and withdrawn notices remain in the database for editorial history but are not shown as current items.
+
+## Formula regression fixture
+
+The regression test includes the official FUHSI Biochemistry example values as an engine test fixture only. It does not insert a live admission rule or publish the programme formula to candidates. The FUHSI pilot remains pending the separate IBASS cross-check and owner source review.
