@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { findProgrammes, getProgrammeRequirements, type ProgrammeOption, type PublishedRequirement } from "../lib/requirements";
 
 function parseRule(value: string): Record<string, unknown> {
@@ -86,7 +86,7 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   </div>;
 }
 
-export default function RequirementsChecker({ subjects, onSubjectsChange, olevelGrades, onOlevelGradesChange }: { subjects: string[]; onSubjectsChange: (next: string[]) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (next: Record<string,string>) => void }) {
+export default function RequirementsChecker({ initialProgramme, subjects, onSubjectsChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; subjects: string[]; onSubjectsChange: (next: string[]) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (next: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
@@ -94,6 +94,12 @@ export default function RequirementsChecker({ subjects, onSubjectsChange, olevel
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+
+  useEffect(() => {
+    if (!initialProgramme) return;
+    setSelected(initialProgramme); setProgrammes([initialProgramme]); setLoading(true); setError("");
+    getProgrammeRequirements(initialProgramme.id).then(setRules).catch(e => setError(e instanceof Error ? e.message : "Requirements are unavailable.")).finally(() => setLoading(false));
+  }, [initialProgramme]);
 
   const search = async () => {
     setLoading(true); setError(""); setSelected(null); setRules([]); setSearched(true);
