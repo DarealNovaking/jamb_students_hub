@@ -6,7 +6,7 @@ const initial = () => ({
   institutionName: "", institutionType: "Federal", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "",
   sourceTitle: "", sourceUrl: "", cycle: "2026/2027", checkedAt: today(),
-  minScore: "", utmeSubjects: "", olevelSubjects: "", minimumGrade: "C6",
+  minScore: "", utmeSubjects: "", alternativeSubjects: "", alternativeSubjectCount: "1", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
 });
@@ -51,6 +51,8 @@ export default function ProgrammeDataEditor() {
         checkedAt: String(payload.rules[0]?.checked_at ?? today()),
         minScore: utme ? String(utme.min_utme_score ?? "") : "",
         utmeSubjects: utme && Array.isArray(utme.required_subjects) ? (utme.required_subjects as string[]).join(", ") : "",
+        alternativeSubjects: utme && Array.isArray(utme.alternative_subject_groups) && utme.alternative_subject_groups.length ? (Array.isArray(utme.alternative_subject_groups[0]) ? utme.alternative_subject_groups[0] as string[] : (utme.alternative_subject_groups[0] as {subjects?:string[]}).subjects ?? []).join(", ") : "",
+        alternativeSubjectCount: utme && Array.isArray(utme.alternative_subject_groups) && utme.alternative_subject_groups.length && !Array.isArray(utme.alternative_subject_groups[0]) ? String((utme.alternative_subject_groups[0] as {minimum?:number}).minimum ?? 1) : "1",
         olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
         minimumGrade: String(olevel?.minimum_grade ?? "C6"),
         maxSittings: String(olevel?.max_sittings ?? "2"),
@@ -82,7 +84,7 @@ export default function ProgrammeDataEditor() {
       if (form.minScore.trim() || form.utmeSubjects.trim()) {
         const required_subjects = split(form.utmeSubjects);
         if (!form.minScore.trim() || !required_subjects.length) throw new Error("Complete both the minimum UTME score and required UTME subjects.");
-        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups: [] } });
+        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups: split(form.alternativeSubjects).length ? [{ subjects: split(form.alternativeSubjects), minimum: Number(form.alternativeSubjectCount) }] : [] } });
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
@@ -146,6 +148,8 @@ export default function ProgrammeDataEditor() {
       <div className="admin-fields-two">
         <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
+        <label>Alternative subjects <span className="muted">Comma-separated; optional</span><input value={form.alternativeSubjects} onChange={e => change("alternativeSubjects",e.target.value)} placeholder="Government, History, Economics, Geography" /></label>
+        {form.alternativeSubjects.trim() && <label>How many must the candidate choose from this group?<select value={form.alternativeSubjectCount} onChange={e => change("alternativeSubjectCount",e.target.value)}>{[1,2,3].map(n => <option key={n} value={String(n)}>{n}</option>)}</select></label>}
       </div>
     </div>
     <div className="data-rule-section">
