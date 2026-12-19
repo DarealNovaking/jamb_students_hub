@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker and Subject Combination Checker approved; remaining sections pending owner review**
+> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker and Admission News approved; remaining sections pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -249,6 +249,8 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - Keep this checker useful as a standalone tool; it should not require the candidate to use the Matcher first.
 
 ## 6. Admission News
+
+**Review status: APPROVED (2026-12-19).** The owner approved the complete Admission News blueprint. The owner is in charge of this section's editorial direction and oversight, including ensuring announcements are verified, accurately summarized, sourced and kept up to date. The agreed scope is a small curated news section, not a separate heavy news portal.
 
 **Purpose:** Provide a small, curated stream of useful and verified admission updates without becoming a large news portal.
 
