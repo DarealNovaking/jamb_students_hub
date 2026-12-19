@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { findProgrammes, type ProgrammeOption } from "../lib/requirements";
 import { calculatePublishedAggregate, getAggregateFormula, type AggregateCalculationResponse, type PublishedAggregateFormula } from "../lib/aggregate-api";
 
-export default function AggregateCalculator({ utmeScore, onUtmeScoreChange, postUtmeScore, onPostUtmeScoreChange, olevelGrades, onOlevelGradesChange }: { utmeScore: string; onUtmeScoreChange: (value: string) => void; postUtmeScore: string; onPostUtmeScoreChange: (value: string) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (value: Record<string,string>) => void }) {
+export default function AggregateCalculator({ initialProgramme, utmeScore, onUtmeScoreChange, postUtmeScore, onPostUtmeScoreChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; utmeScore: string; onUtmeScoreChange: (value: string) => void; postUtmeScore: string; onPostUtmeScoreChange: (value: string) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (value: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
@@ -10,6 +10,12 @@ export default function AggregateCalculator({ utmeScore, onUtmeScoreChange, post
   const [result, setResult] = useState<AggregateCalculationResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!initialProgramme) return;
+    setSelected(initialProgramme); setFormula(null); setResult(null); setError(""); setLoading(true);
+    getAggregateFormula(initialProgramme.id).then(setFormula).catch(e => setError(e instanceof Error ? e.message : "A verified formula is not available.")).finally(() => setLoading(false));
+  }, [initialProgramme]);
 
   const search = async () => {
     setLoading(true); setError(""); setProgrammes([]); setSelected(null); setFormula(null); setResult(null);
