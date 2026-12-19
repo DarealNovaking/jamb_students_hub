@@ -300,7 +300,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 
 ## 7. Shared data and requirements records
 
-**Principle already agreed:** maintain one central set of institution, course and requirements data that the relevant tools reuse.
+**Review status: APPROVED WITH SIMPLIFICATION (2026-12-19).** The owner approved the central database approach: one shared set of institution, course and admission-requirement records reused by the relevant tools. The proposed multi-level data-quality status system and elaborate verification workflow were rejected as unnecessary. The owner will personally verify information before adding or changing it. Keep record-keeping practical and lightweight, retaining the source and applicable year/session where relevant.
 
 ### Proposed record groups
 
