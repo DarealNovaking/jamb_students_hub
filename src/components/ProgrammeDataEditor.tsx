@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 const split = (value: string) => value.split(",").map(item => item.trim()).filter(Boolean);
 const today = () => new Date().toISOString().slice(0,10);
@@ -13,10 +13,67 @@ const initial = () => ({
 
 export default function ProgrammeDataEditor() {
   const [form, setForm] = useState(initial);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [records, setRecords] = useState<{id:string;programme:string;institution:string;state:string|null;is_published:number}[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const change = (key: keyof ReturnType<typeof initial>, value: string | boolean) => setForm(current => ({ ...current, [key]: value }));
+  const loadRecords = async () => {
+    const response = await fetch("/api/admin/programmes");
+    if (!response.ok) throw new Error("Unable to load programme records.");
+    const payload = await response.json() as { data: typeof records };
+    setRecords(payload.data);
+  };
+  useEffect(() => { void loadRecords().catch(e => setError(e instanceof Error ? e.message : "Unable to load programme records.")); }, []);
+  const editRecord = async (id: string) => {
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const response = await fetch(`/api/admin/programme-records/${encodeURIComponent(id)}`);
+      const payload = await response.json() as { institution: Record<string, unknown>; programme: Record<string, unknown>; source: Record<string, unknown> | null; cycle: string | null; rules: Record<string, unknown>[]; error?: string };
+      if (!response.ok) throw new Error(payload.error ?? "Unable to load programme record.");
+      const utme = payload.rules.find(rule => rule.rule_type === "utme")?.rule_data as Record<string, unknown> | undefined;
+      const olevel = payload.rules.find(rule => rule.rule_type === "olevel")?.rule_data as Record<string, unknown> | undefined;
+      const aggregate = payload.rules.find(rule => rule.rule_type === "aggregate")?.components as unknown[] | undefined;
+      const source = payload.source ?? {};
+      setForm({
+        institutionName: String(payload.institution.name ?? ""),
+        institutionType: String(payload.institution.institution_type ?? "Federal"),
+        state: String(payload.institution.state ?? ""),
+        website: String(payload.institution.official_website ?? ""),
+        programmeName: String(payload.programme.name ?? ""),
+        aliases: Array.isArray(payload.programme.aliases) ? (payload.programme.aliases as string[]).join(", ") : "",
+        faculty: String(payload.programme.faculty ?? ""),
+        department: String(payload.programme.department ?? ""),
+        sourceTitle: String(source.title ?? ""),
+        sourceUrl: String(source.url ?? ""),
+        cycle: payload.cycle ?? "",
+        checkedAt: String(payload.rules[0]?.checked_at ?? today()),
+        minScore: utme ? String(utme.min_utme_score ?? "") : "",
+        utmeSubjects: utme && Array.isArray(utme.required_subjects) ? (utme.required_subjects as string[]).join(", ") : "",
+        olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
+        minimumGrade: String(olevel?.minimum_grade ?? "C6"),
+        maxSittings: String(olevel?.max_sittings ?? "2"),
+        examBodies: olevel && Array.isArray(olevel.accepted_exam_bodies) ? (olevel.accepted_exam_bodies as string[]).join(", ") : "WAEC, NECO, NABTEB",
+        allowCombined: olevel?.allow_combined_bodies === true,
+        aggregateComponents: aggregate ? JSON.stringify(aggregate, null, 2) : "",
+        publish: payload.programme.is_published === 1
+      });
+      setEditingId(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) { setError(e instanceof Error ? e.message : "Unable to load programme record."); }
+    finally { setBusy(false); }
+  };
+  const archiveRecord = async (id: string) => {
+    if (!window.confirm("Archive this programme? It will disappear from public searches but its records will be retained.")) return;
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const response = await fetch(`/api/admin/programme-records/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Unable to archive this programme.");
+      await loadRecords(); setMessage("Programme archived."); if (editingId === id) { setEditingId(null); setForm(initial()); }
+    } catch (e) { setError(e instanceof Error ? e.message : "Unable to archive programme."); }
+    finally { setBusy(false); }
+  };
 
   const save = async (event: FormEvent) => {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
@@ -39,8 +96,8 @@ export default function ProgrammeDataEditor() {
       }
       if (!rules.length) throw new Error("Add at least one UTME, O'Level or aggregate rule.");
       if (form.minScore.trim() && (!Number.isInteger(Number(form.minScore)) || Number(form.minScore) < 0 || Number(form.minScore) > 400)) throw new Error("Minimum UTME score must be between 0 and 400.");
-      const response = await fetch("/api/admin/programme-records", {
-        method: "POST", headers: { "content-type": "application/json" },
+      const response = await fetch(editingId ? `/api/admin/programme-records/${encodeURIComponent(editingId)}` : "/api/admin/programme-records", {
+        method: editingId ? "PUT" : "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({
           institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
           programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, entry_mode: "UTME" },
@@ -50,14 +107,15 @@ export default function ProgrammeDataEditor() {
       });
       const payload = await response.json() as { error?: string; programmeId?: string };
       if (!response.ok) throw new Error(payload.error ?? "Unable to save this programme record.");
+      await loadRecords();
       setMessage(form.publish ? "Programme and verified rules saved and published." : "Programme and verified rules saved as drafts. Publish only after checking the source and details.");
-      setForm(initial());
+      setForm(initial()); setEditingId(null);
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to save this programme record."); }
     finally { setBusy(false); }
   };
 
-  return <form className="form-panel programme-data-editor" onSubmit={save}>
-    <div className="admin-form-title"><h3>Add institution and programme data</h3><span>Source-backed records</span></div>
+  return <div className="programme-editor-wrap"><form className="form-panel programme-data-editor" onSubmit={save}>
+    <div className="admin-form-title"><h3>{editingId ? "Edit institution and programme data" : "Add institution and programme data"}</h3>{editingId && <button type="button" className="text-btn" onClick={() => { setEditingId(null); setForm(initial()); }}>Cancel edit</button>}</div>
     <p className="muted">Enter details from an official admission source. The system records you as the verifier; publication is a separate choice.</p>
     <div className="admin-fields-two">
       <label>Institution name<input required value={form.institutionName} onChange={e => change("institutionName",e.target.value)} /></label>
@@ -106,8 +164,8 @@ export default function ProgrammeDataEditor() {
       <p className="muted">Weights must total 100%. Only supported, source-confirmed formula methods can be published.</p>
     </div>
     <label className="publish-toggle"><input type="checkbox" checked={form.publish} onChange={e => change("publish",e.target.checked)} /> Publish these records immediately after saving</label>
-    <button className="primary-btn" disabled={busy}>{busy ? "Saving records…" : "Save programme data"} <span>→</span></button>
+    <button className="primary-btn" disabled={busy}>{busy ? "Saving records…" : editingId ? "Save programme changes" : "Save programme data"} <span>→</span></button>
     {message && <p className="check-pass">{message}</p>}
     {error && <p className="error-message" role="alert">{error}</p>}
-  </form>;
+  </form><section className="programme-record-list"><div className="admin-form-title"><h3>Existing programme records</h3><span>{records.length} records</span></div>{records.map(record => <article className="admin-notice" key={record.id}><div><strong>{record.programme}</strong><small>{record.institution}{record.state ? `, ${record.state}` : ""} · {record.is_published ? "Published" : "Draft"}</small></div><div className="admin-notice-actions"><button type="button" disabled={busy} onClick={() => void editRecord(record.id)}>Edit</button><button type="button" disabled={busy} onClick={() => void archiveRecord(record.id)}>Archive</button></div></article>)}</section></div>;
 }
