@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 import RequirementsChecker from "./components/RequirementsChecker";
+import AggregateCalculator from "./components/AggregateCalculator";
 
 type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
 
@@ -113,7 +114,7 @@ export default function App() {
             <p className="muted small">A match only confirms the published UTME score and subject rules in our catalogue. It is not an admission offer or guarantee.</p>
           </div>}
         </div>}
-        {active === "aggregate" && <div className="notice-panel"><span className="notice-icon">◎</span><h2>Accurate calculations, not assumptions.</h2><p>Choose an institution and programme to calculate its actual published aggregate. We will only show a result when the complete formula for the applicable admission cycle has been verified.</p><span className="status-label">Verified programme data is being prepared</span></div>}
+        {active === "aggregate" && <AggregateCalculator />}
         {active === "requirements" && <RequirementsChecker />}
         {active === "updates" && <div className="notice-panel"><span className="notice-icon">◷</span><h2>Official information. Clear dates.</h2><p>Admission notices will appear here with their original source, publication date, applicable cycle and last-checked date. We won't present rumours as confirmed updates.</p><span className="status-label">Updates feed is being connected</span></div>}
       </section>}
