@@ -11,24 +11,24 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 
 ## Confirmed feature decisions
 
-- **Course & Institution Matcher:** Option C was selected. Support both searching by a preferred course and exploring matching courses/institutions from score and UTME subjects.
-- **Admission Chances Calculator:** included. Use a staged, evidence-led approach (see below).
-- **O'Level Checker:** included.
-- **Subject Combination Checker:** included.
+- **Admission Finder:** Option C was selected. Support both searching by a preferred course and exploring matching courses/institutions from score and UTME subjects.
+- **Aggregate Calculator:** included. Use a staged, evidence-led approach (see below).
+- **Requirements Checker (O'Level):** included.
+- **Requirements Checker (UTME subject combination):** included.
 - **Admission News:** included as a small, curated section. The owner is responsible for its editorial direction and oversight, including verification, accurate summaries, source links and keeping time-sensitive updates current.
 
-## Admission Chances Calculator — scope decision
+## Aggregate Calculator — scope decision
 
-- The calculator should begin as a reliable admission assessment tool, not attempt comprehensive admission prediction from day one.
-- Initial capability should focus on verified eligibility checks and aggregate calculations where the institution publishes a verifiable formula.
-- Historical admission competitiveness comparisons may be added where credible, relevant and dated data is available.
-- The feature should expand gradually as reliable data becomes available; missing historical data must not block useful verified eligibility and aggregate assessments.
-- Do not manufacture admission probabilities, rankings or confidence levels from insufficient evidence.
-- Clearly distinguish verified eligibility, calculated aggregates and historical competitiveness context. Never imply that any of these guarantees admission.
-- The calculator may use the shared O'Level and UTME requirements data; the standalone O'Level Checker remains an independently useful feature.
-- The owner approved the proposed Admission Chances Calculator functional blueprint on 2026-12-19, including its inputs, staged processing, result categories/details and safeguards.
-- The owner approved the O'Level Checker functional blueprint on 2026-12-19, including both proposed checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject entry, validation, outputs and safeguards.
-- The owner approved the Subject Combination Checker functional blueprint on 2026-12-19. It must consider both JAMB's general subject-combination guidance and the selected institution's officially published requirements. Institution-specific requirements may differ, but the checker must not assume that every institution differs or that all institutions are identical. If institution-specific information cannot be verified, any general guidance must be clearly labelled as general and not institution-confirmed.
+- The Aggregate Calculator calculates institution-specific admission aggregates using the selected institution's actual, current and verified formula. It is not an admission-probability predictor.
+- For screening-based institutions, collect JAMB score and the relevant UTME/O'Level information required by that institution's method. For Post-UTME institutions, collect JAMB score, Post-UTME score and any other components required by that institution's formula.
+- Do not introduce generic admission probability estimates. Eligibility requirements must be distinguished from aggregate components.
+- Each institution's formula and required inputs must be maintained separately. If the applicable formula cannot be verified, do not calculate or invent an aggregate.
+- Do not manufacture formulas, weights, component values or aggregate scores.
+- Clearly distinguish eligibility checks from aggregate calculations. A calculated aggregate is not an admission guarantee.
+- The calculator may use the shared O'Level and UTME requirements data; the standalone Requirements Checker (O'Level) remains an independently useful feature.
+- The Aggregate Calculator supersedes the previously proposed Admission Chances Calculator. It uses institution-specific screening or Post-UTME formulas and requests only the inputs required by the selected institution.
+- The owner approved the Requirements Checker O'Level function on 2026-12-19, including both proposed checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject entry, validation, outputs and safeguards.
+- The owner approved the Requirements Checker UTME subject-combination function on 2026-12-19. It must consider both JAMB's general subject-combination guidance and the selected institution's officially published requirements. Institution-specific requirements may differ, but the checker must not assume that every institution differs or that all institutions are identical. If institution-specific information cannot be verified, any general guidance must be clearly labelled as general and not institution-confirmed.
 - The owner approved the Admission News blueprint on 2026-12-19. It will be a small curated section, not a separate news portal. The owner is in charge of its editorial direction and oversight; announcements must be verified, accurately summarized, linked to their original sources and monitored for changes or expired deadlines.
 
 ## Confirmed exclusions
@@ -88,13 +88,23 @@ These are not decisions yet and must not be treated as settled:
 ## Change log
 
 - 2026-12-17 — Initial repository documentation created from the decisions established during product refinement.
-- 2026-12-17 — Confirmed a staged approach for the Admission Chances Calculator: start with verified eligibility and published aggregate formulas; add historical competitiveness assessment only when credible data is available.
+- 2026-12-17 — Confirmed a staged approach for the Aggregate Calculator: start with verified eligibility and published aggregate formulas; add historical competitiveness assessment only when credible data is available.
 
-- 2026-12-19 — Approved the Admission Chances Calculator functional blueprint. Confirmed no candidate-facing admission-session selection, no user accounts/profiles, and WhatsApp channel gating for selected features/resources.
-- 2026-12-19 — Approved the O'Level Checker functional blueprint in full.
-- 2026-12-19 — Approved the Subject Combination Checker functional blueprint, including cross-checking JAMB guidance against institution-specific official requirements and clearly labelling unverified institution-specific information.
+- 2026-12-19 — Approved the Aggregate Calculator functional blueprint. Confirmed no candidate-facing admission-session selection, no user accounts/profiles, and WhatsApp channel gating for selected features/resources.
+- 2026-12-19 — Approved the Requirements Checker (O'Level) functional blueprint in full.
+- 2026-12-19 — Approved the Requirements Checker (UTME subject combination) functional blueprint, including cross-checking JAMB guidance against institution-specific official requirements and clearly labelling unverified institution-specific information.
 - 2026-12-19 — Approved the Admission News blueprint. Confirmed the owner is in charge of its editorial direction and oversight, with source verification, accurate summaries and ongoing review of time-sensitive announcements.
 - 2026-12-19 — Approved one central shared database for institution, course and admission requirements. Simplified data governance: the owner personally verifies information before adding or changing it; no elaborate multi-status verification workflow. Keep basic source and applicable year/session details where relevant.
 - 2026-12-19 — Approved the minimal admin interface: separate database-management and news-management responsibilities, straightforward forms and search, confirmation before deleting important records, news preview, and authorised-administrator-only access. Exact admin access arrangements will be decided during technical planning.
 - 2026-12-19 — Approved supporting website features, basic privacy-conscious analytics and the proposed homepage direction. Clarified that WhatsApp channel invitations must communicate genuine benefits in a friendly, value-led way and must not feel forced or coercive. Selected resources/features may remain gated; exact gates and membership verification are still open.
 - 2026-12-19 — Approved optional cross-feature navigation and temporary carry-over of relevant candidate inputs between tools during one website visit/session. Candidate-entered information must be cleared when the candidate exits; a later visit starts fresh. No accounts, profiles or persistent candidate records.
+
+
+## Product consolidation decision — 2026-12-19
+
+- The candidate-facing product is consolidated into four sections: **Admission Finder**, **Aggregate Calculator**, **Requirements Checker** and **Admission Updates**.
+- Admission Finder combines the previously named Course & Institution Matcher discovery workflows.
+- Aggregate Calculator replaces Admission Chances Calculator. It calculates the aggregate using the selected institution's actual verified screening or Post-UTME formula. Screening institutions request the relevant JAMB, UTME and O'Level information required by their formula; Post-UTME institutions request JAMB, Post-UTME and any other required components. Eligibility checks are kept distinct from aggregate components. No generic admission probabilities or invented formulas.
+- Requirements Checker combines the O'Level Checker and Subject Combination Checker as two functions within one section. Both remain usable independently and share the central requirements data.
+- Admission Updates remains a small curated information section.
+- All sections reuse one central institution/course/requirements dataset. Candidate information can carry across tools only during the current visit and is cleared on exit.
