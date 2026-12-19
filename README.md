@@ -2,10 +2,6 @@
 
 A standalone, mobile-first admission-guidance website for Nigerian UTME candidates.
 
-## Project status
-
-**Stage 5 — Development started (2026-12-19).** Initial React/TypeScript/Vite application foundation, Cloudflare Worker API shell and D1 schema are committed on the `development` branch. The first development database has been created and its initial schema applied. The site is not deployed and is not production-ready.
-
 ## Development stack
 
 - React + TypeScript + Vite
@@ -29,14 +25,21 @@ npm run build
 
 ## Cloudflare
 
-The Worker and D1 binding are configured in `wrangler.jsonc`. The initial schema is in `migrations/0001_initial_schema.sql`. Build static assets before deploying the Worker:
+The Worker and D1 binding are configured in `wrangler.jsonc`. Apply the initial database migration to the local D1 database during local setup, and to the remote database only when the schema has been reviewed:
+
+```bash
+npx wrangler d1 migrations apply jamb-match-hub-db --local
+npx wrangler d1 migrations apply jamb-match-hub-db --remote
+```
+
+Build static assets before deploying the Worker:
 
 ```bash
 npm run build
 npx wrangler deploy
 ```
 
-Do not put Cloudflare API tokens, admin credentials or other secrets in source control. Admin write endpoints must not be enabled until authentication and authorisation are implemented and tested.
+Do not put Cloudflare API tokens, admin credentials or other secrets in source control.
 
 ## Product rules
 
@@ -48,7 +51,3 @@ Do not put Cloudflare API tokens, admin credentials or other secrets in source c
 - The admin area must be protected before any write endpoints are enabled.
 - This project is permanently limited to a total spend of ₦0/$0.
 - This project is separate from ÑØVÃ ACE JAMB.
-
-## Planning documents
-
-See `docs/` for the approved functional blueprint, data governance, shared data model, UX plan and operating constraints.

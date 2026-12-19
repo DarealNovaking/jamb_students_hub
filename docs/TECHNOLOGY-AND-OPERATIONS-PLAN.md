@@ -276,18 +276,3 @@ This is the cost-conscious recommendation: spend nothing while building, but do 
 ### Revised architecture selection rule
 
 The previous React/Vite + Supabase + Netlify proposal is no longer an approved default. Supabase Pro, paid hosting, paid domain renewal and other paid production upgrades are ruled out. Supabase Free/Netlify Free may only remain candidates if their inactivity, quota, authentication and recovery limitations are compatible with an unattended, permanent-free launch. Compare genuinely free alternatives before choosing; do not provision anything until this is resolved.
-
-## Implementation architecture decision — 2026-12-19
-
-The owner has permanently ruled out all spending. The implementation has therefore selected a Cloudflare-native, free-tier-first architecture:
-- React + TypeScript + Vite for the candidate application.
-- Cloudflare Workers + Workers Static Assets for the website and API.
-- Cloudflare D1 for the shared relational admissions dataset.
-- Provider-issued `workers.dev` subdomain; no purchased domain.
-- Private GitHub repository and a dedicated `development` branch.
-
-A D1 database named `jamb-match-hub-db` has been created in the connected Cloudflare account and the initial schema has been applied. The application foundation and Worker shell are committed in GitHub. No production Worker deployment has occurred.
-
-Security implementation rule: public endpoints may read only published records. Admin writes must remain disabled until an authenticated admin mechanism is implemented and tested. Do not rely on an obscure URL or client-side route to protect admin functions. Candidate academic inputs remain memory-only and must never enter logs or analytics.
-
-The architecture must remain within current free-tier limits. Recheck Cloudflare terms/quotas before launch; if a required capability cannot be delivered safely for $0, simplify or omit it rather than introduce a cost.
