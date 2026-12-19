@@ -240,7 +240,7 @@ Structured interpretation:
 - UTME component: (UTME score / 400) × 70.
 - Eligibility: five relevant credits including English and Mathematics. The guideline says maximum one sitting and its FAQ says results from different bodies cannot be combined. One passage also refers to uploading first and second sitting results; because that wording conflicts with the one-sitting rule/FAQ, the admin must confirm the applicable interpretation before encoding any exception. Do not allow a second sitting based on that ambiguous passage.
 
-**Calculator state: formula structure is sufficiently specified for the grade-point calculation, but a programme should only go live after its five relevant scored subjects and course-specific requirements are verified. The one-sitting/combination rule must be encoded conservatively and rechecked against any programme-specific notice.**
+**Calculator state: formula structure is sufficiently specified for the grade-point calculation, but a programme should only go live after its five relevant scored subjects and course-specific requirements are verified. The one-sitting/combination rule must be encoded conservatively and rechecked against any programme-specific notice. The undergraduate portal currently displays “No Active Session 2026/2027 Academic Session”; therefore this is a formula/schema test case, not an active live-calculator launch approval until the institution's active cycle is confirmed.**
 
 Source: https://admissions.fustech.edu.ng/applicant/guidelines
 
@@ -266,7 +266,7 @@ Source: https://futa.edu.ng/news/1399-extension-of-registration-for-screening-ex
 Use a small pilot chosen for data completeness and formula diversity, not institution popularity or a target institution count.
 
 **Pilot candidate set for data-model testing:**
-- FUSTECH Epe — potential first live calculator after the O'Level scaling and programme-specific subject rules are confirmed; useful for grade-point screening.
+- FUSTECH Epe — strongest current formula/schema test case because its official portal publishes the UTME and O'Level grade-point method plus programme requirements. However, the undergraduate portal currently displays no active 2026/2027 session; do not launch it as a live current calculator until an active applicable cycle and any sitting-rule ambiguity are confirmed.
 - KWASU — useful for UTME + O'Level weighted screening and a programme-specific sitting exception; do not activate calculator until grade mapping is confirmed.
 - UNILORIN — useful for a hybrid UTME/A'Level + Post-UTME + O'Level model; do not activate until each input scale and O'Level mapping are confirmed.
 - FUTA — include as a local/known institution test for the “formula unavailable” state, not as a live aggregate calculator until the official scoring formula is found.
