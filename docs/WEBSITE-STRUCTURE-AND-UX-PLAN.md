@@ -216,3 +216,65 @@ Before visual design or development is approved, the planned experience should p
 - Detailed admin authentication, authorisation, database policies, backups and operational cost.
 - Final selection of gated resource(s) and any technically verifiable membership mechanism.
 - Final institution coverage and launch data size.
+
+
+## 14. Low-end Android, slow-network and accessibility requirements
+
+Treat a modest Android phone and an inconsistent mobile connection as the baseline, not an edge case.
+
+- Use responsive layouts that work at narrow phone widths without horizontal scrolling.
+- Keep pages lightweight: avoid autoplay video, large hero imagery, heavy animation, unnecessary charting libraries and oversized downloads.
+- Load the core tool interface before optional news imagery or decorative content.
+- Use compressed images, sensible caching and pagination or small result batches where needed.
+- Keep forms short and divide longer O'Level entry into clear, labelled steps.
+- Use native-feeling controls with visible labels; do not rely on placeholder text alone.
+- Ensure keyboard navigation, visible focus, readable contrast, scalable text and screen-reader labels.
+- Never communicate match/eligibility status by colour alone; pair status text with a clear explanation.
+- Provide useful loading feedback for searches, but do not make a local calculation wait on a network request when all required data is already available.
+- Preserve entered values during a recoverable network interruption within the current visit; do not promise persistence after the visit ends.
+
+## 15. Data freshness, empty states and failure handling
+
+Every candidate-facing result must make the data's scope and freshness understandable.
+
+- Show the applicable admission cycle and last-checked date for requirements, minimum scores and formulas.
+- If the latest cycle has not been verified, do not silently present an older cycle as current. Label historical information clearly or withhold the current-cycle result.
+- If a source link is unavailable, a record conflicts with another official source, or a critical field is missing, show that the result cannot be confirmed and provide the best available official contact/source route.
+- If no programmes match, explain whether this is because no verified match was found, the candidate failed a published condition, or the dataset does not yet cover the requested course/institution.
+- Distinguish “no match found in our current verified records” from “no institution offers this course”.
+- If the institution or programme is not in the dataset, say so plainly and invite the candidate to check the institution's official admissions source; do not fabricate a result.
+- If a notice expires, is withdrawn or is superseded, remove it from the current feed and retain its historical status in the archive where appropriate.
+- If a deadline date/time or application status has not been rechecked, do not show a live countdown or “currently open” claim.
+- If the network fails, show a retry action and keep already displayed verified information visible with its cycle/date context. Never replace failed live data with unlabelled stale data.
+
+## 16. Session lifecycle and form behaviour
+
+- Candidate inputs are held only in temporary browser-session state for cross-tool continuity.
+- A normal navigation between the four sections should preserve relevant inputs; an explicit “Start over / Clear my details” action should clear them immediately.
+- A new browser visit must begin with a clean candidate state. Do not use a persistent account, profile, database row or long-lived local storage to remember candidate marks.
+- Avoid putting marks, grades or subject choices in query strings, analytics events, browser titles or shareable links.
+- If a candidate opens an external official portal, explain that they are leaving JAMB Match Hub; do not attempt to pass private marks into the external URL.
+- If a session expires or the page is reloaded into a fresh session, explain that the candidate may need to re-enter details rather than implying their data was saved.
+- Provide a clear reset control on multi-step forms and a confirmation only when clearing would discard substantial entered work.
+
+## 17. Expanded UX acceptance checklist
+
+The initial ten walkthroughs remain required. Add these release checks:
+
+11. All primary journeys work at a 320 CSS-pixel-wide viewport without horizontal scrolling.
+12. Core tools remain usable on a low-end Android device and a slow mobile connection.
+13. Forms have visible labels, keyboard focus, accessible status text and no colour-only instructions.
+14. An expired or unverified cycle cannot be mistaken for the current cycle.
+15. An incomplete or stale formula produces no aggregate number.
+16. “No match found” is clearly distinguished from “course/institution does not exist”.
+17. Network failure does not silently substitute stale information or erase recoverable current-visit inputs.
+18. “Start over / Clear my details” removes temporary candidate inputs from the current visit.
+19. A fresh visit does not restore a previous candidate's marks or O'Level grades.
+20. No candidate academic details appear in URLs, analytics events or persistent records.
+21. Admission Updates never displays an unverified forwarded claim as an official current notice.
+22. Every calculator result can be traced to the exact formula cycle, source and displayed arithmetic.
+23. Every external admissions action clearly opens the institution's official source/portal.
+
+## 18. Stage 3 completion boundary
+
+The UX plan is considered complete when the above journeys, states, privacy rules and acceptance checks are reflected in the implementation brief. Visual styling and component-level mockups are intentionally deferred. The remaining pilot IBASS check is a Stage 2 data-verification dependency; it does not prevent completion of the product's UX plan.
