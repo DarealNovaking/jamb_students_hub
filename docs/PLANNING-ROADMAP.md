@@ -33,7 +33,7 @@ The owner verifies information before adding or changing it. Retain source refer
 
 Initial research confirms JAMB IBASS as the starting point for general programme eligibility, O'Level and UTME subject-combination guidance. JAMB's published guidance also confirms that there is no uniform national institutional cut-off. Current institution notices demonstrate different aggregate methods; formulas must be collected and implemented individually.
 
-The shared logical data model and formula schema are now documented in `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. It covers institution/programme/cycle/source records, reusable requirement rules, formula versions and components, Admission Updates, source precedence, formula execution safeguards, five representative institution cases and pilot activation rules. The source/governance plan now includes practical conflict examples and an admin source-capture/test process.
+The shared logical data model and formula schema are now documented in `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. It covers institution/programme/cycle/source records, reusable requirement rules, formula versions and components, Admission Updates, source precedence, formula execution safeguards, five representative institution cases and pilot activation rules. The source/governance plan now includes practical conflict examples, an admin source-capture/test process and a manageable owner review rhythm (monthly outside active admission periods; weekly or twice-weekly during active periods). FUSTECH is a useful formula test case, but its portal currently shows no active 2026/2027 session, so no live calculator launch candidate has yet been approved.
 
 ## Stage 3 — Website structure and user experience
 
