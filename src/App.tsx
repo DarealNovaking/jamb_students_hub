@@ -2,6 +2,7 @@ import { useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 import RequirementsChecker from "./components/RequirementsChecker";
 import AggregateCalculator from "./components/AggregateCalculator";
+import AdmissionUpdates from "./components/AdmissionUpdates";
 
 type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
 
@@ -116,7 +117,7 @@ export default function App() {
         </div>}
         {active === "aggregate" && <AggregateCalculator />}
         {active === "requirements" && <RequirementsChecker />}
-        {active === "updates" && <div className="notice-panel"><span className="notice-icon">◷</span><h2>Official information. Clear dates.</h2><p>Admission notices will appear here with their original source, publication date, applicable cycle and last-checked date. We won't present rumours as confirmed updates.</p><span className="status-label">Updates feed is being connected</span></div>}
+        {active === "updates" && <AdmissionUpdates />}
       </section>}
     </main>
     <footer><div className="footer-brand"><span className="brand-mark">JM</span><b>JAMB Match Hub</b></div><span>Clearer choices. Better-informed decisions.</span><span>Independent admission guidance · No candidate accounts</span></footer>
