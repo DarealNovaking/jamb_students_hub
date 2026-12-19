@@ -1,12 +1,14 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: DRAFT FOR OWNER REVIEW — NOT YET APPROVED**
+> **Status: PARTIALLY REVIEWED — Sections 1 and 3 approved; remaining sections pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
 > Existing confirmed scope and decisions remain authoritative. In particular, the Course & Institution Matcher supports both agreed workflows, the Admission Chances Calculator follows a staged evidence-led approach, and the five core features remain separate tools that reuse shared verified data where appropriate.
 
 ## 1. Product-wide principles
+
+**Review status: APPROVED WITH OWNER CORRECTIONS (2026-12-19).** The owner approved the section with these changes: no candidate-facing admission-session selection; automatically use the latest applicable verified information; WhatsApp channel integration is important and selected features/resources will be gated behind joining the channel (exact gates and verification method to be defined); no registration, login or user profiles. All other proposals in this section were approved.
 
 - Keep the website lightweight, mobile-friendly, clear and useful to Nigerian UTME candidates.
 - Use plain language and explain why a result was produced.
@@ -80,6 +82,8 @@ The optional filters should narrow results, not change eligibility rules. Confir
 - Never label a UTME-only match as an admission offer or guarantee.
 
 ## 3. Admission Chances Calculator
+
+**Review status: APPROVED (2026-12-19).** The owner approved all proposals in this section, including the staged evidence-led approach, proposed inputs, processing stages, result categories, result details and safeguards. Apply the product-wide corrections in Section 1: no candidate-facing session selection and no user accounts/profiles.
 
 **Purpose:** Give candidates a careful assessment of their admission profile for a selected institution and course.
 
