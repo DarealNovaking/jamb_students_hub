@@ -1,10 +1,10 @@
 # JAMB Match Hub — Functional Blueprint
 
-> **Status: FUNCTIONAL BLUEPRINT SECTIONS REVIEWED — Product-wide principles, four main candidate-facing sections, shared data approach, Minimal Admin Interface, supporting website features and cross-feature flows approved; final consolidated blueprint review remains**
+> **Status: APPROVED — FUNCTIONAL BLUEPRINT (2026-12-19)**
 >
-> This document consolidates proposed behaviour for all four agreed candidate-facing sections and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
+> This document records the agreed behaviour for the four candidate-facing sections and supporting website functions. The Aggregate Calculator replaces the previously proposed Admission Chances Calculator. Requirements Checker combines the O'Level and UTME Subject Combination functions.
 >
-> Existing confirmed scope and decisions remain authoritative. In particular, the Admission Finder supports both agreed workflows, the Aggregate Calculator follows a staged evidence-led approach, and the four main candidate-facing sections remain separate tools that reuse shared verified data where appropriate.
+> The Admission Finder supports both agreed discovery workflows. The Aggregate Calculator uses each institution's actual verified screening or Post-UTME formula. Requirements Checker combines two independent checking functions. All sections reuse shared institutional data.
 
 ## 1. Product-wide principles
 
