@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Sections 1, 3 and 4 approved; remaining sections pending owner review**
+> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker and Subject Combination Checker approved; remaining sections pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -213,6 +213,8 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - If no institution/course is selected, do not claim that the result qualifies the candidate for a particular programme.
 
 ## 5. Subject Combination Checker
+
+**Review status: APPROVED (2026-12-19).** The owner approved the proposed workflow, including checking both JAMB's general subject-combination guidance and the selected institution's officially published requirements. Institution-specific requirements may differ; the checker must not assume every institution has a different combination, nor assume they are all identical. Where institution-specific information cannot be verified, clearly label any available guidance as general rather than institution-confirmed.
 
 **Purpose:** Give candidates the correct UTME subject combination for a selected course and institution, including differences between institutions where they exist.
 
