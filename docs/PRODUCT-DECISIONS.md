@@ -121,3 +121,17 @@ These are not decisions yet and must not be treated as settled:
 - The owner verifies information before adding or changing it. Retain source and applicable cycle/year metadata without building an elaborate verification workflow.
 - Initial data coverage should be a manageable, carefully verified pilot and expand gradually rather than chasing a large institution count.
 - Detailed working plan: `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`.
+
+
+## Shared data model and formula schema checkpoint — 2026-12-19
+
+- Defined one logical data model for institutions, programmes, admission cycles, source records, requirement rules, UTME subject combinations, aggregate formula versions/components and Admission Updates.
+- Requirement rules and aggregate formula components are separate records. Minimum UTME scores, O'Level credits, sitting limits, first-choice conditions and CAPS upload rules do not contribute points unless the official formula explicitly says they do.
+- Formula versions are scoped to institution/programme/cycle. A previous-cycle formula is historical and cannot power a current-cycle calculator without current confirmation.
+- Formula records must include each input scale, component weight/points, transformation, O'Level grade mapping, exact subjects scored, sitting treatment and rounding/output scale where applicable.
+- A formula is not calculator-ready merely because a notice publishes component weights. All scoring scales and transformations needed to reproduce the total must be known.
+- Source conflicts are resolved by checking programme/campus/cycle scope, issuing authority, explicit corrections and direct clarification. Conflicts inside one official document are also recorded; do not silently choose a convenient interpretation.
+- Pilot candidates for data-model testing: FUSTECH Epe, KWASU, UNILORIN, FUTA and UNILAG. This is not a claim that all five are ready for live calculators. FUSTECH is a promising first formula candidate after programme-level subject requirements and the sitting-rule ambiguity are checked; KWASU and UNILORIN need their complete O'Level scoring mappings confirmed; FUTA and UNILAG demonstrate unavailable/current-cycle formula safeguards.
+- Live calculator activation requires a complete current-cycle formula and verified programme-level inputs. If not complete, show formula unavailable/incomplete and do not calculate.
+- Detailed schema: `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. Updated source/conflict and maintenance plan: `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`.
+- Stage 2 remains in progress. Do not begin UX planning until at least one candidate launch programme's full current-cycle data is verified and the practical update rhythm is documented.
