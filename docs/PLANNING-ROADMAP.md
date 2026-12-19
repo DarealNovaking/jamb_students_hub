@@ -59,7 +59,9 @@ Begin implementation only after the preceding planning is sufficiently complete.
 
 **Current:** Stage 2 — source hierarchy, shared logical data model, aggregate formula schema, representative formula translations, pilot candidate set, conflict handling and admin source-capture/test process are documented in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md` and `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. FUHSI B.Sc. Biochemistry is the strongest formula-complete pilot candidate, but the interactive JAMB IBASS cross-check and owner source review remain outstanding. Stage 2 also requires finalising the small launch programme list and operational update/correction routine.
 
-**Completed:** Functional blueprint and UX planning baseline.\n\n**Not started:** Technology/hosting decisions, application development and deployment.
+**Completed:** Functional blueprint and UX planning baseline.
+
+**Not started:** Technology/hosting decisions, application development and deployment.
 
 
 ### Follow-up research checkpoint — 2026-12-19
@@ -78,4 +80,6 @@ Stage 3 UX planning is complete while the final FUHSI IBASS cross-check remains 
 
 The initial UX plan is documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It defines the mobile-first homepage, four-section navigation, both Admission Finder journeys, the institution-specific Aggregate Calculator flow, the independent Requirements Checker functions, curated Admission Updates, session-only carry-over, the minimal admin experience, and safe WhatsApp gate behaviour.
 
-**Current:** Stage 2 remains the active planning stage because the pilot programme's IBASS cross-check and owner source review are still open. Stage 3's UX baseline is complete and documented, including mobile, accessibility, privacy and error-state acceptance checks. The application portal's live status is time-sensitive; recheck it directly before publishing any current application-status claim. See the source/governance plan for the latest recorded evidence.\n\n**Next:** Close the remaining Stage 2 data/operational decisions, then begin Stage 4 technology and operations planning. No coding or deployment yet.
+**Current:** Stage 2 remains the active planning stage because the pilot programme's IBASS cross-check and owner source review are still open. Stage 3's UX baseline is complete and documented, including mobile, accessibility, privacy and error-state acceptance checks. The application portal's live status is time-sensitive; recheck it directly before publishing any current application-status claim. See the source/governance plan for the latest recorded evidence.
+
+**Next:** Close the remaining Stage 2 data/operational decisions, then begin Stage 4 technology and operations planning. No coding or deployment yet.
