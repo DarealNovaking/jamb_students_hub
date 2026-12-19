@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker and Admission News approved; remaining sections pending owner review**
+> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker, Admission News, shared data approach and Minimal Admin Interface approved; supporting website features and cross-feature flows remain pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -324,26 +324,42 @@ These labels are proposed for internal data management; the public-facing wordin
 
 ## 8. Minimal admin and data-management interface
 
+**Review status: APPROVED (2026-12-19).** The owner approved the proposed minimal admin structure: a private area for managing the shared institution/course/requirements database and Admission News, with straightforward record-management tools and authorised administrator access only. Exact administrator access arrangements will be decided during technical planning.
+
 **Purpose:** Maintain the shared requirements data and publish Admission News without creating an oversized dashboard.
 
-### Proposed admin tasks
+### Admin responsibilities
 
-- Add or update institution records.
-- Add or update course availability and course variants.
-- Maintain UTME and O'Level requirements.
-- Maintain published score requirements and aggregate formulas.
-- Add historical data with its source and year.
-- Publish, update, expire or withdraw admission news.
-- See records that are missing sources, outdated or awaiting review.
+**A. Database management**
+- Add, edit or remove institution records.
+- Add courses and connect them to institutions.
+- Add or update UTME subject requirements.
+- Add or update O'Level requirements.
+- Update published minimum JAMB score requirements.
+- Add or update official screening aggregate formulas.
+- Maintain historical admission information when its collection and use are defined.
 
-### Proposed safeguards
+**B. News management**
+- Create, edit, publish and remove Admission News posts.
 
-- Require a source and applicable year/session for important admission requirements.
-- Show when a record was last checked.
-- Keep a simple change history for important data edits.
-- Flag records for review when their applicable session expires.
-- Avoid hard-to-manage permissions and workflows at the initial stage; exact admin roles remain undecided.
-- Do not let an unverified change silently replace a verified current requirement.
+### Interface behaviour
+
+- Show a clear overview of available records.
+- Keep institutions, courses, requirements and news in separate, understandable sections.
+- Provide straightforward forms for adding and editing records.
+- Make it easy to search existing records.
+- Ask for confirmation before deleting important records to reduce accidental deletion.
+- Allow a news item to be previewed before publication.
+- Keep the interface focused: no complicated charts, unnecessary statistics or oversized management tools.
+
+### Access and practical behaviour
+
+- Only authorised administrators can enter the admin area.
+- No public registration or student accounts.
+- Admin access remains separate from the public website; the exact access arrangement will be decided during technical planning.
+- Updating an institution's requirements updates the shared database used by all relevant tools.
+- News can be edited through the admin area without manually editing website pages.
+- Make it straightforward to correct outdated information.
 
 ## 9. Supporting website features
 
