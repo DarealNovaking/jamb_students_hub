@@ -86,7 +86,7 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   </div>;
 }
 
-export default function RequirementsChecker({ initialProgramme, subjects, onSubjectsChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; subjects: string[]; onSubjectsChange: (next: string[]) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (next: Record<string,string>) => void }) {
+export default function RequirementsChecker({ initialProgramme, onProgrammeChange, subjects, onSubjectsChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; onProgrammeChange: (programme: ProgrammeOption | null) => void; subjects: string[]; onSubjectsChange: (next: string[]) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (next: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
@@ -109,7 +109,7 @@ export default function RequirementsChecker({ initialProgramme, subjects, onSubj
   };
 
   const choose = async (programme: ProgrammeOption) => {
-    setSelected(programme); setRules([]); setLoading(true); setError("");
+    setSelected(programme); onProgrammeChange(programme); setRules([]); setLoading(true); setError("");
     try { setRules(await getProgrammeRequirements(programme.id)); }
     catch (e) { setError(e instanceof Error ? e.message : "Requirements are unavailable."); }
     finally { setLoading(false); }
