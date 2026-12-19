@@ -27,6 +27,7 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - Clearly distinguish verified eligibility, calculated aggregates and historical competitiveness context. Never imply that any of these guarantees admission.
 - The calculator may use the shared O'Level and UTME requirements data; the standalone O'Level Checker remains an independently useful feature.
 - The owner approved the proposed Admission Chances Calculator functional blueprint on 2026-12-19, including its inputs, staged processing, result categories/details and safeguards.
+- The owner approved the O'Level Checker functional blueprint on 2026-12-19, including both proposed checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject entry, validation, outputs and safeguards.
 
 ## Confirmed exclusions
 
@@ -86,3 +87,4 @@ These are not decisions yet and must not be treated as settled:
 - 2026-12-17 — Confirmed a staged approach for the Admission Chances Calculator: start with verified eligibility and published aggregate formulas; add historical competitiveness assessment only when credible data is available.
 
 - 2026-12-19 — Approved the Admission Chances Calculator functional blueprint. Confirmed no candidate-facing admission-session selection, no user accounts/profiles, and WhatsApp channel gating for selected features/resources.
+- 2026-12-19 — Approved the O'Level Checker functional blueprint in full.
