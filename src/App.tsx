@@ -1,0 +1,87 @@
+import { useState } from "react";
+
+type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
+
+const sections: { id: Section; number: string; title: string; description: string; action: string }[] = [
+  { id: "finder", number: "01", title: "Admission Finder", description: "Explore courses and institutions that fit your UTME score and subject combination.", action: "Find your options" },
+  { id: "aggregate", number: "02", title: "Aggregate Calculator", description: "Understand your actual aggregate using an institution's verified admission formula.", action: "Calculate aggregate" },
+  { id: "requirements", number: "03", title: "Requirements Checker", description: "Check UTME subject combinations and O'Level requirements independently.", action: "Check requirements" },
+  { id: "updates", number: "04", title: "Admission Updates", description: "Keep up with important announcements and deadlines from official sources.", action: "See latest updates" }
+];
+
+export default function App() {
+  const [active, setActive] = useState<Section>("home");
+  const [score, setScore] = useState("");
+  const [subjects, setSubjects] = useState<string[]>([]);
+  const [mobileMenu, setMobileMenu] = useState(false);
+
+  const go = (section: Section) => {
+    setActive(section);
+    setMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const toggleSubject = (subject: string) => {
+    setSubjects(current => current.includes(subject)
+      ? current.filter(item => item !== subject)
+      : current.length < 4 ? [...current, subject] : current);
+  };
+
+  return <div className="site-shell">
+    <header className="topbar">
+      <button className="brand" onClick={() => go("home")} aria-label="JAMB Match Hub home">
+        <span className="brand-mark">JM</span>
+        <span>JAMB <b>Match Hub</b><small>YOUR ADMISSION COMPASS</small></span>
+      </button>
+      <button className="menu-toggle" onClick={() => setMobileMenu(!mobileMenu)} aria-expanded={mobileMenu} aria-label="Toggle navigation">☰</button>
+      <nav className={mobileMenu ? "nav open" : "nav"} aria-label="Main navigation">
+        <button className={active === "home" ? "nav-link selected" : "nav-link"} onClick={() => go("home")}>Home</button>
+        {sections.map(item => <button key={item.id} className={active === item.id ? "nav-link selected" : "nav-link"} onClick={() => go(item.id)}>{item.title}</button>)}
+      </nav>
+      <a className="whatsapp-link" href="https://whatsapp.com/channel/0029VbCW3b1Gk1FtAtO7Qv1N" target="_blank" rel="noreferrer">Join our WhatsApp ↗</a>
+    </header>
+
+    <main>
+      {active === "home" ? <>
+        <section className="hero">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="pulse" /> ADMISSION GUIDANCE, MADE CLEAR</div>
+            <h1>Your next move<br /><em>starts with clarity.</em></h1>
+            <p>Find courses that fit. Check what you need. Understand your admission aggregate. Make informed decisions without the guesswork.</p>
+            <div className="hero-actions">
+              <button className="primary-btn" onClick={() => go("finder")}>Find my options <span>→</span></button>
+              <button className="text-btn" onClick={() => go("requirements")}>Check requirements</button>
+            </div>
+            <div className="hero-note"><span>✓</span> No account. No registration. Just useful guidance.</div>
+          </div>
+          <div className="hero-art" aria-label="Admission journey illustration">
+            <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
+            <div className="orbit-dot dot-one"></div><div className="orbit-dot dot-two"></div>
+            <div className="hero-card card-score"><small>YOUR UTME SCORE</small><strong>?</strong><span>Start with what you have</span></div>
+            <div className="hero-card card-match"><div className="match-icon">✦</div><div><small>YOUR NEXT STEP</small><strong>Find your match</strong></div></div>
+            <div className="hero-center"><span>JM</span><small>MAKE IT<br/>COUNT</small></div>
+            <div className="floating-tag">Less guesswork. More direction.</div>
+          </div>
+        </section>
+        <section className="intro-row"><div><span className="section-kicker">THE TOOLS</span><h2>Everything you need.<br/><em>Nothing you don't.</em></h2></div><p>Four focused tools. One shared source of information. Built to help you move from uncertainty to a clearer admission plan.</p></section>
+        <section className="tool-grid">{sections.map(item => <button className="tool-card" key={item.id} onClick={() => go(item.id)}><span className="tool-number">{item.number}</span><span className="tool-arrow">↗</span><h3>{item.title}</h3><p>{item.description}</p><span className="tool-action">{item.action} <b>→</b></span></button>)}</section>
+      </> : <section className="workspace">
+        <button className="back-link" onClick={() => go("home")}>← Back home</button>
+        <span className="section-kicker">JAMB MATCH HUB / {sections.find(item => item.id === active)?.number}</span>
+        <h1>{sections.find(item => item.id === active)?.title}</h1>
+        {active === "finder" && <div className="form-panel">
+          <p className="panel-lead">Let's start with your UTME details. You can explore without choosing a course first.</p>
+          <label>JAMB score<input inputMode="numeric" type="number" min="0" max="400" value={score} onChange={e => setScore(e.target.value)} placeholder="e.g. 245" /></label>
+          <label>UTME subjects <span className="muted">Choose exactly four ({subjects.length}/4)</span></label>
+          <div className="subject-grid">{["Use of English","Mathematics","Physics","Chemistry","Biology","Agricultural Science","Government","Economics","Literature in English","Geography","Commerce","CRS","IRS","History","French"].map(s => <button key={s} className={subjects.includes(s) ? "subject selected" : "subject"} onClick={() => toggleSubject(s)}>{subjects.includes(s) ? "✓ " : "+ "}{s}</button>)}</div>
+          <button className="primary-btn" disabled={!score || Number(score) < 0 || Number(score) > 400 || subjects.length !== 4}>Continue to course discovery <span>→</span></button>
+          <p className="muted small">Your entries stay temporarily in this visit and are not saved to an account.</p>
+        </div>}
+        {active === "aggregate" && <div className="notice-panel"><span className="notice-icon">◎</span><h2>Accurate calculations, not assumptions.</h2><p>Choose an institution and programme to calculate its actual published aggregate. We will only show a result when the complete formula for the applicable admission cycle has been verified.</p><span className="status-label">Verified programme data is being prepared</span></div>}
+        {active === "requirements" && <div className="choice-grid"><button className="choice-card"><span>01 / UTME</span><h2>Subject Combination</h2><p>Check whether your four UTME subjects match JAMB and institution requirements.</p><b>Check subjects →</b></button><button className="choice-card"><span>02 / O'LEVEL</span><h2>O'Level Results</h2><p>Check required credits, grades, examination bodies and accepted sittings.</p><b>Check results →</b></button></div>}
+        {active === "updates" && <div className="notice-panel"><span className="notice-icon">◷</span><h2>Official information. Clear dates.</h2><p>Admission notices will appear here with their original source, publication date, applicable cycle and last-checked date. We won't present rumours as confirmed updates.</p><span className="status-label">Updates feed is being connected</span></div>}
+      </section>}
+    </main>
+    <footer><div className="footer-brand"><span className="brand-mark">JM</span><b>JAMB Match Hub</b></div><span>Clearer choices. Better-informed decisions.</span><span>Independent admission guidance · No candidate accounts</span></footer>
+  </div>;
+}

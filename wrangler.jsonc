@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jamb-match-hub",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jamb-match-hub-db",
+      "database_id": "9b60ec23-e8df-403e-9082-54275ca5cce7",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
