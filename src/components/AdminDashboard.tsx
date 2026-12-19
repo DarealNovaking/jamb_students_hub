@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import ProgrammeDataEditor from "./ProgrammeDataEditor";
 
 type Notice = {
   id: string; headline: string; issuer: string; category: string; summary: string;
@@ -88,6 +89,7 @@ export default function AdminDashboard() {
 
   return <div className="admin-shell">
     <div className="admin-heading"><div><span className="section-kicker">PRIVATE ADMIN AREA</span><h2>Welcome back</h2><p>Signed in as {email}</p></div><span className="admin-lock">Protected</span></div>
+    <ProgrammeDataEditor />
     <div className="admin-grid">
       <form className="form-panel admin-form" onSubmit={save}>
         <div className="admin-form-title"><h3>{editingId ? "Edit admission notice" : "Add admission notice"}</h3>{editingId && <button type="button" className="text-btn" onClick={reset}>Cancel edit</button>}</div>
