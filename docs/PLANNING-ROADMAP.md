@@ -107,3 +107,38 @@ Begin implementation only after the preceding planning is sufficiently complete.
 - The previous Supabase Pro recommendation and any paid production upgrade path are withdrawn. Supabase Free and Netlify Free are not automatically approved either; their pause behaviour, quotas, auth support, backups and unattended availability must be checked against this constraint.
 - Data freshness safeguards become more important under this operating model: show last-checked dates, do not label stale notices as current, and suppress claims whose validity cannot be maintained.
 - Development remains blocked until a free-only architecture and recovery approach are selected. Do not ask the owner to approve a paid alternative; paid alternatives are outside the project.
+
+## Development commencement correction — 2026-12-19
+
+The owner explicitly authorised development. This correction supersedes the earlier statements that no application code was authorised or that Stage 5 had not started.
+
+**Stage 4 — Technology and operations: ARCHITECTURE SELECTED; security configuration still open.**
+
+The owner permanently prohibits all spending. The selected free-first architecture is:
+- React + TypeScript + Vite.
+- Cloudflare Workers + Workers Static Assets.
+- Cloudflare D1 for the shared admissions dataset.
+- Cloudflare Access for private admin access.
+- Private GitHub repository and a separate `development` branch.
+- Provider-issued `workers.dev` address; no purchased domain.
+
+Supabase and Netlify are no longer the selected stack. Paid plans, custom domain purchases, paid add-ons and upgrade paths are outside the project. Cloudflare D1 has been created and the initial schema applied. Cloudflare Access is not enabled on the account yet; admin access remains blocked until the owner enables Access and confirms the exact administrator email. See `docs/ADMIN-ACCESS-SETUP.md`.
+
+**Stage 5 — Development and testing: IN PROGRESS.**
+
+Implemented on the `development` branch:
+- Responsive application foundation and homepage.
+- Admission Finder with verified-rule-only search.
+- Requirements Checker with interactive UTME and O'Level checks.
+- Institution-specific Aggregate Calculator and regression tests.
+- Curated Admission Updates feed.
+- Admin dashboard for admission notice editing and programme data entry/editing/archiving.
+- Worker-side Access JWT validation and audit records.
+
+GitHub Actions typecheck, regression tests and production builds have passed for the completed feature commits. The newest UI/documentation commits still require final latest-head validation.
+
+**Stage 2 remains IN PROGRESS and is a data-quality gate, not a development blocker.** The FUHSI Biochemistry IBASS cross-check and owner source review remain outstanding. The formula example exists only as an automated calculation fixture; it is not inserted or published as live programme data. Any programme without complete verified current data remains unavailable for definitive matching/calculation.
+
+**Not yet done:** Cloudflare Access onboarding and policy setup; final admin email allowlist; live Worker deployment; production smoke tests; complete programme data population; final public launch. No candidate or admission records have been inserted into D1.
+
+**Next development priorities:** finish the admin data workflow, validate the latest branch head, configure Cloudflare Access after owner identity confirmation, add safe initial source-backed records, complete mobile/security smoke tests, then deploy the public site. Do not activate an unverified calculator programme.
