@@ -16,7 +16,7 @@ The Course & Institution Matcher has been worked through as the first feature. I
 - Search using a preferred course, JAMB score and four UTME subjects.
 - Explore possible courses and institutions using JAMB score and four UTME subjects, without choosing a course first.
 
-The Admission Chances Calculator, O'Level Checker and Subject Combination Checker functional blueprints have now been reviewed and approved, including their proposed inputs, processing, result categories/details and safeguards. The Subject Combination Checker must consider both JAMB's general guidance and the selected institution's official requirements, clearly distinguishing general guidance from institution-confirmed rules. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
+The Admission Chances Calculator, O'Level Checker, Subject Combination Checker and Admission News functional blueprints have now been reviewed and approved, including their proposed inputs, processing, result categories/details and safeguards. Admission News will remain a small curated section, with the owner responsible for editorial direction and oversight, verification, accurate summaries and monitoring updates. The Subject Combination Checker must consider both JAMB's general guidance and the selected institution's official requirements, clearly distinguishing general guidance from institution-confirmed rules. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
 
 Product-wide corrections approved during review: candidates will not select an admission session; the website will automatically use the latest applicable verified information. No user registration, login or profiles will be required. WhatsApp channel integration is important, and selected features/resources will be gated behind joining the channel; exact gates and membership verification remain to be defined.
 
@@ -69,6 +69,6 @@ Testing should cover:
 
 ## Current checkpoint
 
-**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed; Admission Chances Calculator, O'Level Checker and Subject Combination Checker functional blueprints approved; product-wide principles reviewed and approved with corrections.  
-**In progress:** Review of the remaining functional blueprint sections (Admission News, shared data/admin and supporting website features).  
+**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed; Admission Chances Calculator, O'Level Checker, Subject Combination Checker and Admission News functional blueprints approved; product-wide principles reviewed and approved with corrections.  
+**In progress:** Review of the remaining functional blueprint sections (shared data/admin and supporting website features).  
 **Not started:** Hosting/deployment selection and application development.
