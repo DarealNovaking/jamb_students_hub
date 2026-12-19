@@ -18,6 +18,8 @@ export default function App() {
   const [active, setActive] = useState<Section>(() => window.location.pathname === "/admin" ? "admin" : "home");
   const [score, setScore] = useState("");
   const [subjects, setSubjects] = useState<string[]>([]);
+  const [olevelGrades, setOlevelGrades] = useState<Record<string,string>>({});
+  const [postUtmeScore, setPostUtmeScore] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [course, setCourse] = useState("");
   const [finderResult, setFinderResult] = useState<FinderResponse | null>(null);
@@ -117,8 +119,8 @@ export default function App() {
             <p className="muted small">A match only confirms the published UTME score and subject rules in our catalogue. It is not an admission offer or guarantee.</p>
           </div>}
         </div>}
-        {active === "aggregate" && <AggregateCalculator />}
-        {active === "requirements" && <RequirementsChecker />}
+        {active === "aggregate" && <AggregateCalculator utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} />}
+        {active === "requirements" && <RequirementsChecker subjects={subjects} onSubjectsChange={setSubjects} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
         {active === "updates" && <AdmissionUpdates />}
       </section>}
     </main>
