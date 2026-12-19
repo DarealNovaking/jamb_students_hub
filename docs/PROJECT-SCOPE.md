@@ -85,3 +85,14 @@ This is not a large standalone news portal. The owner directs and oversees its e
 ## 6. UX and technical references
 
 The approved functional details are in the Functional Blueprint. The mobile-first journeys, edge cases and acceptance checks are in the Website Structure and UX Plan. Technology and operations are being planned separately; no provider choice or infrastructure provisioning is final until owner confirmation and security review.
+
+
+## Owner's permanent zero-spend decision — 2026-12-19
+
+## 7. Permanent cost and operating constraint
+
+- The owner will spend **₦0/$0 permanently** on this project. No paid hosting, database, authentication, domain, renewal, add-on, subscription, email/SMS, analytics or other service is permitted.
+- Use only services and features that can remain usable on a genuine free plan, within its published limits and terms. Do not rely on free trials, promotional credits or an expected paid upgrade.
+- Use a free provider-issued website address unless the owner already has a suitable domain at no cost. A paid custom domain is not required.
+- The owner intends to build and launch the website, then leave it alone. The admin page is for occasional edits only when the owner chooses to make them; routine paid upkeep and mandatory frequent maintenance are not acceptable.
+- The product must be honest about information freshness. Display source/last-checked dates and suppress or clearly qualify data that can no longer be confirmed as current.
