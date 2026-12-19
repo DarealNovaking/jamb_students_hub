@@ -3,8 +3,9 @@ import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 import RequirementsChecker from "./components/RequirementsChecker";
 import AggregateCalculator from "./components/AggregateCalculator";
 import AdmissionUpdates from "./components/AdmissionUpdates";
+import AdminDashboard from "./components/AdminDashboard";
 
-type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
+type Section = "home" | "finder" | "aggregate" | "requirements" | "updates" | "admin";
 
 const sections: { id: Section; number: string; title: string; description: string; action: string }[] = [
   { id: "finder", number: "01", title: "Admission Finder", description: "Explore courses and institutions that fit your UTME score and subject combination.", action: "Find your options" },
@@ -14,7 +15,7 @@ const sections: { id: Section; number: string; title: string; description: strin
 ];
 
 export default function App() {
-  const [active, setActive] = useState<Section>("home");
+  const [active, setActive] = useState<Section>(() => window.location.pathname === "/admin" ? "admin" : "home");
   const [score, setScore] = useState("");
   const [subjects, setSubjects] = useState<string[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
@@ -25,6 +26,7 @@ export default function App() {
 
   const go = (section: Section) => {
     setActive(section);
+    window.history.pushState({}, "", section === "admin" ? "/admin" : "/");
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -87,7 +89,7 @@ export default function App() {
         </section>
         <section className="intro-row"><div><span className="section-kicker">THE TOOLS</span><h2>Everything you need.<br/><em>Nothing you don't.</em></h2></div><p>Four focused tools. One shared source of information. Built to help you move from uncertainty to a clearer admission plan.</p></section>
         <section className="tool-grid">{sections.map(item => <button className="tool-card" key={item.id} onClick={() => go(item.id)}><span className="tool-number">{item.number}</span><span className="tool-arrow">↗</span><h3>{item.title}</h3><p>{item.description}</p><span className="tool-action">{item.action} <b>→</b></span></button>)}</section>
-      </> : <section className="workspace">
+      </> : active === "admin" ? <section className="workspace"><AdminDashboard /></section> : <section className="workspace">
         <button className="back-link" onClick={() => go("home")}>← Back home</button>
         <span className="section-kicker">JAMB MATCH HUB / {sections.find(item => item.id === active)?.number}</span>
         <h1>{sections.find(item => item.id === active)?.title}</h1>
@@ -120,6 +122,6 @@ export default function App() {
         {active === "updates" && <AdmissionUpdates />}
       </section>}
     </main>
-    <footer><div className="footer-brand"><span className="brand-mark">JM</span><b>JAMB Match Hub</b></div><span>Clearer choices. Better-informed decisions.</span><span>Independent admission guidance · No candidate accounts</span></footer>
+    <footer><div className="footer-brand"><span className="brand-mark">JM</span><b>JAMB Match Hub</b></div><span>Clearer choices. Better-informed decisions.</span><span>Independent admission guidance · No candidate accounts</span><a className="footer-admin" href="/admin">Admin</a></footer>
   </div>;
 }
