@@ -277,4 +277,4 @@ The initial ten walkthroughs remain required. Add these release checks:
 
 ## 18. Stage 3 completion boundary
 
-The UX plan is considered complete when the above journeys, states, privacy rules and acceptance checks are reflected in the implementation brief. Visual styling and component-level mockups are intentionally deferred. The remaining pilot IBASS check is a Stage 2 data-verification dependency; it does not prevent completion of the product's UX plan.
+The UX plan is complete: the above journeys, states, privacy rules and acceptance checks are recorded here as the baseline for implementation. Visual styling and component-level mockups are intentionally deferred. The remaining pilot IBASS check is a Stage 2 data-verification dependency; it does not prevent completion of the product's UX plan.
