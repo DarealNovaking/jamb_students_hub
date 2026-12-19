@@ -61,7 +61,7 @@ Begin implementation only after the preceding planning is sufficiently complete.
 
 **Completed:** Functional blueprint and UX planning baseline.
 
-**Not started:** Technology/hosting decisions, application development and deployment.
+**Current:** Stage 4 — initial technology and operations recommendation documented in `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md`. The proposed baseline is React + TypeScript + Vite, Supabase Postgres/Auth for shared admissions data and private admin access, and Netlify static hosting. This remains a recommendation pending owner confirmation, security design review and current provider-plan checks.\n\n**Not started:** Application development and deployment.
 
 
 ### Follow-up research checkpoint — 2026-12-19
@@ -82,4 +82,4 @@ The initial UX plan is documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It
 
 **Current:** Stage 2 remains the active planning stage because the pilot programme's IBASS cross-check and owner source review are still open. Stage 3's UX baseline is complete and documented, including mobile, accessibility, privacy and error-state acceptance checks. The application portal's live status is time-sensitive; recheck it directly before publishing any current application-status claim. See the source/governance plan for the latest recorded evidence.
 
-**Next:** Close the remaining Stage 2 data/operational decisions, then begin Stage 4 technology and operations planning. No coding or deployment yet.
+**Next:** Continue Stage 4 security, access-control, backup and cost planning while keeping the Stage 2 pilot verification gate explicit. No coding or deployment yet.
