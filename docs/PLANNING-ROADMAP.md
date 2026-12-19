@@ -54,3 +54,8 @@ Begin implementation only after the preceding planning is sufficiently complete.
 **Current:** Stage 2 — source hierarchy, shared logical data model, aggregate formula schema, representative formula translations, pilot candidate set, conflict handling and admin source-capture/test process documented in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md` and `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. Stage 2 remains open until at least one launch programme's complete current-cycle requirements/formula are verified and the owner's update rhythm is settled.
 
 **Not started:** Final UX/design, technology/hosting decisions, application development and deployment.
+
+
+### Follow-up research checkpoint — 2026-12-19
+
+A fresh official-source re-check found that FUSTECH's undergraduate portal exposes programme-level UTME/O'Level requirements for 34 programmes, but its one-sitting rule conflicts with a reminder in its guidelines about uploading first and second sitting results. Its portal also reports no active 2026/2027 session. KWASU's 2026/2027 notice confirms 70/30 but omits the grade conversion and exact scored-subject selection. UNILORIN's 2026/2027 notice confirms 50/30/20 and some programme-specific one-sitting conditions, but not all transformations needed to reproduce the aggregate. These findings are recorded in the source/governance plan. No live calculator programme is approved yet; do not guess missing scoring details.
