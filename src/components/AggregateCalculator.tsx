@@ -1,0 +1,74 @@
+import { useState } from "react";
+import { findProgrammes, type ProgrammeOption } from "../lib/requirements";
+import { calculatePublishedAggregate, getAggregateFormula, type AggregateCalculationResponse, type PublishedAggregateFormula } from "../lib/aggregate-api";
+
+export default function AggregateCalculator() {
+  const [query, setQuery] = useState("");
+  const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
+  const [selected, setSelected] = useState<ProgrammeOption | null>(null);
+  const [formula, setFormula] = useState<PublishedAggregateFormula | null>(null);
+  const [utmeScore, setUtmeScore] = useState("");
+  const [postUtmeScore, setPostUtmeScore] = useState("");
+  const [grades, setGrades] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<AggregateCalculationResponse | null>(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const search = async () => {
+    setLoading(true); setError(""); setProgrammes([]); setSelected(null); setFormula(null); setResult(null);
+    try { setProgrammes(await findProgrammes(query)); }
+    catch (e) { setError(e instanceof Error ? e.message : "Unable to search programmes."); }
+    finally { setLoading(false); }
+  };
+
+  const choose = async (programme: ProgrammeOption) => {
+    setSelected(programme); setFormula(null); setResult(null); setError(""); setGrades({});
+    setUtmeScore(""); setPostUtmeScore(""); setLoading(true);
+    try { setFormula(await getAggregateFormula(programme.id)); }
+    catch (e) { setError(e instanceof Error ? e.message : "A verified formula is not available."); }
+    finally { setLoading(false); }
+  };
+
+  const calculate = async () => {
+    if (!selected || !formula) return;
+    setLoading(true); setError(""); setResult(null);
+    const input: { utmeScore?: number; postUtmeScore?: number; olevelGrades?: Record<string, string> } = {};
+    if (formula.components.some(c => c.kind === "utme_normalized")) input.utmeScore = Number(utmeScore);
+    if (formula.components.some(c => c.kind === "post_utme_normalized")) input.postUtmeScore = Number(postUtmeScore);
+    if (formula.components.some(c => c.kind === "olevel_grade_points")) input.olevelGrades = grades;
+    try { setResult(await calculatePublishedAggregate(selected.id, input)); }
+    catch (e) { setError(e instanceof Error ? e.message : "Unable to calculate this aggregate."); }
+    finally { setLoading(false); }
+  };
+
+  return <div className="aggregate-layout">
+    <div className="form-panel">
+      <p className="panel-lead">Select an institution and programme. The calculator uses only the latest published, verified formula available for that programme.</p>
+      <label>Course or institution<input value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") void search(); }} placeholder="e.g. Biochemistry or FUHSI" maxLength={100} /></label>
+      <button className="primary-btn" onClick={() => void search()} disabled={loading}>{loading ? "Loading…" : "Find programmes"} <span>→</span></button>
+      {programmes.map(item => <button key={item.id} className={selected?.id === item.id ? "programme-option active" : "programme-option"} onClick={() => void choose(item)}><strong>{item.programme}</strong><span>{item.institution}{item.state ? `, ${item.state}` : ""}</span></button>)}
+      {selected && <div className="selected-programme"><span className="section-kicker">SELECTED PROGRAMME</span><strong>{selected.programme}</strong><span>{selected.institution}</span></div>}
+      {error && <p className="error-message" role="alert">{error}</p>}
+    </div>
+    {formula && <div className="form-panel aggregate-inputs">
+      <span className="section-kicker">VERIFIED FORMULA / {formula.applicableCycle}</span>
+      <h2>Enter your scores</h2>
+      <p className="muted">Only the inputs required by this institution's formula are requested.</p>
+      {formula.components.map(component => <div className="formula-input-group" key={component.key}>
+        <label>{component.label} <span className="muted">{component.weight}%</span></label>
+        {component.kind === "utme_normalized" && <input type="number" min="0" max={component.max_score} value={utmeScore} onChange={e => setUtmeScore(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
+        {component.kind === "post_utme_normalized" && <input type="number" min="0" max={component.max_score} value={postUtmeScore} onChange={e => setPostUtmeScore(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
+        {component.kind === "olevel_grade_points" && component.subject_keys.map(subject => <div className="grade-row" key={subject}><span>{subject}</span><select value={grades[subject] ?? ""} onChange={e => setGrades(current => ({ ...current, [subject]: e.target.value }))}><option value="">Select grade</option>{Object.keys(component.grade_points).map(grade => <option key={grade} value={grade}>{grade}</option>)}</select></div>)}
+      </div>)}
+      <button className="primary-btn" onClick={() => void calculate()} disabled={loading}>{loading ? "Calculating…" : "Calculate my aggregate"} <span>→</span></button>
+      <p className="source-note">Source: <a href={formula.sourceUrl} target="_blank" rel="noreferrer">{formula.sourceTitle} ↗</a><br/>Last checked: {formula.sourceCheckedAt}</p>
+    </div>}
+    {result && <div className="aggregate-result">
+      <span className="section-kicker">YOUR SCREENING AGGREGATE</span>
+      <strong className="aggregate-total">{result.data.displayTotal}<small> / 100</small></strong>
+      {result.data.breakdown.map(item => <div className="breakdown-row" key={item.key}><span>{item.label} ({item.weight}%)</span><b>{item.weightedScore.toFixed(2)}</b></div>)}
+      <div className="breakdown-row total-row"><span>Total aggregate</span><b>{result.data.displayTotal}</b></div>
+      <p>{result.disclaimer}</p>
+    </div>}
+  </div>;
+}
