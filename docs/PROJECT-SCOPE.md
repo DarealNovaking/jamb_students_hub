@@ -2,93 +2,86 @@
 
 ## 1. Product vision
 
-JAMB Match Hub is intended to be a simple, effective, mobile-friendly website that helps Nigerian UTME candidates make better-informed course and institution choices and understand key admission requirements.
+JAMB Match Hub is a simple, effective, mobile-friendly website that helps Nigerian UTME candidates make better-informed course and institution choices, understand admission requirements and calculate institution-specific admission aggregates where complete verified formulas are available.
 
 The product should solve practical admission questions without becoming a large, complicated platform.
 
-## 2. Intended core tools
+## 2. Candidate-facing sections
 
-### 2.1 Course & Institution Matcher
+### 2.1 Admission Finder
 
-The matcher must support both workflows:
+Supports two journeys:
 
-**Workflow A — I have a preferred course**
-- Candidate selects or searches for a preferred course.
-- Candidate supplies their JAMB score and four UTME subjects.
-- The tool identifies institutions offering that course where the supplied information appears to meet the relevant published criteria.
-- Results should explain why an institution appears in the matches and identify any unmet or unverified requirement.
+**I have a course in mind**
+- Candidate supplies JAMB score and four UTME subjects.
+- Candidate searches/selects a preferred course.
+- The tool identifies institutions offering that course where the supplied details appear to meet verified published criteria.
 
-**Workflow B — Show me what may fit**
-- Candidate supplies their JAMB score and four UTME subjects.
-- Candidate explores courses and institutions that may fit those inputs, without first selecting a preferred course.
-- Results should be understandable and filterable without overwhelming the user.
+**Help me explore courses**
+- Candidate supplies JAMB score and four UTME subjects.
+- The tool finds programmes whose verified subject requirements match and whose published minimum UTME score is met, without requiring a preferred course first.
 
-Both workflows must make clear that matching published criteria is not an admission guarantee.
+Results explain why a programme matched, failed or remains unverified. A match is not an admission guarantee.
 
-### 2.2 Admission Chances Calculator
+### 2.2 Aggregate Calculator
 
-Purpose: provide realistic guidance about admission competitiveness.
+- Calculate the actual institution/course/cycle-specific aggregate using the latest applicable verified formula.
+- Request only the inputs used by that formula.
+- Keep eligibility conditions separate from aggregate scoring components.
+- Show the formula, component breakdown, cycle and official source.
+- If the formula is incomplete, disputed, historical or unverified, do not calculate a final aggregate.
+- Never manufacture admission probabilities or imply that a calculated aggregate guarantees admission.
 
-It must distinguish:
-- **Eligibility:** whether the candidate appears to meet published minimum requirements.
-- **Competitiveness:** how the candidate's score compares with credible historical or officially published admission information, where available.
+This replaces the previously proposed Admission Chances Calculator.
 
-It must not manufacture probabilities, promise admission, or disguise incomplete data as certainty. Any historical comparison must identify its source, year and limitations.
+### 2.3 Requirements Checker
 
-### 2.3 O'Level Checker
+One section with two independently usable functions:
 
-Intended coverage:
-- WAEC, NECO and NABTEB.
-- Candidate grades and required credits.
-- English Language and Mathematics requirements where applicable.
-- Course-specific and institution-specific requirements.
-- Accepted examination combinations and applicable restrictions.
-- Clear explanation of missing subjects, insufficient grades or other mismatches.
+**UTME subject combination**
+- Check the four UTME subjects against JAMB guidance and institution/programme-specific requirements.
+- Clearly distinguish general JAMB guidance from institution-confirmed rules.
 
-The checker must use verified requirements and explain when a rule is unknown or needs confirmation.
+**O'Level results**
+- Support WAEC, NECO and NABTEB.
+- Check required subjects, grades/credits, accepted sittings and permitted examination-body combinations.
+- Explain missing credits, insufficient grades and unverified rules.
+- Do not request names, exam numbers, scratch-card details or result-image uploads.
 
-### 2.4 Subject Combination Checker
+### 2.4 Admission Updates
 
-Candidate selects a course and institution and receives the relevant UTME subject combination.
+A small curated section for verified JAMB and institution announcements, screening/Post-UTME notices, admission lists, deadlines and important notices. Each item links to its original source and identifies issuer, date, applicable cycle and current/expired/corrected status.
 
-The tool must account for institution-specific differences where they exist. It should be useful independently, not only as a step inside the Matcher.
+This is not a large standalone news portal. The owner directs and oversees its editorial content.
 
-### 2.5 Admission News
+## 3. Shared data and supporting functionality
 
-A small, curated feed for relevant and verified updates, including:
-- JAMB announcements.
-- Institution admission announcements.
-- Post-UTME registration notices.
-- Admission lists and status updates.
-- Application deadlines and other important admission notices.
+- One shared institution, programme, requirements, formula and source dataset powers all relevant tools.
+- A minimal private admin area manages admissions data and Admission Updates.
+- WhatsApp channel integration provides useful updates and may gate selected additional resources. All four core tools remain accessible without joining.
+- Basic aggregate, privacy-conscious analytics only.
+- Homepage leads with Admission Finder and makes the other three sections easy to find.
 
-This is not intended to become a separate, heavy news portal. Each item should make its institution/source, date and relevance clear.
+## 4. Access, privacy and freshness
 
-## 3. Supporting functionality
-
-- WhatsApp channel integration for optional updates. Access to the tools must not depend on joining the channel.
-- A minimal admin/data-management interface for maintaining requirements and publishing updates.
-- Basic analytics to understand general website usage.
-
-## 4. User experience principles
-
-- Lightweight and mobile-friendly.
-- Clear language suitable for Nigerian UTME candidates.
-- Direct access to the tools without unnecessary steps.
-- Avoid unnecessary accounts, sign-in flows and dashboard complexity.
-- Explain results and mismatches in plain language.
-- Do not overwhelm users with excessive information.
+- No candidate registration, login, profiles or persistent candidate records.
+- Candidate inputs are temporary and may carry between tools during one visit. A fresh visit starts clean.
+- Do not put candidate marks or grades in URLs, analytics or persistent records.
+- Candidates do not select an admission session; use the latest applicable verified information and label the cycle.
+- Only authorised administrators may access the private admin area. No public admin sign-up.
+- JAMB Match Hub remains fully separate from ÑØVÃ ACE JAMB.
 
 ## 5. Out of scope
 
-- Any merger, integration or shared product identity with ÑØVÃ ACE JAMB.
 - Shareable result cards.
 - CAPS Status Explainer.
 - Countdown feature.
 - A large standalone news portal.
-- Unnecessary user accounts or complex dashboards.
-- Unsupported admission guarantees or fabricated chances.
+- Candidate accounts, profiles or candidate login.
+- Generic admission probability predictions.
+- Unsupported admission guarantees or invented requirements/formulas.
+- Any merger or integration with ÑØVÃ ACE JAMB.
 
-## 6. Important product boundary
+## 6. UX and technical references
 
-This document defines the current intended scope, not a final technical specification. Inputs, validation rules, result presentation, edge cases and data sources still need to be worked out during the functional-blueprint and data-planning stages.
+The approved functional details are in the Functional Blueprint. The mobile-first journeys, edge cases and acceptance checks are in the Website Structure and UX Plan. Technology and operations are being planned separately; no provider choice or infrastructure provisioning is final until owner confirmation and security review.
