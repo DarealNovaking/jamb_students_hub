@@ -164,11 +164,19 @@ No reviewer queues, multi-level verification statuses or elaborate approval work
 ## 7. Handling missing, conflicting or outdated information
 
 - Missing: label the relevant result “not available / not verified”; do not infer.
-- Conflicting: prefer neither automatically. Check the newest authoritative source or seek clarification from the institution. Until resolved, do not use the disputed field for a definitive match or aggregate calculation.
+- Conflicting: prefer neither automatically. First confirm that the sources refer to the same course, campus, candidate type and cycle. Then check which authority is competent to set the rule, whether the newer document explicitly replaces the older one, and whether an official correction or clarification exists. If unresolved, do not use the disputed field for a definitive match or aggregate calculation.
+- JAMB IBASS is the national baseline for programme eligibility and UTME subject guidance. A current institution notice may add institution-specific conditions or explain its own process, but an apparent conflict on a core subject/qualification rule must be checked rather than silently overwritten.
+- Conflicting statements inside one institution document are also conflicts. Record the exact passages and ask the admissions office for clarification where the ambiguity changes eligibility or scoring. Until clarified, use the safer non-permissive interpretation for candidate guidance and do not calculate a score that depends on the disputed rule.
 - Outdated: retain the historical record with its cycle/year, but do not use it as the current rule.
 - Course-specific exception: apply it only to the relevant course/campus/variant.
 - Formula changed during a cycle: retain the earlier version for audit context and clearly apply the corrected official version from its stated effective date.
 - Source unavailable later: keep the source metadata already captured, but flag internally for owner re-check before reusing it in a later cycle.
+
+### Practical conflict examples
+
+- **Old formula vs new cycle:** UNILAG's official Admissions Office material contains a 2025/2026 formula, while its 2026/2027 notice confirms the screening exercise but the located notice does not confirm the formula. Keep the 2025/2026 record as historical; do not power a 2026/2027 calculator with it.
+- **Exercise name vs actual method:** FUTA's 2026/2027 notice calls the process “Post-UTME screening”, but the located notice does not give the scoring components. Do not assume that the phrase means a separately sat test or establishes a formula.
+- **Conflicting wording in one guideline:** FUSTECH's 2026/2027 guideline states a one-sitting maximum and its FAQ says results from different bodies cannot be combined, while another passage refers to uploading first and second sitting results. Do not infer permission to combine results from that passage; seek clarification before encoding any exception. The scoring section itself specifies UTME /400 × 70 and five O'Level subject points (A1=6 through C6=1), so the maximum five-subject point total is 30. Programme-specific scored subjects still need confirmation. Source: https://admissions.fustech.edu.ng/applicant/guidelines.
 
 ## 8. Initial build priority for data coverage
 
@@ -205,11 +213,21 @@ These are research cases to validate that the data model can represent different
 
 These cases provide coverage for hybrid, screening, grade-point and Post-UTME workflows, plus the critical “do not calculate when unknown” state.
 
-## 11. Open Stage 2 work
+## 11. Stage 2 progress and remaining work
 
-- Determine the exact source hierarchy for difficult cases where JAMB IBASS and an institution notice differ.
-- Build the initial institution/course catalogue and decide the pilot coverage.
-- Inspect representative current-cycle formula notices in detail and translate them into a consistent structured formula schema.
-- Decide the practical update schedule for admission notices and institution data.
-- Confirm how to represent institutions whose method is credential screening without a separately scored Post-UTME.
-- Define the minimal source capture and formula test procedure for the admin interface.
+Completed in the planning documents:
+- Shared logical data model for institutions, programmes, cycles, sources, requirements, UTME subject combinations, aggregate formula versions/components and Admission Updates.
+- Formula execution safeguards, formula versioning and a simple source-capture/test procedure for admins.
+- Source conflict hierarchy and examples covering old-cycle formulas, ambiguous “Post-UTME screening” labels and conflicting wording inside one institution guideline.
+- Pilot candidate set and strict activation rule: a live calculator is enabled only when all current formula components and programme-level inputs are verified.
+- Representative formula translations for UNILORIN, KWASU, FUSTECH, UNILAG and FUTA, including incomplete and unavailable states.
+
+Detailed schema and examples: `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`.
+
+Remaining Stage 2 work:
+- Confirm at least one launch programme's complete current-cycle requirements and formula from the official source, including any unclear scoring or sitting rule.
+- Choose a manageable initial programme list based on verified data completeness.
+- Set the owner's practical review rhythm for live deadlines and cycle changes.
+- Confirm a simple correction/withdrawal routine for Admission Updates.
+
+Do not mark Stage 2 complete until these remaining operational checks are settled or explicitly recorded as launch limitations.
