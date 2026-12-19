@@ -16,7 +16,7 @@ The Course & Institution Matcher has been worked through as the first feature. I
 - Search using a preferred course, JAMB score and four UTME subjects.
 - Explore possible courses and institutions using JAMB score and four UTME subjects, without choosing a course first.
 
-The Admission Chances Calculator functional blueprint has now been reviewed and approved, including its proposed inputs, staged processing, result categories/details and safeguards. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
+The Admission Chances Calculator and O'Level Checker functional blueprints have now been reviewed and approved, including their proposed inputs, processing, result categories/details and safeguards. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
 
 Product-wide corrections approved during review: candidates will not select an admission session; the website will automatically use the latest applicable verified information. No user registration, login or profiles will be required. WhatsApp channel integration is important, and selected features/resources will be gated behind joining the channel; exact gates and membership verification remain to be defined.
 
@@ -69,6 +69,6 @@ Testing should cover:
 
 ## Current checkpoint
 
-**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed; Admission Chances Calculator functional blueprint approved; product-wide principles reviewed and approved with corrections.  
+**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed; Admission Chances Calculator and O'Level Checker functional blueprints approved; product-wide principles reviewed and approved with corrections.  
 **In progress:** Review of the remaining functional blueprint sections (O'Level Checker, Subject Combination Checker, Admission News, shared data/admin and supporting website features).  
 **Not started:** Hosting/deployment selection and application development.
