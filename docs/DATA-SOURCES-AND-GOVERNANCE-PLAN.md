@@ -143,6 +143,16 @@ Keep the owner's workload manageable.
 - Recheck time-sensitive notices and deadlines while they remain active.
 - When a new cycle has not yet published a rule, do not silently present last cycle's formula as current. It may be shown as clearly labelled historical information only if that is useful; it must not power a current-cycle calculation.
 
+### Practical review rhythm
+
+Keep the routine realistic for one owner:
+- **Outside active admission periods:** one monthly sweep of the official JAMB source and the pilot institutions' admissions pages.
+- **At the start of a new cycle:** check the current JAMB/IBASS guidance and each pilot institution's new official admission notice before activating cycle-specific records.
+- **During active admission/screening periods:** check the pilot institutions' official notice pages once or twice a week; check published deadline notices again before the deadline where practical.
+- **Admission Updates:** review every currently published time-sensitive item at least weekly while it remains active. Recheck immediately when a correction, extension or withdrawal is reported.
+- **Before publishing any deadline-sensitive item:** open the original official notice, confirm the deadline and current status, and record the check date.
+- A deadline passing does not by itself prove that a notice is expired if the institution may have extended or replaced it; check for an official update before changing its status.
+
 ### Event-triggered checks
 Recheck affected records when:
 - JAMB publishes a new brochure, eligibility guidance or admission policy.
