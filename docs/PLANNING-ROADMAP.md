@@ -6,34 +6,42 @@ JAMB Match Hub is being planned before implementation. Keep it lightweight, mobi
 
 **Status: COMPLETE — approved 2026-12-19.**
 
-The candidate-facing product has four sections:
+The approved candidate-facing product has four sections:
 
 1. **Admission Finder** — discover suitable courses and institutions using JAMB score and four UTME subjects, either by searching a preferred course or exploring possible options.
-2. **Aggregate Calculator** — calculate the aggregate using the selected institution's actual, latest applicable verified admission formula. Screening-based institutions request the JAMB, UTME and O'Level information their formula requires. Post-UTME institutions request JAMB, Post-UTME and any other required components. Eligibility requirements are distinct from aggregate components. Never invent formulas or admission probabilities.
-3. **Requirements Checker** — combines two functions: UTME subject-combination checking and O'Level result checking. It can be used independently or reached from Admission Finder and Aggregate Calculator.
+2. **Aggregate Calculator** — calculate the aggregate using the selected institution's actual, latest applicable verified admission formula. Screening-based institutions request the inputs their formula requires; Post-UTME institutions request their actual scoring components. Eligibility requirements are distinct from aggregate components. Never invent formulas or admission probabilities.
+3. **Requirements Checker** — two independently usable functions: UTME subject-combination checking and O'Level result checking.
 4. **Admission Updates** — a small curated section for verified JAMB and institution announcements, screening/Post-UTME notices, admission lists and deadlines. The owner directs and oversees its editorial content.
 
 The sections reuse one central institution/course/requirements dataset rather than maintaining duplicate requirements. No candidate registration, login or profiles. No candidate-facing admission-session selection; automatically use the latest applicable verified information. Relevant candidate inputs may carry across sections during one visit only and must be cleared on exit.
 
-Supporting decisions: simple private admin area; owner verifies information before adding/changing it; friendly value-led WhatsApp invitation with selected gates to be decided later; basic aggregate/privacy-conscious analytics; mobile-first homepage. JAMB Match Hub remains fully separate from ÑØVÃ ACE JAMB.
+Supporting decisions: simple private admin area; owner verifies information before adding/changing it; friendly value-led WhatsApp invitation with selected gates only for additional resources; basic aggregate/privacy-conscious analytics; mobile-first homepage. JAMB Match Hub remains fully separate from ÑØVÃ ACE JAMB.
 
-## Stage 2 — Data sources, requirements and maintenance (current)
+## Stage 2 — Data sources, requirements and maintenance
 
-Define the data foundation before design or coding:
-- Institution and course catalogue: official names, campuses/variants, locations and course availability.
-- UTME subject combinations: JAMB guidance and institution-specific official requirements.
-- O'Level requirements: required subjects, grades/credits, accepted examination bodies and sitting combinations.
-- Admission methods: identify whether each institution/course uses screening, Post-UTME or another method.
-- Aggregate formulas: exact components, weightings, scoring scales, rounding rules and any course-specific variations.
-- Minimum UTME scores and other mandatory eligibility conditions, kept separate from aggregate components.
-- Admission notices: authoritative issuer, original link, dates, deadlines and current/expired/corrected status.
-- Source hierarchy, applicable cycle/year, date checked, update triggers and a lightweight correction process.
+**Status: IN PROGRESS — one pilot verification and launch-data decisions remain.**
 
-The owner verifies information before adding or changing it. Retain source references and applicable cycle/year, but do not create an elaborate verification-status workflow. When a formula or requirement cannot be verified, mark it unavailable for calculation rather than guessing.
+The shared logical data model and formula schema are documented in `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. The source hierarchy, conflict handling, admin source-capture process and owner update rhythm are documented in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`.
 
-Initial research confirms JAMB IBASS as the starting point for general programme eligibility, O'Level and UTME subject-combination guidance. JAMB's published guidance also confirms that there is no uniform national institutional cut-off. Current institution notices demonstrate different aggregate methods; formulas must be collected and implemented individually.
+Key rules:
+- JAMB IBASS is the starting point for national/programme-level eligibility, O'Level and UTME subject-combination guidance.
+- Current institution-specific official notices and admissions portals establish institution-specific requirements and aggregate formulas.
+- Secondary websites and social posts can help discover a notice but cannot be the sole source for a current rule or formula.
+- No uniform national institutional cut-off or aggregate formula is assumed.
+- Minimum UTME scores, O'Level credits, sitting limits and other eligibility conditions are stored separately from aggregate scoring components.
+- Never carry a formula into a new cycle without current confirmation. If a required component, scoring scale or transformation is missing, do not calculate a guessed aggregate.
+- Owner verifies information before adding/changing it. Keep source, cycle and checked-date evidence without an elaborate review bureaucracy.
+- Begin with a small, carefully verified programme set and expand gradually.
 
-The shared logical data model and formula schema are now documented in `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. It covers institution/programme/cycle/source records, reusable requirement rules, formula versions and components, Admission Updates, source precedence, formula execution safeguards, five representative institution cases and pilot activation rules. The source/governance plan now includes practical conflict examples, an admin source-capture/test process and a manageable owner review rhythm (monthly outside active admission periods; weekly or twice-weekly during active periods). FUSTECH is a useful formula test case, but its portal currently shows no active 2026/2027 session, so no live calculator launch candidate has yet been approved.
+**Pilot candidate:** FUHSI B.Sc. Biochemistry, 2026/2027. FUHSI's official admissions page publishes a reproducible 70/30 UTME/O'Level formula, grade points, five scored O'Level subjects and a worked example. The programme's requirements are also documented. However, the interactive JAMB IBASS cross-check has not been completed and owner source review remains outstanding. This is a formula-complete candidate, not yet an approved live calculator programme.
+
+The FUHSI application portal's current status is time-sensitive. A previous check found it displaying 2026/2027 registration instructions; recheck the live portal and its official notices before publishing any claim that registration is open or closed. Do not confuse a published formula/cut-off reference with an open application or admission guarantee.
+
+Remaining Stage 2 work:
+- Complete the actual IBASS selection/check for the FUHSI Biochemistry programme, or explicitly document the limitation and exclude the programme from launch until independently resolved.
+- Owner reviews the source evidence and worked formula test.
+- Settle the small initial institution/programme dataset and the owner correction/update routine.
+- Ensure every launch record has source, applicable cycle and checked date.
 
 ## Stage 3 — Website structure and user experience
 
@@ -41,45 +49,48 @@ The shared logical data model and formula schema are now documented in `docs/DAT
 
 The complete mobile-first UX plan is in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It defines the homepage and compact navigation; both Admission Finder journeys; institution-specific Aggregate Calculator inputs, outputs and failure states; independent UTME and O'Level checker flows; curated Admission Updates; session-only candidate input continuity; non-obstructive WhatsApp invitations and honest self-confirmation gates; and the minimal private admin experience.
 
-The plan also specifies low-end Android/slow-network requirements, accessibility, data freshness, empty/error states, reset behaviour, privacy constraints and 23 UX acceptance checks. Visual styling and detailed mockups are deferred; they are not prerequisites for choosing the technology architecture.
+The plan also specifies low-end Android/slow-network requirements, accessibility, data freshness, empty/error states, reset behaviour, privacy constraints and 23 UX acceptance checks. Visual styling and detailed mockups are deferred until implementation planning is complete.
 
-The FUHSI IBASS cross-check remains a Stage 2 data-verification dependency and does not block completion of the UX baseline. No programme is live-calculator approved until that check and owner source review are completed.
+The FUHSI IBASS cross-check is a Stage 2 data-verification dependency and does not block completion of the UX baseline. No programme is live-calculator approved until its own verification and owner review are complete.
 
 ## Stage 4 — Technology and operations
 
-After product, data and UX planning, choose the frontend/backend, database, admin access/security, hosting/domain, backups, monitoring, maintenance and costs. No hosting or deployment choice is finalized.
+**Status: IN PROGRESS — architecture recommendation and security/operations baseline documented.**
+
+See `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md`.
+
+Recommended starting stack:
+- React + TypeScript + Vite frontend.
+- Supabase Postgres for the shared relational admissions dataset.
+- Supabase Auth for invited/authorised admins only; no candidate accounts.
+- Netlify static hosting connected to the private GitHub repository.
+- Dedicated JAMB Match Hub domain.
+
+The technology plan now includes public-read/admin-write boundaries, RLS and least-privilege requirements, candidate-input privacy, a security threat-control matrix, admin accountability, environment separation, deployment checks and backup/recovery policy.
+
+Current provider check (2026-12-19): Supabase Free is suitable for development/testing but pauses inactive projects and does not include automatic backups. Supabase Pro currently starts at US$25/month and includes daily backups retained for seven days. Netlify currently lists a $0 Free plan with deploy previews and custom-domain support. Recheck exact quotas, pricing and terms before provisioning. Do not mistake a free development setup for a production recovery plan.
+
+Stage 4 exit criteria:
+- Owner confirms the recommended stack or selects an alternative.
+- Public-read/admin-write access design is reviewed and database security tests are defined.
+- Admin invitation, revocation and account-protection procedure is agreed.
+- Backup/restore and deployment rollback are practical and tested.
+- Current provider pricing/limits and domain costs are checked.
+- Production privacy and candidate-input rules are included in implementation tests.
+- Stage 2 pilot verification is complete, or the initial release explicitly withholds calculator results for unverified programmes.
+
+No services have been provisioned and no application code is authorised yet.
 
 ## Stage 5 — Development and testing
 
-Begin implementation only after the preceding planning is sufficiently complete. Test institutional formula accuracy, source freshness, course matching, UTME/O'Level rules, missing/conflicting data handling, privacy/session clearing, admin workflows, mobile usability, accessibility and performance.
+Begin implementation only after the preceding planning is sufficiently complete. Test institutional formula accuracy, source freshness, course matching, UTME/O'Level rules, missing/conflicting data handling, privacy/session clearing, admin workflows, database access controls, mobile usability, accessibility, backup restoration and performance.
 
-## Current checkpoint
+## Current checkpoint — 2026-12-19
 
-**Completed:** Product scope and boundaries; consolidated four-section functional blueprint; institution-specific Aggregate Calculator direction; central shared data approach; no-account/session-only candidate experience; supporting admin, WhatsApp, analytics and Admission Updates direction.
+**Completed:** Stage 1 functional blueprint; Stage 3 UX baseline.
 
-**Current:** Stage 2 — source hierarchy, shared logical data model, aggregate formula schema, representative formula translations, pilot candidate set, conflict handling and admin source-capture/test process are documented in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md` and `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. FUHSI B.Sc. Biochemistry is the strongest formula-complete pilot candidate, but the interactive JAMB IBASS cross-check and owner source review remain outstanding. Stage 2 also requires finalising the small launch programme list and operational update/correction routine.
+**Active:** Stage 2 data verification and Stage 4 technology/operations planning can proceed in parallel. Stage 2's FUHSI IBASS cross-check, owner source review and launch dataset remain open. Stage 4's recommended stack, security model, provider cost/backup comparison and operational controls are documented but not owner-approved.
 
-**Completed:** Functional blueprint and UX planning baseline.
+**Not started:** Infrastructure provisioning, application development and deployment.
 
-**Current:** Stage 4 — initial technology and operations recommendation documented in `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md`. The proposed baseline is React + TypeScript + Vite, Supabase Postgres/Auth for shared admissions data and private admin access, and Netlify static hosting. This remains a recommendation pending owner confirmation, security design review and current provider-plan checks.\n\n**Not started:** Application development and deployment.
-
-
-### Follow-up research checkpoint — 2026-12-19
-
-A fresh official-source re-check found that FUSTECH's undergraduate portal exposes programme-level UTME/O'Level requirements for 34 programmes, but its one-sitting rule conflicts with a reminder in its guidelines about uploading first and second sitting results. Its portal also reports no active 2026/2027 session. KWASU's 2026/2027 notice confirms 70/30 but omits the grade conversion and exact scored-subject selection. UNILORIN's 2026/2027 notice confirms 50/30/20 and some programme-specific one-sitting conditions, but not all transformations needed to reproduce the aggregate. These findings are recorded in the source/governance plan. No live calculator programme is approved yet; do not guess missing scoring details.
-
-
-### New pilot candidate identified — 2026-12-19
-
-FUHSI's official 2026/2027 admissions page publishes a fully reproducible 70/30 UTME/O'Level formula, explicit grade points, the five O'Level subjects counted and a worked calculation. Its official B.Sc. Biochemistry programme page independently confirms the matching UTME and O'Level requirements. This is now the strongest first pilot candidate, pending a JAMB IBASS cross-check and owner verification. Its 2026/2027 application portal is closed to new applications, so any displayed formula and 50.3% Biochemistry cut-off must be clearly labelled as 2026/2027 reference information, not an open application notice or admission guarantee. Full evidence and test case are recorded in the source/governance plan and formula schema.
-
-
-## Stage 3 — Website structure and user experience (completed 2026-12-19)
-
-Stage 3 UX planning is complete while the final FUHSI IBASS cross-check remains open. The FUHSI 2026/2027 formula and programme requirements are sufficiently documented to design realistic screens and calculation flows, but the programme must not be activated in a live calculator until the IBASS check is completed and owner source review is recorded.
-
-The initial UX plan is documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It defines the mobile-first homepage, four-section navigation, both Admission Finder journeys, the institution-specific Aggregate Calculator flow, the independent Requirements Checker functions, curated Admission Updates, session-only carry-over, the minimal admin experience, and safe WhatsApp gate behaviour.
-
-**Current:** Stage 4 technology and operations planning is now active. The initial architecture recommendation is documented in `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md`; it is not yet owner-approved and no services have been provisioned. Stage 2 remains an open data-verification dependency: complete the FUHSI IBASS cross-check and owner source review before activating that programme's calculator, and settle the small launch dataset and update/correction routine. Stage 3 UX is complete.
-
-**Next:** Finish the security/access-control design, backup/restore and cost checks. Then present only the genuine owner decisions (stack/domain/admin access) before any provisioning or coding. No coding or deployment yet.
+**Next:** Complete the Stage 4 security and recovery design, then present only the few genuine owner decisions: technology stack, domain and initial authorised admin list. Keep the FUHSI IBASS verification as an explicit gate before enabling its calculator.
