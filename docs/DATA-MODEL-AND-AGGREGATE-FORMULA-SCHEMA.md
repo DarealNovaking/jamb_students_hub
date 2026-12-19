@@ -299,3 +299,22 @@ Stage 2 is complete only when:
 - Admin source capture and formula testing are defined.
 
 The schema and pilot approach are now documented. Remaining Stage 2 work is to finish source-conflict examples, verify complete formula details for at least one launch candidate, and settle the practical update cadence for the owner. UX planning should begin only after those points are resolved or explicitly documented as launch limitations.
+
+
+## 12. Additional complete-formula test case — FUHSI Biochemistry (2026/2027)
+
+FUHSI's official admissions page publishes a fully reproducible UTME screening formula:
+- UTME: (score / 400) × 70.
+- O'Level: (sum of five subject points / 40) × 30.
+- Grade map: A1=8, B2=7, B3=6, C4=5, C5=4, C6=3.
+- Scored subjects: English Language, Mathematics, Physics, Chemistry and Biology.
+- Maximum aggregate: 100.
+- Official worked example: UTME 273; O'Level total 24/40; UTME contribution 47.78; O'Level contribution 18.00; final 65.78/100.
+
+The official B.Sc. Biochemistry programme page independently confirms UTME subjects English, Physics, Chemistry and Biology, and O'Level credits in English, Mathematics, Physics, Chemistry and Biology, with WAEC/NECO/NABTEB accepted at up to two sittings. Sources:
+- Formula and 2026/2027 departmental cut-offs: https://fuhsi.edu.ng/admissions.html
+- Programme-specific requirements: https://fuhsi.edu.ng/academics/programmes/biochemistry/
+
+**Pilot status:** FUHSI B.Sc. Biochemistry is the first strong complete-formula pilot candidate. Final activation remains subject to a current JAMB IBASS cross-check and owner verification. The 2026/2027 application portal is closed to new applications, so display the formula and departmental cut-off only with the 2026/2027 cycle label; do not imply applications are open. The published 2026/2027 Biochemistry cut-off is 50.3% for merit and the listed catchment columns. It is a cycle-specific reference, not a prediction or admission guarantee.
+
+**Acceptance test:** Reproduce FUHSI's published example exactly to two displayed decimal places: (273/400 × 70) + (24/40 × 30) = 65.78/100. Keep internal precision until display rounding.
