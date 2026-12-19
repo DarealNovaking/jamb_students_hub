@@ -31,7 +31,9 @@ Define the data foundation before design or coding:
 
 The owner verifies information before adding or changing it. Retain source references and applicable cycle/year, but do not create an elaborate verification-status workflow. When a formula or requirement cannot be verified, mark it unavailable for calculation rather than guessing.
 
-Initial research confirms JAMB IBASS as the starting point for general programme eligibility, O'Level and UTME subject-combination guidance. JAMB's published guidance also confirms that there is no uniform national institutional cut-off. Current institution notices demonstrate different aggregate methods; formulas must be collected and implemented individually. See the Stage 2 plan for the source hierarchy, formula data model, update triggers and safeguards.
+Initial research confirms JAMB IBASS as the starting point for general programme eligibility, O'Level and UTME subject-combination guidance. JAMB's published guidance also confirms that there is no uniform national institutional cut-off. Current institution notices demonstrate different aggregate methods; formulas must be collected and implemented individually.
+
+The shared logical data model and formula schema are now documented in `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. It covers institution/programme/cycle/source records, reusable requirement rules, formula versions and components, Admission Updates, source precedence, formula execution safeguards, five representative institution cases and pilot activation rules. The source/governance plan now includes practical conflict examples and an admin source-capture/test process.
 
 ## Stage 3 — Website structure and user experience
 
@@ -49,6 +51,6 @@ Begin implementation only after the preceding planning is sufficiently complete.
 
 **Completed:** Product scope and boundaries; consolidated four-section functional blueprint; institution-specific Aggregate Calculator direction; central shared data approach; no-account/session-only candidate experience; supporting admin, WhatsApp, analytics and Admission Updates direction.
 
-**Current:** Stage 2 — initial source hierarchy, shared data structure, institution-specific aggregate formula requirements and lightweight maintenance process drafted in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`. Further work remains on pilot coverage, representative formula validation and difficult source conflicts.
+**Current:** Stage 2 — source hierarchy, shared logical data model, aggregate formula schema, representative formula translations, pilot candidate set, conflict handling and admin source-capture/test process documented in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md` and `docs/DATA-MODEL-AND-AGGREGATE-FORMULA-SCHEMA.md`. Stage 2 remains open until at least one launch programme's complete current-cycle requirements/formula are verified and the owner's update rhythm is settled.
 
 **Not started:** Final UX/design, technology/hosting decisions, application development and deployment.
