@@ -12,10 +12,10 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!initialProgramme) return;
+    if (!initialProgramme || selected?.id === initialProgramme.id) return;
     setSelected(initialProgramme); setFormula(null); setResult(null); setError(""); setLoading(true);
     getAggregateFormula(initialProgramme.id).then(setFormula).catch(e => setError(e instanceof Error ? e.message : "A verified formula is not available.")).finally(() => setLoading(false));
-  }, [initialProgramme]);
+  }, [initialProgramme, selected?.id]);
 
   const search = async () => {
     setLoading(true); setError(""); setProgrammes([]); setSelected(null); onProgrammeChange(null); setFormula(null); setResult(null);
