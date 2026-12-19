@@ -96,10 +96,10 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
   const [searched, setSearched] = useState(false);
 
   useEffect(() => {
-    if (!initialProgramme) return;
+    if (!initialProgramme || selected?.id === initialProgramme.id) return;
     setSelected(initialProgramme); setProgrammes([initialProgramme]); setLoading(true); setError("");
     getProgrammeRequirements(initialProgramme.id).then(setRules).catch(e => setError(e instanceof Error ? e.message : "Requirements are unavailable.")).finally(() => setLoading(false));
-  }, [initialProgramme]);
+  }, [initialProgramme, selected?.id]);
 
   const search = async () => {
     setLoading(true); setError(""); setSelected(null); setRules([]); setSearched(true);
