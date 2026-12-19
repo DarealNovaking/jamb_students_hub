@@ -1,10 +1,10 @@
-# JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
+# JAMB Match Hub — Functional Blueprint
 
-> **Status: FUNCTIONAL BLUEPRINT SECTIONS REVIEWED — Product-wide principles, five core features, shared data approach, Minimal Admin Interface, supporting website features and cross-feature flows approved; final consolidated blueprint review remains**
+> **Status: FUNCTIONAL BLUEPRINT SECTIONS REVIEWED — Product-wide principles, four main candidate-facing sections, shared data approach, Minimal Admin Interface, supporting website features and cross-feature flows approved; final consolidated blueprint review remains**
 >
-> This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
+> This document consolidates proposed behaviour for all four agreed candidate-facing sections and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
-> Existing confirmed scope and decisions remain authoritative. In particular, the Course & Institution Matcher supports both agreed workflows, the Admission Chances Calculator follows a staged evidence-led approach, and the five core features remain separate tools that reuse shared verified data where appropriate.
+> Existing confirmed scope and decisions remain authoritative. In particular, the Admission Finder supports both agreed workflows, the Aggregate Calculator follows a staged evidence-led approach, and the four main candidate-facing sections remain separate tools that reuse shared verified data where appropriate.
 
 ## 1. Product-wide principles
 
@@ -12,8 +12,8 @@
 
 - Keep the website lightweight, mobile-friendly, clear and useful to Nigerian UTME candidates.
 - Use plain language and explain why a result was produced.
-- Do not invent institution requirements, cut-offs, admission chances, dates or subject combinations.
-- Every requirement or admission update should have a source, applicable session/year, verification status and last-checked date.
+- Do not invent institution requirements, cut-offs, aggregate scores, dates or subject combinations.
+- Every requirement or admission update should retain its source, applicable cycle/year and last-checked date. The owner verifies information before adding or changing it; no elaborate internal verification-status workflow is required.
 - Distinguish official current requirements from historical information, estimates and unverified reports.
 - Missing or conflicting data must be shown as unknown or requiring verification, never silently treated as a pass.
 - Do not imply that matching a requirement or receiving a favourable assessment guarantees admission.
@@ -21,7 +21,7 @@
 - Avoid collecting personal information that is not necessary to perform the requested check.
 - Reuse one central institution, course and requirements dataset rather than separately maintaining the same facts in multiple tools.
 
-## 2. Course & Institution Matcher
+## 2. Admission Finder
 
 **Purpose:** Help candidates discover institutions and courses that may fit their UTME profile.
 
@@ -43,23 +43,24 @@
 - Preferred course (Workflow A only).
 - Optional filters: institution type (federal, state or private), state, and a preferred institution or location.
 
-The optional filters should narrow results, not change eligibility rules. Confirm whether all filters are useful before implementation. The candidate must not be asked to select an admission session; the Matcher should automatically use the latest applicable verified information.
+The optional filters should narrow results, not change eligibility rules. Confirm whether all filters are useful before implementation. The candidate must not be asked to select an admission session; Admission Finder automatically uses the latest applicable verified information.
 
 ### Proposed processing
 
 1. Validate the score and ensure four UTME subjects have been supplied.
-2. Check that the course is offered by the institution for the selected session.
+2. Check that the course is offered by the institution for the latest applicable verified admission cycle.
 3. Compare the score with the institution/course's published minimum where a current, credible value exists.
 4. Compare the four UTME subjects with the applicable official subject requirements.
 5. Check any other mandatory UTME-stage criteria that are explicitly part of the dataset.
 6. Keep O'Level and other admission stages clearly separate unless the candidate opens the relevant checker or the product owner later approves a combined workflow.
 7. Do not create a match from missing or unverified requirements.
 
-### Proposed result categories
+### Result categories
 
-- **UTME criteria matched:** the profile meets the verified UTME criteria that the Matcher actually checked. This is not full admission eligibility.
-- **Needs verification:** a relevant requirement is unavailable, unclear, conflicting or not confirmed for the selected session.
-- **Does not match:** the profile fails a verified mandatory criterion.
+- **Aggregate calculated:** show the institution-specific aggregate and its breakdown.
+- **Eligibility requirement not met:** a verified mandatory requirement is not satisfied; explain this separately from the aggregate.
+- **Additional input required:** the candidate has not supplied a component required by the institution's method.
+- **Formula unavailable or unverified:** no reliable calculation can be made yet.
 
 ### Proposed result details
 
@@ -81,7 +82,7 @@ The optional filters should narrow results, not change eligibility rules. Confir
 - If no results match, explain why and let the candidate adjust their score, course or filters.
 - Never label a UTME-only match as an admission offer or guarantee.
 
-## 3. Admission Chances Calculator
+## 3. Aggregate Calculator
 
 **Review status: APPROVED (2026-12-19).** The owner approved all proposals in this section, including the staged evidence-led approach, proposed inputs, processing stages, result categories, result details and safeguards. Apply the product-wide corrections in Section 1: no candidate-facing session selection and no user accounts/profiles.
 
@@ -91,38 +92,24 @@ The optional filters should narrow results, not change eligibility rules. Confir
 
 This feature should launch as a reliable admission assessment tool, not a comprehensive prediction engine. Begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula. Add historical competitiveness context gradually when credible, relevant and dated data is available. Do not manufacture probabilities or allow missing historical data to block useful checks.
 
-### Proposed inputs
+### Inputs and institution-specific methods
 
-- Institution.
-- Preferred course.
-- JAMB score.
-- Four UTME subjects.
-- O'Level examination type(s), subjects and grades, including whether results are from one or two sittings where this affects the institution's rules.
-- Post-UTME score only if the selected institution/course/session uses a Post-UTME score and the candidate has one.
-- Screening aggregate only if it is an official or institution-calculated value the candidate can provide or the system can calculate transparently.
-- Other admission factors only when the selected institution publishes a relevant rule and the information is genuinely needed.
+- Institution and course.
+- **Screening-based institutions:** JAMB score, required UTME subject information where the institution's formula uses it, and required O'Level subjects/grades/credits and sitting details where applicable.
+- **Post-UTME institutions:** JAMB score, Post-UTME score and any other inputs explicitly required by that institution's published formula.
+- The interface must identify the institution's method and request only the information needed for that formula. Do not ask every candidate for Post-UTME scores when the institution does not use them, or request O'Level grades as aggregate components when they are only eligibility requirements.
 
-Do not request name, phone number, email, JAMB registration number or date of birth for a basic assessment.
+Do not request name, phone number, email, JAMB registration number or date of birth.
 
-### Proposed processing stages
+### Calculation process
 
-**Stage 1 — Verified eligibility**
-- Check current published minimum UTME score.
-- Check UTME subject requirements.
-- Check O'Level credits, grades, required subjects and accepted sittings/combinations.
-- Check other explicit mandatory conditions supported by verified data.
-- Identify unmet, met and unknown requirements separately.
-
-**Stage 2 — Aggregate calculation**
-- Calculate an aggregate only where the institution's formula for the selected session is available and verified.
-- Show the formula and the candidate's component scores.
-- Do not assume one institution's formula applies to another.
-- If the candidate has not supplied a required component, explain what is missing instead of guessing.
-
-**Stage 3 — Historical competitiveness (later/conditional)**
-- Compare with historical admission information only when the data is credible, relevant to the same course/institution and clearly dated.
-- Explain that past patterns do not determine the current session.
-- If there is not enough reliable information, say that a competitiveness comparison is unavailable.
+1. Identify the latest applicable verified admission method for the selected institution and course.
+2. Determine whether the institution uses screening, Post-UTME or another officially documented method.
+3. Request only the components required by that institution's formula.
+4. Check mandatory eligibility requirements separately from aggregate components. A requirement may determine eligibility without contributing points to the aggregate.
+5. Apply the institution's verified formula and show the component breakdown and calculation.
+6. If the formula or a required component is unavailable or unverified, do not calculate an invented aggregate. Explain what is missing.
+7. Clearly identify candidate-entered scores and do not imply that an unofficial/candidate-supplied value has been institutionally verified.
 
 ### Proposed result categories
 
@@ -142,19 +129,18 @@ Avoid a single unexplained percentage such as “87% chance”. Do not use label
 - UTME subject assessment.
 - O'Level assessment.
 - Aggregate score and calculation breakdown, if available.
-- Historical comparison, only if supported.
 - Specific next steps or missing information.
 - Sources, session/year and last-verified dates.
 
 ### Edge cases and safeguards
 
-- Do not infer eligibility from JAMB score alone.
-- Do not assume all institutions use the same aggregate formula.
-- Do not treat a general departmental or institutional cut-off as a course-specific admission guarantee.
-- If a candidate enters a Post-UTME or aggregate value that cannot be verified, label it as candidate-supplied and do not present it as institution-confirmed.
-- Keep historical data visibly separate from current official requirements.
+- Never use one universal aggregate formula for all institutions.
+- Do not confuse eligibility requirements with aggregate-score components.
+- Do not invent missing formulas, weights, cut-offs or component values.
+- Keep candidate-supplied scores clearly identified.
+- A calculated aggregate is not an admission guarantee.
 
-## 4. O'Level Checker
+## 4. Requirements Checker — O'Level
 
 **Review status: APPROVED (2026-12-19).** The owner approved all proposals in this section, including course/institution-specific and general checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject result entry, validation, result categories/details and safeguards. Apply the product-wide corrections in Section 1: no candidate-facing admission-session selection and no user accounts/profiles.
 
@@ -165,7 +151,7 @@ Avoid a single unexplained percentage such as “87% chance”. Do not use label
 - **Course/institution check:** candidate selects institution and course, then checks results against the relevant requirements.
 - **General result check:** candidate checks basic credit requirements without selecting a particular course/institution, with a clear note that general checks cannot replace institution-specific assessment.
 
-The general mode is a suggestion for review, not an already confirmed requirement.
+The general result-check mode is approved. It must clearly explain that a general check does not establish eligibility for a particular institution or course.
 
 ### Proposed inputs
 
@@ -202,7 +188,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - Missing or insufficient subjects.
 - Sitting/combination assessment.
 - Plain-language explanation and possible next step.
-- Source, applicable session/year and last-verified date.
+- Source, applicable cycle/year and last-verified date.
 
 ### Edge cases and safeguards
 
@@ -212,7 +198,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - Handle equivalent subject names carefully and preserve the original subject label where useful.
 - If no institution/course is selected, do not claim that the result qualifies the candidate for a particular programme.
 
-## 5. Subject Combination Checker
+## 5. Requirements Checker — UTME Subject Combination
 
 **Review status: APPROVED (2026-12-19).** The owner approved the proposed workflow, including checking both JAMB's general subject-combination guidance and the selected institution's officially published requirements. Institution-specific requirements may differ; the checker must not assume every institution has a different combination, nor assume they are all identical. Where institution-specific information cannot be verified, clearly label any available guidance as general rather than institution-confirmed.
 
@@ -238,7 +224,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - Course and institution selected.
 - Required UTME subjects, clearly listed.
 - Any accepted alternative or institution-specific condition, if officially documented.
-- Source and applicable year/session.
+- Source and applicable cycle/year.
 - A short explanation of any important caveat.
 
 ### Edge cases and safeguards
@@ -300,7 +286,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 
 ## 7. Shared data and requirements records
 
-**Review status: APPROVED WITH SIMPLIFICATION (2026-12-19).** The owner approved the central database approach: one shared set of institution, course and admission-requirement records reused by the relevant tools. The proposed multi-level data-quality status system and elaborate verification workflow were rejected as unnecessary. The owner will personally verify information before adding or changing it. Keep record-keeping practical and lightweight, retaining the source and applicable year/session where relevant.
+**Review status: APPROVED WITH SIMPLIFICATION (2026-12-19).** The owner approved the central database approach: one shared set of institution, course and admission-requirement records reused by the relevant tools. The proposed multi-level data-quality status system and elaborate verification workflow were rejected as unnecessary. The owner will personally verify information before adding or changing it. Keep record-keeping practical and lightweight, retaining the source and applicable cycle/year where relevant.
 
 ### Proposed record groups
 
@@ -311,16 +297,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 - UTME score requirements: minimum score, applicable course/institution and session.
 - Aggregate rules: formula, components and applicable session.
 - Historical competitiveness records: value/measure, course, institution, year, source and limitations.
-- Source/verification metadata: source URL or document reference, source type, date checked, applicable year/session, verification status and reviewer.
-
-### Proposed data-quality statuses
-
-- **Verified current:** confirmed against an authoritative source for the applicable cycle.
-- **Verified historical:** authentic information from a past cycle, clearly labelled with its year.
-- **Needs review:** incomplete, conflicting or awaiting confirmation.
-- **Unavailable:** no reliable information found.
-
-These labels are proposed for internal data management; the public-facing wording may be simpler.
+- Source details: source URL or document reference, source type, date checked and applicable cycle/year.
 
 ## 8. Minimal admin and data-management interface
 
@@ -382,10 +359,10 @@ These labels are proposed for internal data management; the public-facing wordin
 
 ### Agreed homepage direction
 1. Clear JAMB Match Hub identity and short explanation.
-2. Prominent entry to Course & Institution Matcher.
-3. Direct access to Admission Chances Calculator.
-4. Direct access to O'Level Checker.
-5. Direct access to Subject Combination Checker.
+2. Prominent entry to Admission Finder.
+3. Direct access to Aggregate Calculator.
+4. Direct access to Requirements Checker.
+5. Requirements Checker includes both O'Level and UTME subject-combination checks.
 6. Small Latest Admission Updates section.
 7. Visible WhatsApp channel invitation that communicates genuine value without pressure.
 8. Simple footer with contact/help and important disclaimers if needed.
@@ -398,10 +375,10 @@ Keep the Matcher as the main entry point. The other tools, news and WhatsApp inv
 
 These are optional convenience links, not forced steps:
 
-- From Matcher results, offer “Check your O'Level requirements” for the selected course/institution.
-- From Subject Combination Checker, offer to use the same course/institution in the Matcher.
-- From O'Level Checker, offer to assess the same course/institution in the Admission Chances Calculator.
-- From the Chances Calculator, offer to inspect any unmet O'Level or UTME requirement in the relevant standalone checker.
+- From Admission Finder results, offer “Check requirements” for the selected course/institution.
+- From the Requirements Checker, offer to use the same course/institution in Admission Finder.
+- From the Requirements Checker, offer to continue to the Aggregate Calculator for the same course/institution.
+- From the Aggregate Calculator, offer to inspect unmet O'Level or UTME requirements in the relevant part of the Requirements Checker.
 
 Where useful, carry forward relevant selections and inputs between tools during the current visit so candidates do not need to re-enter the same information. This is temporary session-only convenience. When the candidate exits the website, the carried-over information should be cleared, and the next visit starts fresh. Do not require registration, login or user profiles, and do not retain sensitive candidate data beyond the current visit for this purpose.
 
@@ -415,10 +392,10 @@ For each proposed item, decide whether to:
 
 Priority review areas:
 1. Matcher inputs, filters and result categories.
-2. Whether the Chances Calculator should collect full O'Level results and which optional institution-specific inputs it should request.
-3. Whether the O'Level Checker should offer both general and course/institution-specific checks.
+2. Whether the Aggregate Calculator should collect full O'Level results and which optional institution-specific inputs it should request.
+3. Whether the Requirements Checker (O'Level) should offer both general and course/institution-specific checks.
 4. O'Level entry method and one/two-sitting handling.
-5. How the Subject Combination Checker handles unavailable or conflicting institution-specific information.
+5. How the Requirements Checker (UTME subject combination) handles unavailable or conflicting institution-specific information.
 6. News item fields and publishing rules.
 7. Scope of the admin interface, analytics, homepage and cross-feature convenience links.
 
