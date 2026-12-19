@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 
 type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
 
@@ -14,11 +15,29 @@ export default function App() {
   const [score, setScore] = useState("");
   const [subjects, setSubjects] = useState<string[]>([]);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [course, setCourse] = useState("");
+  const [finderResult, setFinderResult] = useState<FinderResponse | null>(null);
+  const [finderError, setFinderError] = useState("");
+  const [searching, setSearching] = useState(false);
 
   const go = (section: Section) => {
     setActive(section);
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const runFinder = async () => {
+    setFinderError("");
+    setFinderResult(null);
+    setSearching(true);
+    try {
+      const result = await searchAdmissionOptions({ score: Number(score), subjects, course });
+      setFinderResult(result);
+    } catch (error) {
+      setFinderError(error instanceof Error ? error.message : "Unable to search right now.");
+    } finally {
+      setSearching(false);
+    }
   };
 
   const toggleSubject = (subject: string) => {
@@ -69,13 +88,29 @@ export default function App() {
         <button className="back-link" onClick={() => go("home")}>← Back home</button>
         <span className="section-kicker">JAMB MATCH HUB / {sections.find(item => item.id === active)?.number}</span>
         <h1>{sections.find(item => item.id === active)?.title}</h1>
-        {active === "finder" && <div className="form-panel">
-          <p className="panel-lead">Let's start with your UTME details. You can explore without choosing a course first.</p>
-          <label>JAMB score<input inputMode="numeric" type="number" min="0" max="400" value={score} onChange={e => setScore(e.target.value)} placeholder="e.g. 245" /></label>
-          <label>UTME subjects <span className="muted">Choose exactly four ({subjects.length}/4)</span></label>
-          <div className="subject-grid">{["Use of English","Mathematics","Physics","Chemistry","Biology","Agricultural Science","Government","Economics","Literature in English","Geography","Commerce","CRS","IRS","History","French"].map(s => <button key={s} className={subjects.includes(s) ? "subject selected" : "subject"} onClick={() => toggleSubject(s)}>{subjects.includes(s) ? "✓ " : "+ "}{s}</button>)}</div>
-          <button className="primary-btn" disabled={!score || Number(score) < 0 || Number(score) > 400 || subjects.length !== 4}>Continue to course discovery <span>→</span></button>
-          <p className="muted small">Your entries stay temporarily in this visit and are not saved to an account.</p>
+        {active === "finder" && <div className="finder-layout">
+          <div className="form-panel">
+            <p className="panel-lead">Find institutions and courses that match your UTME score and subject combination. You can search with or without a preferred course.</p>
+            <label>Preferred course <span className="muted">Optional</span><input value={course} onChange={e => setCourse(e.target.value)} placeholder="e.g. Biochemistry" maxLength={100} /></label>
+            <label>JAMB score<input inputMode="numeric" type="number" min="0" max="400" value={score} onChange={e => setScore(e.target.value)} placeholder="e.g. 245" /></label>
+            <label>UTME subjects <span className="muted">Choose exactly four ({subjects.length}/4)</span></label>
+            <div className="subject-grid">{["Use of English","Mathematics","Physics","Chemistry","Biology","Agricultural Science","Government","Economics","Literature in English","Geography","Commerce","CRS","IRS","History","French"].map(s => <button type="button" key={s} className={subjects.includes(s) ? "subject selected" : "subject"} onClick={() => toggleSubject(s)}>{subjects.includes(s) ? "✓ " : "+ "}{s}</button>)}</div>
+            <button className="primary-btn" onClick={() => void runFinder()} disabled={!score || Number(score) < 0 || Number(score) > 400 || subjects.length !== 4 || searching}>{searching ? "Searching verified records…" : "Find matching options"} <span>→</span></button>
+            <p className="muted small">Your score and subjects are used only for this search. They are not saved to your account or database.</p>
+            {finderError && <p className="error-message" role="alert">{finderError}</p>}
+          </div>
+          {finderResult && <div className="finder-results" aria-live="polite">
+            <div className="results-heading"><span className="section-kicker">YOUR SEARCH</span><strong>{finderResult.count} matching {finderResult.count === 1 ? "option" : "options"}</strong></div>
+            <p className="results-message">{finderResult.message}</p>
+            {finderResult.data.map(match => <article className="match-result" key={match.programmeId}>
+              <span className="result-cycle">{match.applicableCycle} verified rules</span>
+              <h3>{match.programme}</h3><p>{match.institution}{match.state ? `, ${match.state}` : ""}</p>
+              <small>Published minimum UTME score: {match.minimumUtmeScore}</small>
+              {match.officialWebsite && <a href={match.officialWebsite} target="_blank" rel="noreferrer">Official institution website ↗</a>}
+            </article>)}
+            {finderResult.count === 0 && <div className="empty-results"><strong>No verified match found yet.</strong><p>Our catalogue is being populated. This result is not a rejection and does not mean you have no admission options.</p></div>}
+            <p className="muted small">A match only confirms the published UTME score and subject rules in our catalogue. It is not an admission offer or guarantee.</p>
+          </div>}
         </div>}
         {active === "aggregate" && <div className="notice-panel"><span className="notice-icon">◎</span><h2>Accurate calculations, not assumptions.</h2><p>Choose an institution and programme to calculate its actual published aggregate. We will only show a result when the complete formula for the applicable admission cycle has been verified.</p><span className="status-label">Verified programme data is being prepared</span></div>}
         {active === "requirements" && <div className="choice-grid"><button className="choice-card"><span>01 / UTME</span><h2>Subject Combination</h2><p>Check whether your four UTME subjects match JAMB and institution requirements.</p><b>Check subjects →</b></button><button className="choice-card"><span>02 / O'LEVEL</span><h2>O'Level Results</h2><p>Check required credits, grades, examination bodies and accepted sittings.</p><b>Check results →</b></button></div>}
