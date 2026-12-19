@@ -154,3 +154,12 @@ These are not decisions yet and must not be treated as settled:
 - Candidate inputs should remain in in-memory application state only; no database, URL, analytics or persistent browser storage. A full reload starts clean.
 - Supabase public access must be read-only and limited to approved public records. Admin writes require authorised identity checks, least-privilege grants and RLS. Never expose privileged service keys in the browser.
 - No services have been provisioned and no application code has been started.
+
+
+## Owner's permanent zero-spend decision — 2026-12-19
+
+- **Permanent zero-spend rule:** The owner will not spend any money on JAMB Match Hub, now or in the future. This applies to development, hosting, database, authentication, domain, email, analytics, backups, integrations and maintenance. No paid plan, subscription, renewal, temporary credit or future upgrade may be assumed.
+- **Launch-and-leave operating model:** The owner intends to build and launch the website, then leave it running. The owner may return to the private admin page for edits only when they personally choose to. The product must not depend on a recurring paid service or routine owner activity to remain available.
+- **Free address:** Use a provider-issued free subdomain unless a suitable domain is already available to the owner at no cost. Purchasing or renewing a custom domain is out of scope.
+- **Freshness honesty:** Since the owner does not intend to maintain a frequent update schedule, current-cycle claims and Admission Updates must display their last-checked/source dates and must not remain labelled current after their validity is uncertain. Where freshness cannot be established, show a clear limitation or suppress the item.
+- **Feature trade-off:** Any feature that cannot be operated safely within permanent free allowances and the low-maintenance model must be simplified, deferred or removed rather than introducing a cost.
