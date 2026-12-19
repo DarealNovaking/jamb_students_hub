@@ -2,14 +2,11 @@ import { useState } from "react";
 import { findProgrammes, type ProgrammeOption } from "../lib/requirements";
 import { calculatePublishedAggregate, getAggregateFormula, type AggregateCalculationResponse, type PublishedAggregateFormula } from "../lib/aggregate-api";
 
-export default function AggregateCalculator() {
+export default function AggregateCalculator({ utmeScore, onUtmeScoreChange, postUtmeScore, onPostUtmeScoreChange, olevelGrades, onOlevelGradesChange }: { utmeScore: string; onUtmeScoreChange: (value: string) => void; postUtmeScore: string; onPostUtmeScoreChange: (value: string) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (value: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
   const [formula, setFormula] = useState<PublishedAggregateFormula | null>(null);
-  const [utmeScore, setUtmeScore] = useState("");
-  const [postUtmeScore, setPostUtmeScore] = useState("");
-  const [grades, setGrades] = useState<Record<string, string>>({});
   const [result, setResult] = useState<AggregateCalculationResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -35,7 +32,7 @@ export default function AggregateCalculator() {
     const input: { utmeScore?: number; postUtmeScore?: number; olevelGrades?: Record<string, string> } = {};
     if (formula.components.some(c => c.kind === "utme_normalized")) input.utmeScore = Number(utmeScore);
     if (formula.components.some(c => c.kind === "post_utme_normalized")) input.postUtmeScore = Number(postUtmeScore);
-    if (formula.components.some(c => c.kind === "olevel_grade_points")) input.olevelGrades = grades;
+    if (formula.components.some(c => c.kind === "olevel_grade_points")) input.olevelGrades = olevelGrades;
     try { setResult(await calculatePublishedAggregate(selected.id, input)); }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to calculate this aggregate."); }
     finally { setLoading(false); }
@@ -56,9 +53,9 @@ export default function AggregateCalculator() {
       <p className="muted">Only the inputs required by this institution's formula are requested.</p>
       {formula.components.map(component => <div className="formula-input-group" key={component.key}>
         <label>{component.label} <span className="muted">{component.weight}%</span></label>
-        {component.kind === "utme_normalized" && <input type="number" min="0" max={component.max_score} value={utmeScore} onChange={e => setUtmeScore(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
-        {component.kind === "post_utme_normalized" && <input type="number" min="0" max={component.max_score} value={postUtmeScore} onChange={e => setPostUtmeScore(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
-        {component.kind === "olevel_grade_points" && component.subject_keys.map(subject => <div className="grade-row" key={subject}><span>{subject}</span><select value={grades[subject] ?? ""} onChange={e => setGrades(current => ({ ...current, [subject]: e.target.value }))}><option value="">Select grade</option>{Object.keys(component.grade_points).map(grade => <option key={grade} value={grade}>{grade}</option>)}</select></div>)}
+        {component.kind === "utme_normalized" && <input type="number" min="0" max={component.max_score} value={utmeScore} onChange={e => onUtmeScoreChange(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
+        {component.kind === "post_utme_normalized" && <input type="number" min="0" max={component.max_score} value={postUtmeScore} onChange={e => onPostUtmeScoreChange(e.target.value)} placeholder={`Score out of ${component.max_score}`} />}
+        {component.kind === "olevel_grade_points" && component.subject_keys.map(subject => <div className="grade-row" key={subject}><span>{subject}</span><select value={olevelGrades[subject] ?? ""} onChange={e => onOlevelGradesChange({ ...olevelGrades, [subject]: e.target.value })}><option value="">Select grade</option>{Object.keys(component.grade_points).map(grade => <option key={grade} value={grade}>{grade}</option>)}</select></div>)}
       </div>)}
       <button className="primary-btn" onClick={() => void calculate()} disabled={loading}>{loading ? "Calculating…" : "Calculate my aggregate"} <span>→</span></button>
       <p className="source-note">Source: <a href={formula.sourceUrl} target="_blank" rel="noreferrer">{formula.sourceTitle} ↗</a><br/>Last checked: {formula.sourceCheckedAt}</p>
