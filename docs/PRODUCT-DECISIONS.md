@@ -43,7 +43,7 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 ## Supporting functionality
 
 - Important WhatsApp channel integration, including channel-join gates for selected features/resources.
-- Minimal admin/data-management interface.
+- Minimal admin/data-management interface, approved on 2026-12-19: a private area focused on shared database management and Admission News management, with clear sections, simple forms, search, deletion confirmation and news preview. Only authorised administrators may access it; exact access arrangements will be decided during technical planning.
 - Basic website analytics.
 
 ## Data and trust principles
@@ -93,3 +93,4 @@ These are not decisions yet and must not be treated as settled:
 - 2026-12-19 — Approved the Subject Combination Checker functional blueprint, including cross-checking JAMB guidance against institution-specific official requirements and clearly labelling unverified institution-specific information.
 - 2026-12-19 — Approved the Admission News blueprint. Confirmed the owner is in charge of its editorial direction and oversight, with source verification, accurate summaries and ongoing review of time-sensitive announcements.
 - 2026-12-19 — Approved one central shared database for institution, course and admission requirements. Simplified data governance: the owner personally verifies information before adding or changing it; no elaborate multi-status verification workflow. Keep basic source and applicable year/session details where relevant.
+- 2026-12-19 — Approved the minimal admin interface: separate database-management and news-management responsibilities, straightforward forms and search, confirmation before deleting important records, news preview, and authorised-administrator-only access. Exact admin access arrangements will be decided during technical planning.
