@@ -276,3 +276,60 @@ This is the cost-conscious recommendation: spend nothing while building, but do 
 ### Revised architecture selection rule
 
 The previous React/Vite + Supabase + Netlify proposal is no longer an approved default. Supabase Pro, paid hosting, paid domain renewal and other paid production upgrades are ruled out. Supabase Free/Netlify Free may only remain candidates if their inactivity, quota, authentication and recovery limitations are compatible with an unattended, permanent-free launch. Compare genuinely free alternatives before choosing; do not provision anything until this is resolved.
+
+## 21. Binding architecture correction — 2026-12-19
+
+This section supersedes earlier Supabase + Netlify recommendations, paid database backup suggestions, domain purchase assumptions, and the statements that no code or infrastructure work is authorised.
+
+### Permanent $0/₦0 constraint
+
+The owner has made a permanent decision to spend no money on this project at any time. No subscriptions, paid plans, upgrades, paid integrations, paid domain purchases/renewals or temporary free trials are permitted. If a feature cannot be delivered safely within sustainable free allowances, simplify, defer or omit it.
+
+### Selected architecture
+
+| Layer | Selected implementation |
+|---|---|
+| Frontend | React + TypeScript + Vite |
+| Hosting and API | Cloudflare Workers + Workers Static Assets |
+| Shared database | Cloudflare D1 |
+| Admin authentication | Cloudflare Access path protection plus Worker-side Access JWT verification and exact email allowlist |
+| Source control | Existing private GitHub repository |
+| Address | Cloudflare-issued `workers.dev` subdomain; no purchased domain |
+
+Supabase and Netlify are no longer the selected architecture for this project.
+
+### Current account/resource state
+
+- Cloudflare account integration is connected.
+- D1 database `jamb-match-hub-db` has been created and its initial schema has been applied and inspected.
+- The application code is on the private GitHub `development` branch; `main` remains untouched.
+- The Worker has not been deployed.
+- Cloudflare Access inspection reports that Access is not enabled for the account. The admin UI and API therefore remain unavailable until Access is enabled, path-scoped applications/policies are created, and the Worker secrets below are configured.
+- No candidate data or admission records have been inserted.
+- No paid service or domain has been purchased.
+
+### Admin security configuration
+
+Protect `/admin*` and `/api/admin/*` using Cloudflare Access path-scoped applications and an exact-email Allow policy. Keep the candidate-facing routes public; do not protect the entire Worker.
+
+Configure these Worker secrets, never commit them:
+- `ACCESS_TEAM_DOMAIN`: exact Cloudflare Access issuer origin.
+- `ACCESS_AUD`: audience tag for the Access application.
+- `ADMIN_EMAILS`: exact owner-authorised administrator email allowlist.
+
+The Worker validates the Access JWT signature using Cloudflare's published signing keys, then checks issuer, audience, expiry and email allowlist. Admin writes also require a same-origin request and create audit records. See `docs/ADMIN-ACCESS-SETUP.md`.
+
+### Recovery under a permanent free-only model
+
+- Do not depend on paid automatic backups.
+- Keep every database schema change in version-controlled migration files.
+- Keep the dataset deliberately small and owner-curated.
+- Export D1 data after substantial admin update sessions and before schema/bulk changes; store exports outside the database and outside public source control.
+- Document and periodically test D1 export/import restoration using the free tooling available at the time.
+- A GitHub source repository is not a substitute for a database backup.
+- If Cloudflare changes free-tier terms or the free allowance becomes insufficient, do not upgrade. Reduce usage/features or pause deployment rather than introduce a cost.
+- The owner intends to leave the site running and return only for occasional admin edits. Do not design recurring maintenance tasks that require constant owner attention.
+
+### Development status
+
+Stage 5 is in progress. The first candidate-facing tools, formula engine/tests, curated updates feed and initial admin workflows are implemented on the development branch. Continue testing before any deployment. FUHSI Biochemistry remains a calculation test fixture only until the outstanding IBASS check and owner source review are complete.
