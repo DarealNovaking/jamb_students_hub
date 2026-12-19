@@ -56,8 +56,8 @@ function OlevelRuleCheck({ rule }: { rule: PublishedRequirement }) {
   const bodies = Array.isArray(data.accepted_exam_bodies) ? data.accepted_exam_bodies as string[] : [];
   const maxSittings = typeof data.max_sittings === "number" ? data.max_sittings : 0;
   const minimumGrade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
-  const minimumRank = gradeRank[minimumGrade];
-  const unsupported = !required.length || !bodies.length || !minimumRank || maxSittings < 1;
+  const minimumRank = gradeRank[minimumGrade] ?? Number.POSITIVE_INFINITY;
+  const unsupported = !required.length || !bodies.length || !Number.isFinite(minimumRank) || maxSittings < 1;
   const runCheck = () => setChecked(true);
   const updateGrade = (key: string, value: string) => { setGrades(current => ({ ...current, [key]: value })); setChecked(false); };
   const selectedResults = required.map(subject => {
