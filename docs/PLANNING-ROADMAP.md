@@ -31,6 +31,8 @@ Define the data foundation before design or coding:
 
 The owner verifies information before adding or changing it. Retain source references and applicable cycle/year, but do not create an elaborate verification-status workflow. When a formula or requirement cannot be verified, mark it unavailable for calculation rather than guessing.
 
+Initial research confirms JAMB IBASS as the starting point for general programme eligibility, O'Level and UTME subject-combination guidance. JAMB's published guidance also confirms that there is no uniform national institutional cut-off. Current institution notices demonstrate different aggregate methods; formulas must be collected and implemented individually. See the Stage 2 plan for the source hierarchy, formula data model, update triggers and safeguards.
+
 ## Stage 3 — Website structure and user experience
 
 Plan the homepage and navigation around the four sections. Define the Admission Finder journey, institution-specific Aggregate Calculator input flows, the two Requirements Checker functions, Admission Updates presentation, mobile-first result screens, session-only input carry-over and the friendly WhatsApp invitation. Decide the exact gated resources and a workable membership-verification approach without introducing candidate accounts.
@@ -47,6 +49,6 @@ Begin implementation only after the preceding planning is sufficiently complete.
 
 **Completed:** Product scope and boundaries; consolidated four-section functional blueprint; institution-specific Aggregate Calculator direction; central shared data approach; no-account/session-only candidate experience; supporting admin, WhatsApp, analytics and Admission Updates direction.
 
-**Current:** Stage 2 — define data sources, exact data fields, institutional aggregate methods and lightweight maintenance procedures.
+**Current:** Stage 2 — initial source hierarchy, shared data structure, institution-specific aggregate formula requirements and lightweight maintenance process drafted in `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`. Further work remains on pilot coverage, representative formula validation and difficult source conflicts.
 
 **Not started:** Final UX/design, technology/hosting decisions, application development and deployment.
