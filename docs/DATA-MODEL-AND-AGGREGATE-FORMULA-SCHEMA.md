@@ -236,10 +236,11 @@ The official guidelines describe:
 
 Structured interpretation:
 - UTME component: `(UTME score / 400) × 70`.
-- O'Level component: sum the grade points for the five relevant subjects, then apply the exact published scaling rule. The source must be checked to establish whether the five-grade point maximum is 30 and whether the sum is used directly or transformed; do not infer the denominator solely from the component's 30% label.
-- Eligibility: five relevant credits including English and Mathematics, one sitting, accepted examination bodies and no cross-body combination, as stated in the current guideline.
+- O'Level component: add the points for the five relevant subjects. The published mapping has a maximum of 6 points per subject, so five subjects produce a maximum of 30 points; this directly fills the 30% component. No additional normalisation is needed when the five relevant subjects and grades are established.
+- UTME component: (UTME score / 400) × 70.
+- Eligibility: five relevant credits including English and Mathematics. The guideline says maximum one sitting and its FAQ says results from different bodies cannot be combined. One passage also refers to uploading first and second sitting results; because that wording conflicts with the one-sitting rule/FAQ, the admin must confirm the applicable interpretation before encoding any exception. Do not allow a second sitting based on that ambiguous passage.
 
-**Calculator state: incomplete until the exact O'Level scaling and course-specific subject list are confirmed from the official guideline for the selected programme.** Once confirmed, this is a strong candidate for the first fully working pilot formula.
+**Calculator state: formula structure is sufficiently specified for the grade-point calculation, but a programme should only go live after its five relevant scored subjects and course-specific requirements are verified. The one-sitting/combination rule must be encoded conservatively and rechecked against any programme-specific notice.**
 
 Source: https://admissions.fustech.edu.ng/applicant/guidelines
 
