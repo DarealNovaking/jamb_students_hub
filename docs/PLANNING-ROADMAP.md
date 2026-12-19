@@ -64,3 +64,14 @@ A fresh official-source re-check found that FUSTECH's undergraduate portal expos
 ### New pilot candidate identified — 2026-12-19
 
 FUHSI's official 2026/2027 admissions page publishes a fully reproducible 70/30 UTME/O'Level formula, explicit grade points, the five O'Level subjects counted and a worked calculation. Its official B.Sc. Biochemistry programme page independently confirms the matching UTME and O'Level requirements. This is now the strongest first pilot candidate, pending a JAMB IBASS cross-check and owner verification. Its 2026/2027 application portal is closed to new applications, so any displayed formula and 50.3% Biochemistry cut-off must be clearly labelled as 2026/2027 reference information, not an open application notice or admission guarantee. Full evidence and test case are recorded in the source/governance plan and formula schema.
+
+
+## Stage 3 — Website structure and user experience (planning started 2026-12-19)
+
+Stage 3 planning may proceed while the final FUHSI IBASS cross-check remains open. The FUHSI 2026/2027 formula and programme requirements are sufficiently documented to design realistic screens and calculation flows, but the programme must not be activated in a live calculator until the IBASS check is completed and owner source review is recorded.
+
+The initial UX plan is documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It defines the mobile-first homepage, four-section navigation, both Admission Finder journeys, the institution-specific Aggregate Calculator flow, the independent Requirements Checker functions, curated Admission Updates, session-only carry-over, the minimal admin experience, and safe WhatsApp gate behaviour.
+
+**Current:** Stage 3 UX planning in progress; Stage 2 has one outstanding external IBASS interactive cross-check and final owner review for the first pilot programme. The latest official FUHSI portal re-check corrected the earlier “application closed” note: its 2026/2027 portal currently displays registration instructions. See the source/governance plan for the corrected status and evidence.
+
+**Not started:** Final visual design, technology/hosting decisions, application development and deployment.
