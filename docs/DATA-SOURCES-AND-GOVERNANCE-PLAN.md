@@ -1,0 +1,201 @@
+# JAMB Match Hub — Data Sources and Governance Plan
+
+**Stage:** 2 — Data sources, requirements and maintenance  
+**Status:** Initial research and operating model drafted  
+**Product boundary:** Four candidate-facing sections — Admission Finder, Aggregate Calculator, Requirements Checker and Admission Updates.
+
+## 1. Operating principles
+
+1. Use the latest applicable admission-cycle information. Candidates never choose an admission session.
+2. Use official primary sources for requirements, eligibility rules and aggregate formulas.
+3. Store the source, applicable cycle/year and date checked for every time-sensitive rule.
+4. The project owner verifies information before adding or changing it. Keep the workflow lightweight; do not build a multi-stage approval or data-status bureaucracy.
+5. Never infer a current formula from an old admission cycle, another institution, an unofficial blog or a commonly used Nigerian formula.
+6. Separate eligibility conditions from aggregate-score components. A condition can disqualify a candidate without contributing points to the aggregate.
+7. If an essential current rule or formula cannot be confirmed, show that it is unavailable and do not calculate a guessed result.
+8. No candidate accounts, profiles or persistent candidate records. Inputs may be shared between tools only during the current visit and cleared on exit.
+
+## 2. Source hierarchy
+
+### Tier 1 — Official national sources
+
+- JAMB Integrated Brochure and Syllabus System (IBASS): primary starting point for programme-specific general eligibility, UTME subject combinations and O'Level requirements.
+  - https://eligibility.jamb.gov.ng/
+- JAMB official website, current admission guidelines, policy announcements and official bulletins.
+  - https://www.jamb.gov.ng/
+
+Use these sources for JAMB-level guidance and to cross-check programme requirements. JAMB guidance does not replace a current institution-specific admission notice where the institution publishes additional conditions or a different process.
+
+### Tier 2 — Official institution sources
+
+Use the institution's own current-cycle sources for institution-specific information, in this order where available:
+
+1. Current admission or Post-UTME screening notice issued by the institution.
+2. Current official admission portal instructions and programme-specific requirements.
+3. Current official prospectus, admissions handbook or registrar's circular.
+4. Direct written clarification from the institution's admissions office/registrar, retained as a dated source record.
+
+Examples located during initial research:
+- University of Ilorin 2026/2027 pre-admission screening notice: https://www.unilorin.edu.ng/wp-content/uploads/2026/06/Pre-admission-screening-2026.pdf
+- Kwara State University 2026/2027 Post-UTME/screening notice: https://kwasu.edu.ng/wp-content/uploads/2026/06/20262027-KWASU-POST-UTME-REGISTRATION-AND-SCREENING.pdf
+- Federal University of Science and Technology, Epe admission guidelines: https://admissions.fustech.edu.ng/applicant/guidelines
+- University of Lagos Admissions Office Standard Operating Procedure (use as background unless a current-cycle notice confirms the applicable rule): https://unilag.edu.ng/wp-content/uploads/2025/05/Standard-Operating-Procedure-of-Admissions.pdf
+
+### Tier 3 — Secondary sources (discovery only)
+
+Education news sites, blogs, social media posts, forums and forwarded messages may help discover a notice or identify a question to investigate. They must not be the sole evidence for a current requirement, cut-off or aggregate formula. Trace claims back to Tier 1 or Tier 2 before entering them as usable data.
+
+## 3. What the central data store needs
+
+The database should be organised around reusable records, not separate copies for each tool.
+
+### Institution
+- Stable internal ID
+- Official institution name and aliases
+- Institution type (university, polytechnic, college, etc.)
+- State/location
+- Official website and admissions portal
+- Active/inactive listing flag
+
+### Course/programme
+- Stable internal ID
+- Institution ID
+- Official programme name and aliases
+- Faculty/department where useful
+- Campus or programme variant where requirements differ
+- Whether currently offered
+- Applicable cycle/year and source
+
+### Requirements
+Keep distinct records for:
+- UTME subject combination and accepted alternatives
+- O'Level required subjects and minimum grades
+- Accepted examination bodies
+- Number of sittings and accepted combinations
+- Minimum JAMB score / programme cut-off
+- First-choice or change-of-institution conditions
+- Other mandatory eligibility conditions
+
+Each requirement record needs its institution/course scope, applicable cycle/year, source reference, date checked and plain-language notes. Do not collapse institution-specific requirements into one national rule.
+
+### Admission method
+For each institution/course/cycle, identify the documented method:
+- Screening based on submitted credentials
+- Post-UTME examination plus other components
+- Another explicitly documented method
+- Method not yet confirmed
+
+Do not assume every institution's use of the word “screening” means the same calculation. Record the actual components and process described in its notice.
+
+### Aggregate formula
+Store the formula as structured data, not a paragraph alone:
+- Institution and course scope
+- Applicable admission cycle/year
+- Formula/source document
+- Component list (e.g. UTME, Post-UTME, O'Level)
+- Weight or points assigned to each component
+- Maximum/minimum score and scale for each component
+- Component transformation (e.g. score divided by 400 then multiplied by weight)
+- O'Level grade-to-point mapping, if used
+- Exact subjects counted for O'Level points
+- Sitting-related bonus or penalty, if officially specified
+- Any course-specific variation
+- Rounding/decimal rules, if specified
+- Formula notes and worked official example, if available
+- Date checked
+
+The formula engine must support different component combinations and scoring methods. It must not assume every formula is a simple weighted percentage.
+
+### Admission news
+Store issuer, headline, summary, original source, publication date, applicable cycle/year, key deadline, date last checked and whether the notice is current, updated, expired or withdrawn.
+
+## 4. Aggregate Calculator rules
+
+1. Candidate selects an institution and course.
+2. System retrieves the latest applicable verified admission method and formula.
+3. System identifies the institution's actual components and requests only the necessary candidate inputs.
+4. For screening-based methods, inputs may include JAMB score and the UTME/O'Level details actually used by that institution's formula.
+5. For Post-UTME methods, inputs may include JAMB score, Post-UTME score and any other officially specified components.
+6. Mandatory eligibility checks (such as required credits, accepted sittings or minimum UTME score) run separately from the aggregate calculation.
+7. Show the formula, component values, calculations and final aggregate in understandable language.
+8. If a required score is not yet available, explain that the calculation is incomplete. Do not substitute zero unless the institution's official formula explicitly says to do so.
+9. If the current formula is unavailable, outdated or ambiguous, do not calculate. Explain that the institution's current formula has not been verified.
+10. A calculated aggregate is not an admission guarantee or a prediction of admission.
+
+## 5. Important formula-engine safeguards
+
+- Never copy a formula from one institution to another.
+- Never automatically carry a formula into a new cycle because the institution used it last year.
+- Do not confuse an eligibility requirement with a scored aggregate component.
+- Do not assume all five O'Level credits are scored, or that the five subjects used for eligibility are necessarily the subjects used for aggregate points.
+- Do not assume one or two sittings are accepted or rewarded identically across institutions.
+- Preserve the institution's grade scale, point mapping, bonus rules, component weights and rounding method exactly as published.
+- If an official notice gives a worked example, use it as a test case for the implementation.
+- Keep the original source document/link with the structured formula so an administrator can re-check it.
+
+## 6. Update and maintenance process
+
+Keep the owner's workload manageable.
+
+### Routine update cycle
+- At the start of a new admission cycle, check JAMB's current IBASS/brochure guidance and each institution's new admission notice/portal.
+- Update only records for which a new official source exists or an existing rule has changed.
+- Recheck time-sensitive notices and deadlines while they remain active.
+- When a new cycle has not yet published a rule, do not silently present last cycle's formula as current. It may be shown as clearly labelled historical information only if that is useful; it must not power a current-cycle calculation.
+
+### Event-triggered checks
+Recheck affected records when:
+- JAMB publishes a new brochure, eligibility guidance or admission policy.
+- An institution publishes a new screening/Post-UTME notice.
+- An institution corrects or withdraws a notice.
+- A programme is introduced, suspended, renamed or changes requirements.
+- A candidate-facing report or official clarification reveals a possible error.
+
+### Simple admin workflow
+1. Find the official notice/source.
+2. Confirm institution, course, admission cycle and publication date.
+3. Compare it with the existing record.
+4. Update the affected requirements/formula/news record.
+5. Save the source and date checked.
+6. Test the formula with the institution's worked example or a manually checked example where possible.
+
+No reviewer queues, multi-level verification statuses or elaborate approval workflow are required. The owner verifies before editing.
+
+## 7. Handling missing, conflicting or outdated information
+
+- Missing: label the relevant result “not available / not verified”; do not infer.
+- Conflicting: prefer neither automatically. Check the newest authoritative source or seek clarification from the institution. Until resolved, do not use the disputed field for a definitive match or aggregate calculation.
+- Outdated: retain the historical record with its cycle/year, but do not use it as the current rule.
+- Course-specific exception: apply it only to the relevant course/campus/variant.
+- Formula changed during a cycle: retain the earlier version for audit context and clearly apply the corrected official version from its stated effective date.
+- Source unavailable later: keep the source metadata already captured, but flag internally for owner re-check before reusing it in a later cycle.
+
+## 8. Initial build priority for data coverage
+
+Do not attempt to populate every Nigerian institution before the product is useful. Build a reliable, expandable dataset.
+
+Recommended sequence:
+1. Define a clean institution and programme catalogue.
+2. Choose a manageable first group of institutions and programmes for a pilot.
+3. Collect current UTME/O'Level requirements and subject combinations.
+4. Confirm each pilot institution's admission method.
+5. Collect and test current-cycle aggregate formulas.
+6. Add institutions only when their key records can be supported by reliable sources.
+
+Coverage should expand based on verified records, not on a headline number of institutions.
+
+## 9. Initial research findings and cautions
+
+- JAMB's IBASS eligibility checker is an appropriate primary starting point for institution/programme eligibility, O'Level and UTME subject combinations.
+- JAMB has stated that there is no uniform national UTME cut-off for all institutions; institutions set their own requirements. JAMB also explains that aggregate rankings may combine UTME, Post-UTME/Post-A'Level and O'Level components.
+- Official institution notices demonstrate material differences in formulas. For example, University of Ilorin's 2026/2027 notice describes UTME/A'Level, Post-UTME and O'Level components; KWASU's 2026/2027 notice describes UTME and relevant O'Level grades; FUSTECH's published guidelines describe a UTME/O'Level screening calculation.
+- These examples are evidence that formulas differ, not reusable templates for other institutions. Each institution's current notice must be collected and interpreted separately.
+
+## 10. Open Stage 2 work
+
+- Determine the exact source hierarchy for difficult cases where JAMB IBASS and an institution notice differ.
+- Build the initial institution/course catalogue and decide the pilot coverage.
+- Inspect representative current-cycle formula notices in detail and translate them into a consistent structured formula schema.
+- Decide the practical update schedule for admission notices and institution data.
+- Confirm how to represent institutions whose method is credential screening without a separately scored Post-UTME.
+- Define the minimal source capture and formula test procedure for the admin interface.
