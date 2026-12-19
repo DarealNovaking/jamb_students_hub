@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker, Admission News, shared data approach, Minimal Admin Interface and supporting website features approved; cross-feature flows remain pending owner review**
+> **Status: FUNCTIONAL BLUEPRINT SECTIONS REVIEWED — Product-wide principles, five core features, shared data approach, Minimal Admin Interface, supporting website features and cross-feature flows approved; final consolidated blueprint review remains**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -392,7 +392,9 @@ These labels are proposed for internal data management; the public-facing wordin
 
 Keep the Matcher as the main entry point. The other tools, news and WhatsApp invitation should be easy to find without overwhelming the homepage.
 
-## 10. Cross-feature flow suggestions
+## 10. Cross-feature flows
+
+**Review status: APPROVED WITH SESSION-LIFETIME CLARIFICATION (2026-12-19).** The owner approved the proposed optional cross-feature links and confirmed that relevant candidate selections and entered information may carry forward during one website visit/session. Once the candidate exits the website, that temporary information should be cleared; on a later visit, they start again. No accounts, profiles or persistent candidate records are to be created for this convenience.
 
 These are optional convenience links, not forced steps:
 
@@ -401,7 +403,7 @@ These are optional convenience links, not forced steps:
 - From O'Level Checker, offer to assess the same course/institution in the Admission Chances Calculator.
 - From the Chances Calculator, offer to inspect any unmet O'Level or UTME requirement in the relevant standalone checker.
 
-Where possible, carry forward the candidate's selections within the current visit so they do not need to re-enter the same information. Do not require registration, login or user profiles; avoid retaining sensitive candidate data unnecessarily. Whether any session-based carry-over is technically or operationally appropriate can be decided during UX planning.
+Where useful, carry forward relevant selections and inputs between tools during the current visit so candidates do not need to re-enter the same information. This is temporary session-only convenience. When the candidate exits the website, the carried-over information should be cleared, and the next visit starts fresh. Do not require registration, login or user profiles, and do not retain sensitive candidate data beyond the current visit for this purpose.
 
 ## 11. Review checklist for the project owner
 
