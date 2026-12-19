@@ -1,7 +1,7 @@
 # JAMB Match Hub — Technology and Operations Plan
 
 **Stage:** 4 — Technology and operations  
-**Status:** Initial recommendation for review; no infrastructure has been provisioned and no application code is authorised yet.  
+**Status:** Architecture must be redesigned around the owner's permanent $0/₦0 spending constraint; no infrastructure has been provisioned and no application code is authorised yet.  
 **Purpose:** Select a small, secure and maintainable architecture for the approved product and its shared admissions dataset.
 
 ## 1. Architecture goals
@@ -258,3 +258,21 @@ The recommended low-complexity path is:
 - **Domain is a separate recurring cost.** Check renewal price, not just first-year promotional price, before purchase.
 
 This is the cost-conscious recommendation: spend nothing while building, but do not launch the authoritative data service without a real recovery plan.
+
+
+## Owner's permanent zero-spend decision — 2026-12-19
+
+**Binding owner decision:** The owner will not pay or spend any money on JAMB Match Hub — not now and not ever. This is a permanent product constraint, not a temporary preference or a request to defer costs.
+
+- Every component must have a genuinely usable $0/₦0 path for build, launch and continued operation. Do not recommend paid tiers, subscriptions, paid add-ons, paid email/SMS, paid browser automation, paid analytics, paid domain registration/renewal or any other purchase.
+- Use a provider's free subdomain (for example, a provider-issued project/site address) unless the owner already has a suitable domain at no additional cost. A custom domain must never be treated as a launch prerequisite.
+- Do not build around a free trial, promotional credit, temporary allowance or a service that becomes unusable unless upgraded.
+- Select providers based on sustainable free-tier limits and terms, not on a paid upgrade path. Before implementation, verify that authentication, database, hosting, server functions (if any), bandwidth and admin editing can all operate within free allowances.
+- Avoid paid-plan-dependent backups. Keep the dataset small and maintain an exportable, version-controlled source-of-truth or free manual export/restore method. Clearly document the recovery limitations of the chosen free service.
+- Design for low ongoing maintenance. The owner does not intend to operate a continuously staffed service or routinely review dashboards. Do not create mandatory recurring admin chores. If information cannot be kept current, show its last-checked date and mark it unverified/possibly stale or remove it from current recommendations rather than silently presenting it as current.
+- The owner expects to launch the site and then leave it alone. Admin access is for occasional edits only when the owner chooses to return. The system must not require regular paid upkeep or frequent manual intervention to stay within its intended operating model.
+- If a proposed feature cannot be delivered safely and reliably for $0/₦0, simplify it, defer it or omit it. Never quietly introduce a cost.
+
+### Revised architecture selection rule
+
+The previous React/Vite + Supabase + Netlify proposal is no longer an approved default. Supabase Pro, paid hosting, paid domain renewal and other paid production upgrades are ruled out. Supabase Free/Netlify Free may only remain candidates if their inactivity, quota, authentication and recovery limitations are compatible with an unattended, permanent-free launch. Compare genuinely free alternatives before choosing; do not provision anything until this is resolved.
