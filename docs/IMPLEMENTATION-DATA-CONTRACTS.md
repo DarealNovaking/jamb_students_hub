@@ -22,12 +22,12 @@ These contracts define the JSON stored in `admission_rules.rule_data` and `aggre
     "Chemistry",
     "Biology"
   ],
-  "alternative_subject_groups": []
+  "alternative_subject_groups": [\n    {\n      "subjects": ["Government", "History", "Economics", "Geography"],\n      "minimum": 1\n    }\n  ]
 }
 ```
 
 - `required_subjects` contains subjects that must all be present in the candidate's four UTME subjects.
-- Each `alternative_subject_groups` entry is a group where at least one listed subject must be selected.
+- Each `alternative_subject_groups` entry can be a legacy array (at least one required) or an object with `subjects` and `minimum` (the exact minimum number the candidate must select from that group). This supports JAMB IBASS optional-subject counts such as “choose one from this list”.
 - Use canonical subject names. The search API normalizes common aliases such as Use of English and English Language.
 - The minimum UTME score is an eligibility threshold, not an aggregate score component unless the institution's published formula explicitly says so.
 
