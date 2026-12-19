@@ -24,13 +24,13 @@ function UtmeSubjectCheck({ rule, chosen, onChosenChange }: { rule: PublishedReq
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_subjects) ? data.required_subjects as string[] : [];
-  const alternatives = Array.isArray(data.alternative_subject_groups) ? data.alternative_subject_groups as string[][] : [];
+  const alternatives = Array.isArray(data.alternative_subject_groups) ? data.alternative_subject_groups as (string[] | { subjects: string[]; minimum?: number })[] : [];
   const toggle = (subject: string) => {
     setChecked(false);
     onChosenChange(chosen.includes(subject) ? chosen.filter(x => x !== subject) : chosen.length < 4 ? [...chosen, subject] : chosen);
   };
   const missing = required.filter(subject => !chosen.some(item => normalize(item) === normalize(subject)));
-  const missingAlternatives = alternatives.filter(group => !group.some(subject => chosen.some(item => normalize(item) === normalize(subject))));
+  const missingAlternatives = alternatives.filter(group => { if (Array.isArray(group)) return !group.some(subject => chosen.some(item => normalize(item) === normalize(subject))); if (group && Array.isArray(group.subjects)) return group.subjects.filter(subject => chosen.some(item => normalize(item) === normalize(subject))).length < (group.minimum ?? 1); return true; });
   return <div className="rule-checker">
     <strong>Check your own UTME subjects</strong>
     <p>Select the four subjects you registered for in UTME.</p>
@@ -143,7 +143,7 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
           {rule.rule_type === "utme" && <>
             {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
-            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as string[][]).map(group => group.join(" / ")).join("; ")}</b></p>}
+            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}
           </>}
           {rule.rule_type === "olevel" && <>
             {Array.isArray(data.required_credits) && <p>Required credits: <b>{(data.required_credits as string[]).join(", ")}</b></p>}
