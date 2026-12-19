@@ -26,6 +26,7 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - Do not manufacture admission probabilities, rankings or confidence levels from insufficient evidence.
 - Clearly distinguish verified eligibility, calculated aggregates and historical competitiveness context. Never imply that any of these guarantees admission.
 - The calculator may use the shared O'Level and UTME requirements data; the standalone O'Level Checker remains an independently useful feature.
+- The owner approved the proposed Admission Chances Calculator functional blueprint on 2026-12-19, including its inputs, staged processing, result categories/details and safeguards.
 
 ## Confirmed exclusions
 
@@ -34,11 +35,11 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - Countdown feature: excluded.
 - Separate heavy news portal: excluded.
 - Unnecessary accounts, sign-in requirements and oversized dashboards: avoid.
-- No forced WhatsApp channel joining.
+- WhatsApp channel integration is an important part of the platform's access strategy. Selected features/resources will be gated behind joining the official channel; exact gates and membership-verification method remain to be defined.
 
 ## Supporting functionality
 
-- Optional WhatsApp channel integration.
+- Important WhatsApp channel integration, including channel-join gates for selected features/resources.
 - Minimal admin/data-management interface.
 - Basic website analytics.
 
@@ -50,6 +51,12 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - Never promise admission or present an estimate as a guarantee.
 - Use credible, verifiable and dated sources. Identify the source year and limitations of historical data.
 - If a requirement cannot be verified, say so rather than inventing an answer.
+
+## Product-wide access and freshness decisions
+
+- Candidates must not be asked to select an admission session. The website should automatically use the latest applicable verified admission information and identify the applicable cycle/year in results where useful.
+- Do not require user registration, login or user profiles. Information entered into a tool is only for performing that check, not for creating a profile.
+- WhatsApp channel membership will be required for access to selected features/resources. The exact gated items and verification mechanism remain to be decided during the relevant feature reviews.
 
 ## Process decisions
 
@@ -70,10 +77,12 @@ These are not decisions yet and must not be treated as settled:
 - How often data and admission news will be reviewed and updated.
 - Exact admin permissions and workflow.
 - Final homepage layout and visual identity.
-- Whether the public experience will explicitly guarantee no registration; this has been discussed as a preference but is not yet recorded as a final decision.
+- Exact features/resources that will be gated behind WhatsApp channel membership and how membership will be verified.
 - Final technology, hosting and deployment choices.
 
 ## Change log
 
 - 2026-12-17 — Initial repository documentation created from the decisions established during product refinement.
 - 2026-12-17 — Confirmed a staged approach for the Admission Chances Calculator: start with verified eligibility and published aggregate formulas; add historical competitiveness assessment only when credible data is available.
+
+- 2026-12-19 — Approved the Admission Chances Calculator functional blueprint. Confirmed no candidate-facing admission-session selection, no user accounts/profiles, and WhatsApp channel gating for selected features/resources.
