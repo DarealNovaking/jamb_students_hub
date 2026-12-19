@@ -1,0 +1,4 @@
+export type FinderInput={score:number;subjects:string[];course?:string};
+export type FinderMatch={programmeId:string;programme:string;institutionId:string;institution:string;state:string|null;officialWebsite:string|null;applicableCycle:string;minimumUtmeScore:number};
+export type FinderResponse={data:FinderMatch[];count:number;message:string};
+export async function searchAdmissionOptions(input:FinderInput):Promise<FinderResponse>{const response=await fetch("/api/finder/search",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(input)});const payload:unknown=await response.json();if(!response.ok){const message=payload&&typeof payload==="object"&&"error"in payload?String(payload.error):"Unable to search the admission catalogue.";throw new Error(message);}return payload as FinderResponse;}
