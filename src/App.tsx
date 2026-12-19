@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
+import type { ProgrammeOption } from "./lib/requirements";
 import RequirementsChecker from "./components/RequirementsChecker";
 import AggregateCalculator from "./components/AggregateCalculator";
 import AdmissionUpdates from "./components/AdmissionUpdates";
@@ -20,6 +21,7 @@ export default function App() {
   const [subjects, setSubjects] = useState<string[]>([]);
   const [olevelGrades, setOlevelGrades] = useState<Record<string,string>>({});
   const [postUtmeScore, setPostUtmeScore] = useState("");
+  const [selectedProgramme, setSelectedProgramme] = useState<ProgrammeOption | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [course, setCourse] = useState("");
   const [finderResult, setFinderResult] = useState<FinderResponse | null>(null);
@@ -113,14 +115,15 @@ export default function App() {
               <span className="result-cycle">{match.applicableCycle} verified rules</span>
               <h3>{match.programme}</h3><p>{match.institution}{match.state ? `, ${match.state}` : ""}</p>
               <small>Published minimum UTME score: {match.minimumUtmeScore}</small>
+              <div className="match-actions"><button type="button" onClick={() => { setSelectedProgramme({id:match.programmeId,programme:match.programme,institution:match.institution,state:match.state}); go("requirements"); }}>Check requirements</button><button type="button" onClick={() => { setSelectedProgramme({id:match.programmeId,programme:match.programme,institution:match.institution,state:match.state}); go("aggregate"); }}>Calculate aggregate</button></div>
               {match.officialWebsite && <a href={match.officialWebsite} target="_blank" rel="noreferrer">Official institution website ↗</a>}
             </article>)}
             {finderResult.count === 0 && <div className="empty-results"><strong>No verified match found yet.</strong><p>Our catalogue is being populated. This result is not a rejection and does not mean you have no admission options.</p></div>}
             <p className="muted small">A match only confirms the published UTME score and subject rules in our catalogue. It is not an admission offer or guarantee.</p>
           </div>}
         </div>}
-        {active === "aggregate" && <AggregateCalculator utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} />}
-        {active === "requirements" && <RequirementsChecker subjects={subjects} onSubjectsChange={setSubjects} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
+        {active === "aggregate" && <AggregateCalculator initialProgramme={selectedProgramme} utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} />}
+        {active === "requirements" && <RequirementsChecker initialProgramme={selectedProgramme} subjects={subjects} onSubjectsChange={setSubjects} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
         {active === "updates" && <AdmissionUpdates />}
       </section>}
     </main>
