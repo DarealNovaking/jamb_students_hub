@@ -16,7 +16,9 @@
 
 ### Candidate-facing implementation
 - Admission Finder posts score, four UTME subjects and optional preferred course to the Worker. It only returns programmes with a published, verified latest UTME rule.
-- Requirements Checker retrieves source-backed programme rules and supports interactive UTME subject-combination and O'Level grade/sitting checks.
+- Requirements Checker retrieves source-backed programme rules and supports interactive UTME subject-combination checks, including institution-specific optional subject counts, and O'Level grade/sitting checks.
+- The UTME selector includes the full subject list currently displayed by JAMB IBASS.
+- Candidate score, subjects and entered O'Level grades are held in shared in-memory visit state. Finder results link directly into the selected programme in the other tools; no candidate values are written to D1, URLs or persistent browser storage.
 - Aggregate Calculator loads the latest published, verified institution-specific formula and dynamically requests only the inputs required by that formula.
 - Admission Updates reads the curated current/updated notices feed.
 
@@ -42,6 +44,6 @@
 - No paid services or domains have been purchased.
 
 ### Automated validation
-- GitHub Actions typecheck, aggregate regression tests and Vite production builds have passed on feature commits through the first admin programme API.
-- Later programme edit/list UI commits are still awaiting their own CI results at the time this log was written.
-- Always validate the latest branch head before merge or deployment.
+- GitHub Actions typecheck, aggregate regression tests and Vite production builds have passed for the completed feature commits through the optional UTME subject-group implementation.
+- The programme edit/list workflow and the shared candidate-session flow have passed automated checks.
+- The latest documentation commit is still being checked; always validate the latest branch head before merge or deployment.
