@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Sections 1 and 3 approved; remaining sections pending owner review**
+> **Status: PARTIALLY REVIEWED — Sections 1, 3 and 4 approved; remaining sections pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -155,6 +155,8 @@ Avoid a single unexplained percentage such as “87% chance”. Do not use label
 - Keep historical data visibly separate from current official requirements.
 
 ## 4. O'Level Checker
+
+**Review status: APPROVED (2026-12-19).** The owner approved all proposals in this section, including course/institution-specific and general checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject result entry, validation, result categories/details and safeguards. Apply the product-wide corrections in Section 1: no candidate-facing admission-session selection and no user accounts/profiles.
 
 **Purpose:** Let candidates independently check whether their O'Level results satisfy the requirements for a course and, where selected, a particular institution.
 
