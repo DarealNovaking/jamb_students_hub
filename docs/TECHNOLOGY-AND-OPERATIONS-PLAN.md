@@ -157,3 +157,91 @@ Before development begins:
 - Initial cost and provider limits are checked.
 - Stage 2 has at least one pilot programme with current requirements and formula fully verified, or the first release explicitly excludes the calculator for programmes without complete data.
 - The first launch dataset and the owner update/correction routine are defined.
+
+
+## 15. Security model and threat controls
+
+The main risks are accidental exposure of unpublished admissions data, unauthorised admin changes, leaked privileged credentials, malicious form input, compromised admin email access and incorrect or stale admission data.
+
+| Risk | Required control |
+|---|---|
+| Visitor changes or deletes admissions records | Public role receives read-only access to explicitly approved public data. No public write grants or policies. |
+| Visitor reads unpublished drafts/internal notes | Expose only approved published fields. Keep internal notes, admin allowlists and audit records out of public schemas/views. |
+| Admin route is discovered directly | Route hiding is not relied on. Every database write is authorised at the database/API boundary. |
+| Unauthorised admin account | Disable public sign-up; owner invites named admins; maintain a small owner-controlled allowlist; revoke access promptly when no longer needed. |
+| Admin account takeover | Strong unique passwords, protected email account, MFA for admins where supported, and no shared admin credentials. |
+| Privileged API key leaks | No secret/service-role key in browser bundles, public environment variables, GitHub or screenshots. Rotate immediately if exposure is suspected. |
+| Malicious input or script injection | Validate and constrain every admin input; render user-entered text as text, not executable HTML; enforce database constraints; avoid unsafe HTML rendering. |
+| Accidental destructive edit | Confirmation for destructive actions, change metadata/audit history, pre-change export for bulk edits, and a tested restore process. |
+| Incorrect official information | Require a source reference, applicable cycle and checked date for cycle-sensitive records; owner verifies before publication; keep formula test cases. |
+| Preview deployment exposes production admin access | Preview builds use separate environment configuration and non-production data; do not expose production secrets to deploy previews. |
+| Candidate marks appear in telemetry | No candidate values in analytics, logs, URLs, error reports or database records; test this explicitly before launch. |
+
+### Database/API access pattern
+
+- Treat Postgres grants and RLS as two separate required controls. A policy does not compensate for an overly broad grant.
+- Enable RLS on every table reachable through an exposed schema. Explicitly grant only the operations each role needs.
+- Public visitors use the publishable key and receive read access only to approved published records. A publishable key is expected to be visible in the browser; it is not a secret.
+- Authenticated admins receive write access only when their identity is confirmed as an owner-authorised administrator. The implementation must use a trusted, server-controlled role/allowlist mechanism; never base permissions on user-editable profile metadata.
+- Keep private operational tables in a non-exposed schema. Where public views are used, configure them so they respect the intended invoker permissions/RLS and expose only necessary columns.
+- Do not create a privileged server key just because it is convenient. If a future server-side operation genuinely needs a secret key, keep it in server-only environment variables and validate the admin identity before every privileged action.
+- Test anonymous reads, anonymous writes, authenticated non-admin writes, authorised admin writes, unpublished-record visibility and revocation behaviour before launch.
+
+The exact SQL policies and claims implementation must be written against the current Supabase documentation when implementation begins, then tested with automated database security tests. This plan deliberately does not freeze untested SQL snippets in advance.
+
+## 16. Admin operations and change accountability
+
+- The owner controls who is invited and who retains access. No self-service admin registration.
+- Keep the initial permission model simple: owner and explicitly authorised content/data administrators. Avoid a complex permission matrix unless actual operational experience proves it necessary.
+- Require source URL/document, applicable cycle and checked date when creating or changing requirements and formula records.
+- Record who changed a record and when. Keep a lightweight before/after change history for important admission data and published notices.
+- Provide a preview/confirmation step before publishing a notice or making a high-impact formula change.
+- Do not add a multi-person approval queue. Owner verification happens before the change is made; the system records the change for accountability.
+- Provide a clear “unpublish/withdraw” action for incorrect or expired notices. Do not hard-delete important historical admission records unless there is a specific data-protection reason.
+
+## 17. Backup and recovery policy
+
+The free and paid database plans have materially different recovery guarantees. Current provider information checked on 2026-12-19 indicates:
+- Supabase Free: 500 MB database allowance, projects may pause after one week of inactivity, and automatic backups are not included.
+- Supabase Pro: currently starts at US$25/month for the first project and includes daily backups retained for seven days; exact pricing and usage charges must be rechecked before purchase.
+- Netlify Free: currently listed at US$0 with deploy previews and custom-domain support; build/usage limits and plan terms must be checked against expected traffic before launch.
+
+Operational rule:
+- Free Supabase may be used for development, testing and a controlled pilot only if manual backups are scheduled, exported and actually tested for restoration.
+- Before a public production launch containing the authoritative admissions dataset, either move to a plan with automatic backups or formally adopt a manual backup process with a named owner, regular exports, off-platform storage and periodic restore tests.
+- Back up before bulk imports, schema migrations and high-impact formula changes.
+- Keep migration files and data exports separate. A GitHub repository is not a database backup.
+- Document recovery steps: stop further writes if corruption is suspected; identify the last known-good backup; restore to a safe environment; verify record counts and formula test cases; then restore production.
+- A deploy rollback restores frontend code, not database contents. Database recovery must be handled separately.
+- Define acceptable recovery point and recovery time targets before launch. For this small curated dataset, a daily manual export may be acceptable during a pilot, but the owner must consciously accept the potential loss of changes since the last export.
+
+Provider plan details are time-sensitive. Recheck official pricing/backup pages immediately before selecting a plan.
+
+## 18. Environment separation and release safety
+
+Use three logical environments as the project grows:
+1. **Local development:** local/test data, no production secrets.
+2. **Preview/staging:** isolated test database or safe anonymised sample data; no production admin credentials or privileged production keys.
+3. **Production:** real published admissions data and invited admins only.
+
+For the first implementation, staging can be kept simple; it does not need a second paid database project if a local database and carefully isolated preview configuration are sufficient. Never let a preview deployment write to the production dataset by accident.
+
+Each release should pass:
+- Production build succeeds.
+- Formula and requirement tests pass.
+- Database security tests pass.
+- Mobile smoke tests pass on a narrow viewport.
+- No candidate-entered values are emitted to logs, analytics or URLs.
+- Preview is inspected before production promotion.
+
+## 19. Current provider references checked
+
+- Supabase pricing and plan comparison: https://supabase.com/pricing
+- Supabase Free-plan backup policy: https://supabase.com/kb/faqs/platform/free-plan-backups
+- Supabase Free-plan project inactivity/pause and quota summary: https://supabase.com/kb/faqs/platform/database-only-cost
+- Supabase Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
+- Supabase API security (grants and RLS): https://supabase.com/docs/guides/api/securing-your-api
+- Supabase API keys: https://supabase.com/docs/guides/getting-started/api-keys
+- Netlify pricing: https://www.netlify.com/pricing/
+
+Checked 2026-12-19. Provider limits, pricing, terminology and product features can change.
