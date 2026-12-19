@@ -1,6 +1,6 @@
 # JAMB Match Hub — Consolidated Functional Blueprint (Review Draft)
 
-> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker, Admission News, shared data approach and Minimal Admin Interface approved; supporting website features and cross-feature flows remain pending owner review**
+> **Status: PARTIALLY REVIEWED — Product-wide principles, Admission Chances Calculator, O'Level Checker, Subject Combination Checker, Admission News, shared data approach, Minimal Admin Interface and supporting website features approved; cross-feature flows remain pending owner review**
 >
 > This document consolidates proposed behaviour for all five agreed core features and the supporting website functions. It is intended to make one complete review possible. Suggestions in this document are not product decisions merely because they are written here. The project owner may accept, reject, amend or defer any item.
 >
@@ -363,11 +363,16 @@ These labels are proposed for internal data management; the public-facing wordin
 
 ## 9. Supporting website features
 
+**Review status: APPROVED WITH OWNER DIRECTION (2026-12-19).** The owner approved the supporting website features, basic analytics and proposed homepage structure. Important WhatsApp clarification: channel promotion and gated access must not feel forced or coercive. Explain the genuine benefits and useful reasons to join in a friendly, appealing way. Keep the invitation positive and value-led rather than presenting it as an ultimatum. Selected features/resources may still require channel membership; the exact gates and a workable membership-verification method remain open.
+
 ### WhatsApp channel integration
-- WhatsApp channel integration is an important part of the platform's access and engagement strategy, not merely an optional social link.
-- Some features or resources will be gated so candidates must join the official WhatsApp channel to access them.
-- The exact gated features/resources and the method for verifying channel membership remain to be specified during the relevant feature reviews.
-- The core website should remain functional; do not introduce user accounts or login as an alternative access requirement.
+- WhatsApp channel integration is an important part of the platform's access and engagement strategy.
+- Some selected features or resources will be available to candidates who join the official WhatsApp channel.
+- Explain why joining is worthwhile, using clear and genuine benefits such as useful admission updates, important reminders and relevant opportunities shared through the channel. Do not promise benefits that the channel does not actually provide.
+- Use friendly, natural invitations and explain the value of joining. Avoid aggressive wording, guilt, pressure, deceptive prompts or making the whole website feel locked behind the channel.
+- Keep ordinary, ungated website tools accessible without requiring a channel join.
+- The exact gated features/resources and a workable method for verifying channel membership remain to be decided.
+- Do not introduce user accounts or login as an alternative access requirement.
 
 ### Basic analytics
 - Measure general usage such as visits and which tools are used.
@@ -375,17 +380,17 @@ These labels are proposed for internal data management; the public-facing wordin
 - Do not collect candidate names, JAMB numbers or O'Level results for analytics.
 - Do not add tracking complexity that harms mobile performance.
 
-### Proposed homepage structure
+### Agreed homepage direction
 1. Clear JAMB Match Hub identity and short explanation.
 2. Prominent entry to Course & Institution Matcher.
 3. Direct access to Admission Chances Calculator.
 4. Direct access to O'Level Checker.
 5. Direct access to Subject Combination Checker.
 6. Small Latest Admission Updates section.
-7. Optional WhatsApp updates link.
+7. Visible WhatsApp channel invitation that communicates genuine value without pressure.
 8. Simple footer with contact/help and important disclaimers if needed.
 
-This is a suggested layout, not a final design decision.
+Keep the Matcher as the main entry point. The other tools, news and WhatsApp invitation should be easy to find without overwhelming the homepage.
 
 ## 10. Cross-feature flow suggestions
 
