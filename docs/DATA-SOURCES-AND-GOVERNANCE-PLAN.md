@@ -325,3 +325,33 @@ Use the institution's own published worked example as the acceptance test:
 - Total = 65.775, displayed as 65.78/100.
 
 Do not compare this worked example to the 50.3% departmental cut-off as a guarantee; it only demonstrates that the calculator reproduces the institution's published arithmetic.
+
+
+## 14. Live status correction and JAMB cross-check checkpoint — 2026-12-19
+
+A fresh retrieval of the official FUHSI admissions page and undergraduate portal corrects an earlier status note in this document: the 2026/2027 portal currently displays Post-UTME registration instructions for eligible UTME candidates, including a minimum UTME score of 180 for Biochemistry and other listed programmes, and first-choice institution status. Do not describe the 2026/2027 application as closed based on the earlier portal response. Always recheck the live portal before publishing application status or deadlines.
+
+The current official admissions page confirms:
+- 2026/2027 UTME minimum for Biochemistry: 180.
+- General UTME subject combination stated on the admissions page: English Language, Physics, Chemistry and Biology.
+- Five O'Level credits in English Language, Mathematics, Chemistry, Physics and Biology.
+- The published admissions guidance says other programmes allow up to two sittings; its programme page independently states Biochemistry allows a maximum of two sittings.
+- The 70/30 formula, A1=8 through C6=3 grade points, five scored core subjects and worked example remain published on the official admissions page.
+- 2026/2027 Biochemistry departmental cut-off is 50.3% across the merit and listed catchment columns.
+
+Official pages:
+- Admissions and formula: https://fuhsi.edu.ng/admissions.html
+- Biochemistry programme: https://fuhsi.edu.ng/academics/programmes/biochemistry/
+- Live application portal: https://portal.fuhsi.edu.ng/apply/
+
+### JAMB IBASS result status
+
+The official IBASS page was freshly inspected. It is an interactive checker requiring selection of entry mode, institution type/category, institution, programme, O'Level credits/passes and UTME subject combination. Its public page confirms English Language is preselected for UTME. However, the interactive selection and final eligibility result for FUHSI B.Sc. Biochemistry were not completed in this checkpoint. A browser interaction attempt could not start because the connected browser automation wallet had insufficient funds. This is an external tooling limitation, not a failed IBASS result.
+
+Therefore:
+- FUHSI B.Sc. Biochemistry is a **formula-complete pilot candidate** with institution-published programme requirements.
+- It is **not yet marked JAMB-cross-checked or live-calculator activated**.
+- Before activation, complete the IBASS selection/result manually or through an available browser session, and reconcile any difference with the institution's current official requirements.
+- Do not block UX planning on this one check; keep the pilot's activation gate explicit in the data/admin plan.
+
+JAMB IBASS: https://eligibility.jamb.gov.ng/
