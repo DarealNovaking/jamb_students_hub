@@ -11,7 +11,7 @@ function parseRule(value: string): Record<string, unknown> {
 }
 
 
-const subjectChoices = ["Use of English","Mathematics","Physics","Chemistry","Biology","Agricultural Science","Government","Economics","Literature in English","Geography","Commerce","CRS","IRS","History","French"];
+const subjectChoices = ["Use of English","Agriculture","Arabic","Art","Biology","Chemistry","Christian Religious Studies","Commerce","Economics","French","Geography","Government","Hausa Language","History","Home Economics","Igbo Language","Islamic Religious Studies","Literature in English","Mathematics","Music","Physics","Principles of Accounts","Yoruba Language"];
 const normalize = (value: string) => {
   const s = value.toLowerCase().replace(/[^a-z]/g, "");
   if (["useofenglish","english","englishlanguage"].includes(s)) return "englishlanguage";
