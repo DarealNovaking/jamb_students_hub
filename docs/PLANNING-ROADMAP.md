@@ -1,74 +1,52 @@
 # Planning Roadmap
 
-The project is intentionally being planned before implementation. Work through these stages in order.
+JAMB Match Hub is being planned before implementation. Keep it lightweight, mobile-friendly and focused on helping Nigerian UTME candidates find suitable options, check requirements, calculate institution-specific aggregates and follow verified admission updates.
 
-## Stage 1 — Functional blueprint (current)
+## Stage 1 — Functional blueprint
 
-Define each of the five core tools in practical terms:
-- Candidate inputs.
-- Validation and decision rules.
-- Data the tool needs.
-- Processing and matching logic.
-- Results shown to the candidate.
-- Explanations, warnings and edge cases.
+**Status: COMPLETE — approved 2026-12-19.**
 
-The Course & Institution Matcher has been worked through as the first feature. Its two supported workflows are agreed:
-- Search using a preferred course, JAMB score and four UTME subjects.
-- Explore possible courses and institutions using JAMB score and four UTME subjects, without choosing a course first.
+The candidate-facing product has four sections:
 
-The Admission Chances Calculator, O'Level Checker, Subject Combination Checker, Admission News, shared central database approach, minimal admin interface, supporting website features and cross-feature flows have now been reviewed and approved, including their proposed inputs, processing, result categories/details and safeguards. Admission News will remain a small curated section, with the owner responsible for editorial direction and oversight, verification, accurate summaries and monitoring updates. The Subject Combination Checker must consider both JAMB's general guidance and the selected institution's official requirements, clearly distinguishing general guidance from institution-confirmed rules. Its agreed direction is staged: begin with verified eligibility checks and aggregate calculations where an institution publishes a verifiable formula; add historical competitiveness context only when credible, dated data is available.
+1. **Admission Finder** — discover suitable courses and institutions using JAMB score and four UTME subjects, either by searching a preferred course or exploring possible options.
+2. **Aggregate Calculator** — calculate the aggregate using the selected institution's actual, latest applicable verified admission formula. Screening-based institutions request the JAMB, UTME and O'Level information their formula requires. Post-UTME institutions request JAMB, Post-UTME and any other required components. Eligibility requirements are distinct from aggregate components. Never invent formulas or admission probabilities.
+3. **Requirements Checker** — combines two functions: UTME subject-combination checking and O'Level result checking. It can be used independently or reached from Admission Finder and Aggregate Calculator.
+4. **Admission Updates** — a small curated section for verified JAMB and institution announcements, screening/Post-UTME notices, admission lists and deadlines. The owner directs and oversees its editorial content.
 
-Product-wide corrections approved during review: candidates will not select an admission session; the website will automatically use the latest applicable verified information. No user registration, login or profiles will be required. WhatsApp channel integration is important, and selected features/resources will be gated behind joining the channel. Invitations must explain genuine benefits in a friendly, value-led way and must not feel forced; exact gates and membership verification remain to be defined. Basic analytics should be aggregate and privacy-conscious. Cross-feature selections may carry over temporarily during one website visit/session only; exiting clears the temporary information, and a later visit starts fresh.
+The sections reuse one central institution/course/requirements dataset rather than maintaining duplicate requirements. No candidate registration, login or profiles. No candidate-facing admission-session selection; automatically use the latest applicable verified information. Relevant candidate inputs may carry across sections during one visit only and must be cleared on exit.
 
-## Stage 2 — Data requirements and governance
+Supporting decisions: simple private admin area; owner verifies information before adding/changing it; friendly value-led WhatsApp invitation with selected gates to be decided later; basic aggregate/privacy-conscious analytics; mobile-first homepage. JAMB Match Hub remains fully separate from ÑØVÃ ACE JAMB.
 
-For every required data field, define:
-- Source and authority.
-- Whether the value is official, historical or estimated.
-- Applicable academic/admission year.
-- Verification method.
-- Update frequency and responsible admin workflow.
-- How missing, conflicting or outdated information is handled.
+## Stage 2 — Data sources, requirements and maintenance (current)
 
-Design one central institution/course/admission-requirements database so the same records power multiple tools. Keep data governance lightweight: the owner verifies information before adding or changing it, with basic source and applicable year/session details retained where relevant. Do not build an elaborate verification-status workflow.
+Define the data foundation before design or coding:
+- Institution and course catalogue: official names, campuses/variants, locations and course availability.
+- UTME subject combinations: JAMB guidance and institution-specific official requirements.
+- O'Level requirements: required subjects, grades/credits, accepted examination bodies and sitting combinations.
+- Admission methods: identify whether each institution/course uses screening, Post-UTME or another method.
+- Aggregate formulas: exact components, weightings, scoring scales, rounding rules and any course-specific variations.
+- Minimum UTME scores and other mandatory eligibility conditions, kept separate from aggregate components.
+- Admission notices: authoritative issuer, original link, dates, deadlines and current/expired/corrected status.
+- Source hierarchy, applicable cycle/year, date checked, update triggers and a lightweight correction process.
+
+The owner verifies information before adding or changing it. Retain source references and applicable cycle/year, but do not create an elaborate verification-status workflow. When a formula or requirement cannot be verified, mark it unavailable for calculation rather than guessing.
 
 ## Stage 3 — Website structure and user experience
 
-Agree:
-- Homepage structure.
-- Navigation and tool entry points.
-- Mobile-first layouts.
-- Input and result screens.
-- Admission News presentation.
-- Optional WhatsApp link placement.
-- Minimal admin/data-management experience.
+Plan the homepage and navigation around the four sections. Define the Admission Finder journey, institution-specific Aggregate Calculator input flows, the two Requirements Checker functions, Admission Updates presentation, mobile-first result screens, session-only input carry-over and the friendly WhatsApp invitation. Decide the exact gated resources and a workable membership-verification approach without introducing candidate accounts.
 
 ## Stage 4 — Technology and operations
 
-Only after the product, data and experience are sufficiently defined, discuss:
-- Frontend/backend approach.
-- Database and content management.
-- Security and admin access.
-- Hosting, domain and deployment.
-- Costs, maintenance, backups and monitoring.
-
-No hosting or deployment choice is finalized.
+After product, data and UX planning, choose the frontend/backend, database, admin access/security, hosting/domain, backups, monitoring, maintenance and costs. No hosting or deployment choice is finalized.
 
 ## Stage 5 — Development and testing
 
-Begin implementation only after the preceding planning stages are discussed and approved.
-
-Testing should cover:
-- Correctness of course/institution matching.
-- UTME subject validation.
-- O'Level rule handling.
-- Admission-chance explanations and safeguards.
-- Data freshness and source traceability.
-- Mobile usability, accessibility and performance.
-- Admin publishing and data-update workflows.
+Begin implementation only after the preceding planning is sufficiently complete. Test institutional formula accuracy, source freshness, course matching, UTME/O'Level rules, missing/conflicting data handling, privacy/session clearing, admin workflows, mobile usability, accessibility and performance.
 
 ## Current checkpoint
 
-**Completed:** Initial concept scope and major product boundaries recorded; Course & Institution Matcher workflows agreed; Admission Chances Calculator, O'Level Checker, Subject Combination Checker and Admission News functional blueprints approved; central shared database approach approved with simplified owner-led verification; minimal admin interface, supporting website features and cross-feature flows approved; temporary cross-tool carry-over is limited to one website visit/session and clears on exit; product-wide principles reviewed and approved with corrections.  
-**In progress:** Final consolidated functional blueprint review and confirmation before moving to Stage 2.  
-**Not started:** Hosting/deployment selection and application development.
+**Completed:** Product scope and boundaries; consolidated four-section functional blueprint; institution-specific Aggregate Calculator direction; central shared data approach; no-account/session-only candidate experience; supporting admin, WhatsApp, analytics and Admission Updates direction.
+
+**Current:** Stage 2 — define data sources, exact data fields, institutional aggregate methods and lightweight maintenance procedures.
+
+**Not started:** Final UX/design, technology/hosting decisions, application development and deployment.
