@@ -42,6 +42,52 @@ function UtmeSubjectCheck({ rule }: { rule: PublishedRequirement }) {
   </div>;
 }
 
+
+const gradeOptions = ["A1","B2","B3","C4","C5","C6","D7","E8","F9"];
+const gradeRank: Record<string, number> = { A1: 1, B2: 2, B3: 3, C4: 4, C5: 5, C6: 6, D7: 7, E8: 8, F9: 9 };
+function OlevelRuleCheck({ rule }: { rule: PublishedRequirement }) {
+  const [sittings, setSittings] = useState<1 | 2>(1);
+  const [bodyOne, setBodyOne] = useState("");
+  const [bodyTwo, setBodyTwo] = useState("");
+  const [grades, setGrades] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
+  const data = parseRule(rule.rule_data);
+  const required = Array.isArray(data.required_credits) ? data.required_credits as string[] : [];
+  const bodies = Array.isArray(data.accepted_exam_bodies) ? data.accepted_exam_bodies as string[] : [];
+  const maxSittings = typeof data.max_sittings === "number" ? data.max_sittings : 0;
+  const minimumGrade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
+  const minimumRank = gradeRank[minimumGrade];
+  const unsupported = !required.length || !bodies.length || !minimumRank || maxSittings < 1;
+  const runCheck = () => setChecked(true);
+  const updateGrade = (key: string, value: string) => { setGrades(current => ({ ...current, [key]: value })); setChecked(false); };
+  const selectedResults = required.map(subject => {
+    const options = [{ grade: grades[`1|${subject}`], body: bodyOne }, ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])]
+      .filter(item => item.grade && gradeRank[item.grade] && gradeRank[item.grade] <= minimumRank);
+    return { subject, passed: options.length > 0, body: options[0]?.body ?? "" };
+  });
+  const missing = selectedResults.filter(item => !item.passed).map(item => item.subject);
+  const usedBodies = [...new Set(selectedResults.filter(item => item.passed).map(item => item.body))];
+  const sittingIssue = sittings > maxSittings;
+  const bodyIssue = !bodyOne || (sittings === 2 && !bodyTwo) ||
+    (sittings === 2 && bodyTwo && !Boolean(data.allow_combined_bodies) && bodyOne !== bodyTwo && usedBodies.length > 1);
+  const passed = !unsupported && !sittingIssue && !bodyIssue && missing.length === 0;
+  return <div className="rule-checker olevel-checker">
+    <strong>Check your O'Level results</strong>
+    <p>Enter grades for the required subjects. You can use up to {Math.min(maxSittings || 1, 2)} sitting(s) under this published rule.</p>
+    {unsupported ? <p className="check-warning">This programme's O'Level rule is missing information needed for a reliable automated check.</p> : <>
+      <label>Number of sittings<select value={sittings} onChange={e => { setSittings(Number(e.target.value) as 1 | 2); setChecked(false); }}>{[1,2].filter(n => n <= Math.min(maxSittings,2)).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
+      <label>Examination body — sitting 1<select value={bodyOne} onChange={e => { setBodyOne(e.target.value); setChecked(false); }}><option value="">Choose body</option>{bodies.map(body => <option key={body}>{body}</option>)}</select></label>
+      {sittings === 2 && <label>Examination body — sitting 2<select value={bodyTwo} onChange={e => { setBodyTwo(e.target.value); setChecked(false); }}><option value="">Choose body</option>{bodies.map(body => <option key={body}>{body}</option>)}</select></label>}
+      <div className="olevel-grade-grid"><div className="olevel-grade-head"><span>Required subject</span><span>Sitting 1</span>{sittings === 2 && <span>Sitting 2</span>}</div>
+        {required.map(subject => <div className="olevel-grade-row" key={subject}><strong>{subject}</strong><select aria-label={`${subject} sitting 1 grade`} value={grades[`1|${subject}`] ?? ""} onChange={e => updateGrade(`1|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>{sittings === 2 && <select aria-label={`${subject} sitting 2 grade`} value={grades[`2|${subject}`] ?? ""} onChange={e => updateGrade(`2|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>}</div>)}
+      </div>
+      <button className="secondary-action" type="button" onClick={runCheck}>Check my O'Level results</button>
+      {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, sitting and examination-body rules." : `${sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${missing.length ? `Required credits not met in: ${missing.join(", ")}.` : ""}`}</p>}
+    </>}
+    <small>Grade comparison uses the published minimum of {minimumGrade || "not specified"}. Results are checked in your browser and are not saved.</small>
+  </div>;
+}
+
 export default function RequirementsChecker() {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
@@ -89,6 +135,7 @@ export default function RequirementsChecker() {
         return <article className="requirement-card" key={rule.rule_type}>
           <div className="requirement-heading"><strong>{rule.rule_type === "utme" ? "UTME subject combination" : rule.rule_type === "olevel" ? "O'Level requirements" : rule.rule_type.replaceAll("_", " ")}</strong><span>{rule.applicable_cycle}</span></div>
           {rule.rule_type === "utme" && <UtmeSubjectCheck rule={rule} />}
+          {rule.rule_type === "olevel" && <OlevelRuleCheck rule={rule} />}
           {rule.rule_type === "utme" && <>
             {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
