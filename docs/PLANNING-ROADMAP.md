@@ -94,3 +94,16 @@ Begin implementation only after the preceding planning is sufficiently complete.
 **Not started:** Infrastructure provisioning, application development and deployment.
 
 **Next:** Complete the Stage 4 security and recovery design, then present only the few genuine owner decisions: technology stack, domain and initial authorised admin list. Keep the FUHSI IBASS verification as an explicit gate before enabling its calculator.
+
+
+## Owner's permanent zero-spend decision — 2026-12-19
+
+**This decision supersedes every earlier suggestion that assumed a paid production plan or custom domain.**
+
+- JAMB Match Hub has a permanent **₦0/$0 total-spend ceiling**. No current or future payment, subscription, renewal, paid tier, domain purchase, paid integration or upgrade is allowed.
+- The technical architecture must be selected from sustainable free services only. Free trials and promotional credits do not qualify.
+- A provider-issued free subdomain is acceptable and is the default unless the owner already has a domain available at no cost.
+- The owner plans to launch the site and then leave it running, returning to the admin page only when they personally decide to make edits. The solution must minimise recurring owner tasks and must not depend on paid upkeep.
+- The previous Supabase Pro recommendation and any paid production upgrade path are withdrawn. Supabase Free and Netlify Free are not automatically approved either; their pause behaviour, quotas, auth support, backups and unattended availability must be checked against this constraint.
+- Data freshness safeguards become more important under this operating model: show last-checked dates, do not label stale notices as current, and suppress claims whose validity cannot be maintained.
+- Development remains blocked until a free-only architecture and recovery approach are selected. Do not ask the owner to approve a paid alternative; paid alternatives are outside the project.
