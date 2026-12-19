@@ -143,3 +143,14 @@ These are not decisions yet and must not be treated as settled:
 - A passed deadline does not automatically mean a notice is expired; check whether an official extension or replacement exists.
 - FUSTECH Epe is a useful formula and programme-requirement schema test case, but its undergraduate portal currently displays no active 2026/2027 session. Do not treat it as a live current-cycle calculator launch until an active applicable cycle is confirmed.
 - No institution is yet approved as a live calculator launch candidate solely from the research examples. A live calculator requires a complete current-cycle formula, verified programme-specific scored subjects and eligibility rules, and a reproducible test calculation.
+
+
+## UX and technology planning checkpoint — 2026-12-19
+
+- Stage 3 UX baseline is complete and documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It includes low-end Android/slow-network behaviour, accessibility, freshness and error states, session-only input handling and 23 acceptance checks.
+- Stage 3 completion does not depend on completing the external JAMB IBASS pilot cross-check. That check remains a Stage 2 data activation dependency.
+- Initial Stage 4 recommendation: React + TypeScript + Vite frontend; Supabase Postgres for the shared relational dataset and Supabase Auth for authorised admins only; Netlify static hosting connected to the private GitHub repository.
+- This stack is a recommendation, not an approved final selection or a commitment to paid plans. Confirm provider limits, current pricing, domain and security design before provisioning.
+- Candidate inputs should remain in in-memory application state only; no database, URL, analytics or persistent browser storage. A full reload starts clean.
+- Supabase public access must be read-only and limited to approved public records. Admin writes require authorised identity checks, least-privilege grants and RLS. Never expose privileged service keys in the browser.
+- No services have been provisioned and no application code has been started.
