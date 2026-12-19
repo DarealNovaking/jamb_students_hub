@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { findProgrammes, type ProgrammeOption } from "../lib/requirements";
 import { calculatePublishedAggregate, getAggregateFormula, type AggregateCalculationResponse, type PublishedAggregateFormula } from "../lib/aggregate-api";
 
-export default function AggregateCalculator({ initialProgramme, utmeScore, onUtmeScoreChange, postUtmeScore, onPostUtmeScoreChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; utmeScore: string; onUtmeScoreChange: (value: string) => void; postUtmeScore: string; onPostUtmeScoreChange: (value: string) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (value: Record<string,string>) => void }) {
+export default function AggregateCalculator({ initialProgramme, onProgrammeChange, utmeScore, onUtmeScoreChange, postUtmeScore, onPostUtmeScoreChange, olevelGrades, onOlevelGradesChange }: { initialProgramme: ProgrammeOption | null; onProgrammeChange: (programme: ProgrammeOption | null) => void; utmeScore: string; onUtmeScoreChange: (value: string) => void; postUtmeScore: string; onPostUtmeScoreChange: (value: string) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (value: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
@@ -18,14 +18,14 @@ export default function AggregateCalculator({ initialProgramme, utmeScore, onUtm
   }, [initialProgramme]);
 
   const search = async () => {
-    setLoading(true); setError(""); setProgrammes([]); setSelected(null); setFormula(null); setResult(null);
+    setLoading(true); setError(""); setProgrammes([]); setSelected(null); onProgrammeChange(null); setFormula(null); setResult(null);
     try { setProgrammes(await findProgrammes(query)); }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to search programmes."); }
     finally { setLoading(false); }
   };
 
   const choose = async (programme: ProgrammeOption) => {
-    setSelected(programme); setFormula(null); setResult(null); setError(""); setLoading(true);
+    setSelected(programme); onProgrammeChange(programme); setFormula(null); setResult(null); setError(""); setLoading(true);
     try { setFormula(await getAggregateFormula(programme.id)); }
     catch (e) { setError(e instanceof Error ? e.message : "A verified formula is not available."); }
     finally { setLoading(false); }
