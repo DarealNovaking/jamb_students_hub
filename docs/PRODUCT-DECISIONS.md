@@ -15,7 +15,7 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - **Admission Chances Calculator:** included. Use a staged, evidence-led approach (see below).
 - **O'Level Checker:** included.
 - **Subject Combination Checker:** included.
-- **Admission News:** included as a small, curated section.
+- **Admission News:** included as a small, curated section. The owner is responsible for its editorial direction and oversight, including verification, accurate summaries, source links and keeping time-sensitive updates current.
 
 ## Admission Chances Calculator — scope decision
 
@@ -29,6 +29,7 @@ This file records decisions made during JAMB Match Hub idea refinement. New deci
 - The owner approved the proposed Admission Chances Calculator functional blueprint on 2026-12-19, including its inputs, staged processing, result categories/details and safeguards.
 - The owner approved the O'Level Checker functional blueprint on 2026-12-19, including both proposed checking modes, WAEC/NECO/NABTEB support, one/two-sitting handling, subject-by-subject entry, validation, outputs and safeguards.
 - The owner approved the Subject Combination Checker functional blueprint on 2026-12-19. It must consider both JAMB's general subject-combination guidance and the selected institution's officially published requirements. Institution-specific requirements may differ, but the checker must not assume that every institution differs or that all institutions are identical. If institution-specific information cannot be verified, any general guidance must be clearly labelled as general and not institution-confirmed.
+- The owner approved the Admission News blueprint on 2026-12-19. It will be a small curated section, not a separate news portal. The owner is in charge of its editorial direction and oversight; announcements must be verified, accurately summarized, linked to their original sources and monitored for changes or expired deadlines.
 
 ## Confirmed exclusions
 
@@ -90,3 +91,4 @@ These are not decisions yet and must not be treated as settled:
 - 2026-12-19 — Approved the Admission Chances Calculator functional blueprint. Confirmed no candidate-facing admission-session selection, no user accounts/profiles, and WhatsApp channel gating for selected features/resources.
 - 2026-12-19 — Approved the O'Level Checker functional blueprint in full.
 - 2026-12-19 — Approved the Subject Combination Checker functional blueprint, including cross-checking JAMB guidance against institution-specific official requirements and clearly labelling unverified institution-specific information.
+- 2026-12-19 — Approved the Admission News blueprint. Confirmed the owner is in charge of its editorial direction and oversight, with source verification, accurate summaries and ongoing review of time-sensitive announcements.
