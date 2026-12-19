@@ -11,7 +11,7 @@ Project workspace for **JAMB Match Hub** — a simple, mobile-friendly, standalo
 - Stage 1 — Functional blueprint: complete.
 - Stage 2 — Data sources, verification and maintenance: in progress. FUHSI B.Sc. Biochemistry is the strongest formula-complete pilot candidate, pending the interactive JAMB IBASS cross-check and owner source review.
 - Stage 3 — Website structure and UX: complete.
-- Stage 4 — Technology and operations: initial recommendation documented; owner-level stack/domain decisions and security review remain.
+- Stage 4 — Technology and operations: architecture, security, backup/recovery and provider-plan comparison documented; owner-level stack/domain decisions remain.
 - Stage 5 — Development and testing: not started.
 
 ## Product purpose
