@@ -1,37 +1,11 @@
-interface Env {
-  ASSETS: Fetcher;
-  DB: D1Database;
-}
-
-const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
-  status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
-});
-
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-
-    if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
-    if (url.pathname === "/api/health") return json({ ok: true, service: "jamb-match-hub-api" });
-
-    try {
-      if (url.pathname === "/api/institutions") {
-        const { results } = await env.DB.prepare(
-          "SELECT id, name, aliases, institution_type, state, official_website FROM institutions WHERE is_published = 1 ORDER BY name"
-        ).all();
-        return json({ data: results });
-      }
-      if (url.pathname === "/api/updates") {
-        const { results } = await env.DB.prepare(
-          "SELECT id, headline, issuer, category, summary, source_url, published_at, applicable_cycle, deadline, last_checked_at, status FROM admission_updates WHERE is_published = 1 AND status = 'current' ORDER BY published_at DESC LIMIT 30"
-        ).all();
-        return json({ data: results });
-      }
-      return json({ error: "Not found" }, 404);
-    } catch {
-      return json({ error: "The service is not ready yet. Please try again later." }, 503);
-    }
-  }
-};
+interface Env { ASSETS: Fetcher; DB: D1Database; }
+type UtmeRule = { min_utme_score?: number; required_subjects?: string[]; alternative_subject_groups?: string[][] };
+const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
+const normalizeSubject=(value:string)=>{const s=value.toLowerCase().replace(/[^a-z]/g,"");if(["useofenglish","english","englishlanguage"].includes(s))return "englishlanguage";if(["agriculturalscience","agriculture"].includes(s))return "agriculturalscience";if(["crs","christianreligiousstudies"].includes(s))return "christianreligiousstudies";if(["irs","islamicreligiousstudies"].includes(s))return "islamicreligiousstudies";return s;};
+const parseRule=(value:unknown):UtmeRule|null=>{if(typeof value!=="string")return null;try{const parsed:unknown=JSON.parse(value);return parsed&&typeof parsed==="object"?parsed as UtmeRule:null;}catch{return null;}};
+const catalogueSql=`SELECT p.id AS programme_id,p.name AS programme_name,p.aliases AS programme_aliases,i.id AS institution_id,i.name AS institution_name,i.state,i.official_website,r.rule_data AS utme_rule,r.applicable_cycle FROM programmes p JOIN institutions i ON i.id=p.institution_id JOIN admission_rules r ON r.programme_id=p.id WHERE p.is_published=1 AND p.is_currently_offered=1 AND i.is_published=1 AND r.rule_type='utme' AND r.is_verified=1 AND r.is_published=1 AND r.applicable_cycle=(SELECT MAX(r2.applicable_cycle) FROM admission_rules r2 WHERE r2.programme_id=p.id AND r2.rule_type='utme' AND r2.is_verified=1 AND r2.is_published=1)`;
+export default {async fetch(request:Request,env:Env):Promise<Response>{const url=new URL(request.url);if(!url.pathname.startsWith("/api/"))return env.ASSETS.fetch(request);if(url.pathname==="/api/health"&&request.method==="GET")return json({ok:true,service:"jamb-match-hub-api"});
+if(url.pathname==="/api/finder/search"&&request.method==="POST"){try{const body:unknown=await request.json();if(!body||typeof body!=="object")return json({error:"Invalid request."},400);const input=body as {score?:unknown;subjects?:unknown;course?:unknown};const score=Number(input.score);if(!Number.isInteger(score)||score<0||score>400)return json({error:"Enter a valid UTME score between 0 and 400."},400);if(!Array.isArray(input.subjects)||input.subjects.length!==4||input.subjects.some(s=>typeof s!=="string")||new Set(input.subjects.map(s=>normalizeSubject(s as string))).size!==4)return json({error:"Choose four different UTME subjects."},400);const course=typeof input.course==="string"?input.course.trim().slice(0,100):"";const {results}=await env.DB.prepare(catalogueSql).all();const selected=new Set((input.subjects as string[]).map(normalizeSubject));const matches=results.flatMap(row=>{const rule=parseRule(row.utme_rule);if(!rule||!Array.isArray(rule.required_subjects)||typeof rule.min_utme_score!=="number")return[];const name=String(row.programme_name??""),aliases=String(row.programme_aliases??""),institution=String(row.institution_name??"");if(course){const needle=course.toLowerCase();if(!name.toLowerCase().includes(needle)&&!aliases.toLowerCase().includes(needle)&&!institution.toLowerCase().includes(needle))return[];}if(score<rule.min_utme_score)return[];const missing=rule.required_subjects.map(normalizeSubject).filter(s=>!selected.has(s));const alternatives=rule.alternative_subject_groups??[];if(missing.length||!alternatives.every(group=>group.some(s=>selected.has(normalizeSubject(s)))))return[];return[{programmeId:row.programme_id,programme:name,institutionId:row.institution_id,institution,state:row.state,officialWebsite:row.official_website,applicableCycle:row.applicable_cycle,minimumUtmeScore:rule.min_utme_score}];});return json({data:matches,count:matches.length,message:matches.length?"These programmes match the published UTME score and subject rules currently in our verified catalogue.":"No matching programme was found in the currently verified catalogue. This does not mean you have no admission options."});}catch{return json({error:"We could not complete the search. Please try again."},503);}}
+if(url.pathname==="/api/institutions"&&request.method==="GET"){try{const {results}=await env.DB.prepare("SELECT id,name,aliases,institution_type,state,official_website FROM institutions WHERE is_published=1 ORDER BY name").all();return json({data:results});}catch{return json({error:"The service is not ready yet. Please try again later."},503);}}
+if(url.pathname==="/api/updates"&&request.method==="GET"){try{const {results}=await env.DB.prepare("SELECT id,headline,issuer,category,summary,source_url,published_at,applicable_cycle,deadline,last_checked_at,status FROM admission_updates WHERE is_published=1 AND status IN ('current','updated') ORDER BY published_at DESC LIMIT 30").all();return json({data:results});}catch{return json({error:"The service is not ready yet. Please try again later."},503);}}
+return json({error:"Not found"},404);}};
