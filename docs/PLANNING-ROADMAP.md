@@ -59,3 +59,8 @@ Begin implementation only after the preceding planning is sufficiently complete.
 ### Follow-up research checkpoint — 2026-12-19
 
 A fresh official-source re-check found that FUSTECH's undergraduate portal exposes programme-level UTME/O'Level requirements for 34 programmes, but its one-sitting rule conflicts with a reminder in its guidelines about uploading first and second sitting results. Its portal also reports no active 2026/2027 session. KWASU's 2026/2027 notice confirms 70/30 but omits the grade conversion and exact scored-subject selection. UNILORIN's 2026/2027 notice confirms 50/30/20 and some programme-specific one-sitting conditions, but not all transformations needed to reproduce the aggregate. These findings are recorded in the source/governance plan. No live calculator programme is approved yet; do not guess missing scoring details.
+
+
+### New pilot candidate identified — 2026-12-19
+
+FUHSI's official 2026/2027 admissions page publishes a fully reproducible 70/30 UTME/O'Level formula, explicit grade points, the five O'Level subjects counted and a worked calculation. Its official B.Sc. Biochemistry programme page independently confirms the matching UTME and O'Level requirements. This is now the strongest first pilot candidate, pending a JAMB IBASS cross-check and owner verification. Its 2026/2027 application portal is closed to new applications, so any displayed formula and 50.3% Biochemistry cut-off must be clearly labelled as 2026/2027 reference information, not an open application notice or admission guarantee. Full evidence and test case are recorded in the source/governance plan and formula schema.
