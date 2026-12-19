@@ -1,0 +1,113 @@
+import { useState, type FormEvent } from "react";
+
+const split = (value: string) => value.split(",").map(item => item.trim()).filter(Boolean);
+const today = () => new Date().toISOString().slice(0,10);
+const initial = () => ({
+  institutionName: "", institutionType: "Federal", state: "", website: "",
+  programmeName: "", aliases: "", faculty: "", department: "",
+  sourceTitle: "", sourceUrl: "", cycle: "2026/2027", checkedAt: today(),
+  minScore: "", utmeSubjects: "", olevelSubjects: "", minimumGrade: "C6",
+  maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
+  aggregateComponents: "", publish: false
+});
+
+export default function ProgrammeDataEditor() {
+  const [form, setForm] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const change = (key: keyof ReturnType<typeof initial>, value: string | boolean) => setForm(current => ({ ...current, [key]: value }));
+
+  const save = async (event: FormEvent) => {
+    event.preventDefault(); setBusy(true); setError(""); setMessage("");
+    try {
+      const rules: Record<string, unknown>[] = [];
+      if (form.minScore.trim() || form.utmeSubjects.trim()) {
+        const required_subjects = split(form.utmeSubjects);
+        if (!form.minScore.trim() || !required_subjects.length) throw new Error("Complete both the minimum UTME score and required UTME subjects.");
+        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups: [] } });
+      }
+      if (form.olevelSubjects.trim()) {
+        const required_credits = split(form.olevelSubjects);
+        rules.push({ rule_type: "olevel", rule_data: { required_credits, minimum_grade: form.minimumGrade, max_sittings: Number(form.maxSittings), accepted_exam_bodies: split(form.examBodies), allow_combined_bodies: form.allowCombined } });
+      }
+      if (form.aggregateComponents.trim()) {
+        let components: unknown;
+        try { components = JSON.parse(form.aggregateComponents); } catch { throw new Error("Aggregate components must be valid JSON."); }
+        if (!Array.isArray(components)) throw new Error("Aggregate components must be a JSON array.");
+        rules.push({ rule_type: "aggregate", rule_data: { method: "weighted_components" }, components });
+      }
+      if (!rules.length) throw new Error("Add at least one UTME, O'Level or aggregate rule.");
+      if (form.minScore.trim() && (!Number.isInteger(Number(form.minScore)) || Number(form.minScore) < 0 || Number(form.minScore) > 400)) throw new Error("Minimum UTME score must be between 0 and 400.");
+      const response = await fetch("/api/admin/programme-records", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
+          programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, entry_mode: "UTME" },
+          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.checkedAt, source_type: "official_admission_notice" },
+          rules, publish: form.publish
+        })
+      });
+      const payload = await response.json() as { error?: string; programmeId?: string };
+      if (!response.ok) throw new Error(payload.error ?? "Unable to save this programme record.");
+      setMessage(form.publish ? "Programme and verified rules saved and published." : "Programme and verified rules saved as drafts. Publish only after checking the source and details.");
+      setForm(initial());
+    } catch (e) { setError(e instanceof Error ? e.message : "Unable to save this programme record."); }
+    finally { setBusy(false); }
+  };
+
+  return <form className="form-panel programme-data-editor" onSubmit={save}>
+    <div className="admin-form-title"><h3>Add institution and programme data</h3><span>Source-backed records</span></div>
+    <p className="muted">Enter details from an official admission source. The system records you as the verifier; publication is a separate choice.</p>
+    <div className="admin-fields-two">
+      <label>Institution name<input required value={form.institutionName} onChange={e => change("institutionName",e.target.value)} /></label>
+      <label>Institution type<select value={form.institutionType} onChange={e => change("institutionType",e.target.value)}><option>Federal</option><option>State</option><option>Private</option><option>Other</option></select></label>
+    </div>
+    <div className="admin-fields-two">
+      <label>State<input value={form.state} onChange={e => change("state",e.target.value)} /></label>
+      <label>Official website<input type="url" value={form.website} onChange={e => change("website",e.target.value)} placeholder="https://" /></label>
+    </div>
+    <div className="admin-fields-two">
+      <label>Programme / course name<input required value={form.programmeName} onChange={e => change("programmeName",e.target.value)} /></label>
+      <label>Course aliases <span className="muted">Comma-separated</span><input value={form.aliases} onChange={e => change("aliases",e.target.value)} /></label>
+    </div>
+    <div className="admin-fields-two">
+      <label>Faculty<input value={form.faculty} onChange={e => change("faculty",e.target.value)} /></label>
+      <label>Department<input value={form.department} onChange={e => change("department",e.target.value)} /></label>
+    </div>
+    <div className="admin-fields-two">
+      <label>Official source title<input required value={form.sourceTitle} onChange={e => change("sourceTitle",e.target.value)} /></label>
+      <label>Official source URL<input required type="url" value={form.sourceUrl} onChange={e => change("sourceUrl",e.target.value)} placeholder="https://" /></label>
+    </div>
+    <div className="admin-fields-two">
+      <label>Applicable cycle<input required value={form.cycle} onChange={e => change("cycle",e.target.value)} /></label>
+      <label>Last checked<input required type="date" value={form.checkedAt} onChange={e => change("checkedAt",e.target.value)} /></label>
+    </div>
+    <div className="data-rule-section">
+      <h4>UTME requirements <span className="muted">Optional</span></h4>
+      <div className="admin-fields-two">
+        <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
+        <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
+      </div>
+    </div>
+    <div className="data-rule-section">
+      <h4>O'Level requirements <span className="muted">Optional</span></h4>
+      <label>Required credits <span className="muted">Comma-separated</span><input value={form.olevelSubjects} onChange={e => change("olevelSubjects",e.target.value)} placeholder="English Language, Mathematics, Physics, Chemistry, Biology" /></label>
+      <div className="admin-fields-two">
+        <label>Minimum grade<select value={form.minimumGrade} onChange={e => change("minimumGrade",e.target.value)}>{["A1","B2","B3","C4","C5","C6","D7","E8"].map(g => <option key={g}>{g}</option>)}</select></label>
+        <label>Maximum sittings<select value={form.maxSittings} onChange={e => change("maxSittings",e.target.value)}><option value="1">1</option><option value="2">2</option></select></label>
+      </div>
+      <label>Accepted exam bodies <span className="muted">Comma-separated</span><input value={form.examBodies} onChange={e => change("examBodies",e.target.value)} /></label>
+      <label className="publish-toggle"><input type="checkbox" checked={form.allowCombined} onChange={e => change("allowCombined",e.target.checked)} /> Combining examination bodies is allowed</label>
+    </div>
+    <div className="data-rule-section">
+      <h4>Aggregate formula <span className="muted">Optional — advanced</span></h4>
+      <label>Formula components JSON<textarea rows={7} value={form.aggregateComponents} onChange={e => change("aggregateComponents",e.target.value)} placeholder={'[\n  {"key":"utme","label":"UTME","weight":70,"configuration":{"kind":"utme_normalized","max_score":400}},\n  {"key":"olevel","label":"O\'Level","weight":30,"configuration":{"kind":"olevel_grade_points","subject_keys":["English Language","Mathematics","Physics","Chemistry","Biology"],"grade_points":{"A1":8,"B2":7,"B3":6,"C4":5,"C5":4,"C6":3},"max_points":40}}\n]'} /></label>
+      <p className="muted">Weights must total 100%. Only supported, source-confirmed formula methods can be published.</p>
+    </div>
+    <label className="publish-toggle"><input type="checkbox" checked={form.publish} onChange={e => change("publish",e.target.checked)} /> Publish these records immediately after saving</label>
+    <button className="primary-btn" disabled={busy}>{busy ? "Saving records…" : "Save programme data"} <span>→</span></button>
+    {message && <p className="check-pass">{message}</p>}
+    {error && <p className="error-message" role="alert">{error}</p>}
+  </form>;
+}
