@@ -15,7 +15,7 @@
 - Distinguish official current requirements from historical information, estimates and unverified reports.
 - Missing or conflicting data must be shown as unknown or requiring verification, never silently treated as a pass.
 - Do not imply that matching a requirement or receiving a favourable assessment guarantees admission.
-- Do not require an account or force a WhatsApp channel join to use the tools.
+- Do not require user registration, login or account/profile creation. Some features or resources may be gated behind joining the official WhatsApp channel; the exact gated items and access-verification method will be defined in the relevant feature reviews.
 - Avoid collecting personal information that is not necessary to perform the requested check.
 - Reuse one central institution, course and requirements dataset rather than separately maintaining the same facts in multiple tools.
 
@@ -36,13 +36,12 @@
 
 ### Proposed inputs
 
-- Admission session.
 - JAMB score.
 - Four UTME subjects.
 - Preferred course (Workflow A only).
 - Optional filters: institution type (federal, state or private), state, and a preferred institution or location.
 
-The optional filters should narrow results, not change eligibility rules. Confirm whether all filters are useful before implementation.
+The optional filters should narrow results, not change eligibility rules. Confirm whether all filters are useful before implementation. The candidate must not be asked to select an admission session; the Matcher should automatically use the latest applicable verified information.
 
 ### Proposed processing
 
@@ -90,7 +89,6 @@ This feature should launch as a reliable admission assessment tool, not a compre
 
 ### Proposed inputs
 
-- Admission session.
 - Institution.
 - Preferred course.
 - JAMB score.
@@ -216,7 +214,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 
 - Course.
 - Institution.
-- Admission session or applicable year, where requirements vary by cycle.
+- No candidate-facing session selection. Use the latest applicable verified requirements automatically; show the applicable cycle/year as information where useful.
 - Optional campus/programme variant if the institution has materially different versions of the course.
 
 ### Proposed processing
@@ -286,7 +284,7 @@ The general mode is a suggestion for review, not an already confirmed requiremen
 ### Edge cases and safeguards
 
 - Do not publish screenshots or forwarded messages as confirmed news without tracing them to a credible source.
-- Do not leave expired deadlines presented as current.
+- Do not leave expired deadlines presented as current. Internally retain the relevant session/year and review dates, but do not ask candidates to choose an admission session.
 - If an announcement is corrected, show that it was updated and link to the correction.
 - If a claim cannot be verified, do not publish it as confirmed news.
 
@@ -340,9 +338,10 @@ These labels are proposed for internal data management; the public-facing wordin
 ## 9. Supporting website features
 
 ### WhatsApp channel integration
-- Provide an optional link for candidates who want updates.
-- Never block tools or results behind a join requirement.
-- Do not make the website dependent on a WhatsApp integration to function.
+- WhatsApp channel integration is an important part of the platform's access and engagement strategy, not merely an optional social link.
+- Some features or resources will be gated so candidates must join the official WhatsApp channel to access them.
+- The exact gated features/resources and the method for verifying channel membership remain to be specified during the relevant feature reviews.
+- The core website should remain functional; do not introduce user accounts or login as an alternative access requirement.
 
 ### Basic analytics
 - Measure general usage such as visits and which tools are used.
@@ -371,7 +370,7 @@ These are optional convenience links, not forced steps:
 - From O'Level Checker, offer to assess the same course/institution in the Admission Chances Calculator.
 - From the Chances Calculator, offer to inspect any unmet O'Level or UTME requirement in the relevant standalone checker.
 
-Where possible, carry forward the candidate's selections within the current visit so they do not need to re-enter the same information. Do not require an account or retain sensitive candidate data unnecessarily. Whether any session-based carry-over is technically or operationally appropriate can be decided during UX planning.
+Where possible, carry forward the candidate's selections within the current visit so they do not need to re-enter the same information. Do not require registration, login or user profiles; avoid retaining sensitive candidate data unnecessarily. Whether any session-based carry-over is technically or operationally appropriate can be decided during UX planning.
 
 ## 11. Review checklist for the project owner
 
