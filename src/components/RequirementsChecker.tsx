@@ -20,15 +20,14 @@ const normalize = (value: string) => {
   if (["irs","islamicreligiousstudies"].includes(s)) return "islamicreligiousstudies";
   return s;
 };
-function UtmeSubjectCheck({ rule }: { rule: PublishedRequirement }) {
-  const [chosen, setChosen] = useState<string[]>([]);
+function UtmeSubjectCheck({ rule, chosen, onChosenChange }: { rule: PublishedRequirement; chosen: string[]; onChosenChange: (next: string[]) => void }) {
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_subjects) ? data.required_subjects as string[] : [];
   const alternatives = Array.isArray(data.alternative_subject_groups) ? data.alternative_subject_groups as string[][] : [];
   const toggle = (subject: string) => {
     setChecked(false);
-    setChosen(current => current.includes(subject) ? current.filter(x => x !== subject) : current.length < 4 ? [...current, subject] : current);
+    onChosenChange(chosen.includes(subject) ? chosen.filter(x => x !== subject) : chosen.length < 4 ? [...chosen, subject] : chosen);
   };
   const missing = required.filter(subject => !chosen.some(item => normalize(item) === normalize(subject)));
   const missingAlternatives = alternatives.filter(group => !group.some(subject => chosen.some(item => normalize(item) === normalize(subject))));
@@ -45,11 +44,10 @@ function UtmeSubjectCheck({ rule }: { rule: PublishedRequirement }) {
 
 const gradeOptions = ["A1","B2","B3","C4","C5","C6","D7","E8","F9"];
 const gradeRank: Record<string, number> = { A1: 1, B2: 2, B3: 3, C4: 4, C5: 5, C6: 6, D7: 7, E8: 8, F9: 9 };
-function OlevelRuleCheck({ rule }: { rule: PublishedRequirement }) {
+function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequirement; grades: Record<string, string>; onGradesChange: (next: Record<string, string>) => void }) {
   const [sittings, setSittings] = useState<1 | 2>(1);
   const [bodyOne, setBodyOne] = useState("");
   const [bodyTwo, setBodyTwo] = useState("");
-  const [grades, setGrades] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_credits) ? data.required_credits as string[] : [];
@@ -59,7 +57,7 @@ function OlevelRuleCheck({ rule }: { rule: PublishedRequirement }) {
   const minimumRank = gradeRank[minimumGrade] ?? Number.POSITIVE_INFINITY;
   const unsupported = !required.length || !bodies.length || !Number.isFinite(minimumRank) || maxSittings < 1;
   const runCheck = () => setChecked(true);
-  const updateGrade = (key: string, value: string) => { setGrades(current => ({ ...current, [key]: value })); setChecked(false); };
+  const updateGrade = (key: string, value: string) => { const next = { ...grades, [key]: value }; for (const subject of required) { const candidates = [next[\`1|\${subject}\`], next[\`2|\${subject}\`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]); if (candidates[0]) next[subject] = candidates[0]; else delete next[subject]; } onGradesChange(next); setChecked(false); };
   const selectedResults = required.map(subject => {
     const options = [{ grade: grades[`1|${subject}`], body: bodyOne }, ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])]
       .filter(item => item.grade && gradeRank[item.grade] && gradeRank[item.grade] <= minimumRank);
@@ -88,7 +86,7 @@ function OlevelRuleCheck({ rule }: { rule: PublishedRequirement }) {
   </div>;
 }
 
-export default function RequirementsChecker() {
+export default function RequirementsChecker({ subjects, onSubjectsChange, olevelGrades, onOlevelGradesChange }: { subjects: string[]; onSubjectsChange: (next: string[]) => void; olevelGrades: Record<string,string>; onOlevelGradesChange: (next: Record<string,string>) => void }) {
   const [query, setQuery] = useState("");
   const [programmes, setProgrammes] = useState<ProgrammeOption[]>([]);
   const [selected, setSelected] = useState<ProgrammeOption | null>(null);
@@ -134,8 +132,8 @@ export default function RequirementsChecker() {
         const data = parseRule(rule.rule_data);
         return <article className="requirement-card" key={rule.rule_type}>
           <div className="requirement-heading"><strong>{rule.rule_type === "utme" ? "UTME subject combination" : rule.rule_type === "olevel" ? "O'Level requirements" : rule.rule_type.replaceAll("_", " ")}</strong><span>{rule.applicable_cycle}</span></div>
-          {rule.rule_type === "utme" && <UtmeSubjectCheck rule={rule} />}
-          {rule.rule_type === "olevel" && <OlevelRuleCheck rule={rule} />}
+          {rule.rule_type === "utme" && <UtmeSubjectCheck rule={rule} chosen={subjects} onChosenChange={onSubjectsChange} />}
+          {rule.rule_type === "olevel" && <OlevelRuleCheck rule={rule} grades={olevelGrades} onGradesChange={onOlevelGradesChange} />}
           {rule.rule_type === "utme" && <>
             {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
