@@ -241,3 +241,32 @@ Remaining Stage 2 work:
 - Confirm a simple correction/withdrawal routine for Admission Updates.
 
 Do not mark Stage 2 complete until these remaining operational checks are settled or explicitly recorded as launch limitations.
+
+
+## 12. Follow-up official-source verification — 2026-12-19
+
+A focused re-check of the 2026/2027 primary sources confirmed the following details and limitations:
+
+### FUSTECH, Epe
+
+- The official undergraduate portal currently exposes a programme catalogue with programme-level O'Level requirements and UTME subject combinations. Its current portal page reports 34 programmes, making it a useful source for building and testing programme-specific requirement records: https://admissions.fustech.edu.ng/undergraduate
+- The portal currently states a minimum 2026 UTME score of 185, first-choice status, five relevant O'Level credits in one sitting, and a 70% UTME / 30% five-subject O'Level screening split.
+- The official guidelines give the O'Level point mapping A1=6, B2=5, B3=4, C4=3, C5=2 and C6=1, and describe the UTME component as the candidate's score out of 400 weighted to 70%: https://admissions.fustech.edu.ng/applicant/guidelines
+- The guidelines contain an unresolved internal contradiction: the sitting-policy section says one sitting; the FAQ says results from different examination bodies cannot be combined; but a later reminder tells candidates to upload both first and second sitting results to JAMB CAPS. The portal overview also states one sitting. Do not encode a permissive two-sitting rule. Obtain written clarification from the Admissions Office before using any exception.
+- The current undergraduate portal reports that no active 2026/2027 session is configured. Therefore, despite the published 2026/2027 guideline and useful programme catalogue, FUSTECH is not approved as a live calculator launch candidate at this checkpoint.
+- The general scoring text says five relevant subjects but does not unambiguously state, in the scoring section itself, which five subjects are scored for every programme. Programme-level requirement lists are available, but the exact scored-subject selection should be confirmed before activating a programme calculator.
+
+### KWASU, 2026/2027
+
+- The Registrar's official notice confirms the aggregate split: UTME/DE 70%, five relevant O'Level grades 30%; five relevant credits at up to two sittings, except MBBS which requires one sitting: https://kwasu.edu.ng/wp-content/uploads/2026/06/20262027-KWASU-POST-UTME-REGISTRATION-AND-SCREENING.pdf
+- The notice does not specify the O'Level grade-to-point conversion, the precise method for selecting the five scored subjects, or a reproducible worked calculation. The 70/30 split alone is insufficient to implement a reliable calculator.
+
+### University of Ilorin, 2026/2027
+
+- The official screening notice confirms UTME/A'Level 50%, Post-UTME screening 30%, and five relevant O'Level grades 20%: https://www.unilorin.edu.ng/wp-content/uploads/2026/06/Pre-admission-screening-2026.pdf
+- It also confirms that MBBS, Pharmacy, Optometry & Vision Science, and Computer Engineering require O'Level results from one sitting; this is a programme-specific eligibility condition, not an aggregate bonus or penalty in the published notice.
+- The notice does not provide all score transformations and O'Level grade mappings needed to reproduce the final aggregate. It is therefore not yet calculator-ready.
+
+### Current conclusion
+
+The follow-up confirms useful current-cycle requirements and formula structures, but it does not close the launch-data gap. No pilot programme is approved for a live Aggregate Calculator yet. Continue collecting official programme-level requirements, and seek direct clarification only for ambiguities that change eligibility or scoring. Do not delay the broader product indefinitely in pursuit of a perfect national dataset; a small pilot can launch once at least one programme has complete, reproducible and current official data.
