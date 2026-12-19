@@ -122,7 +122,7 @@ export default function App() {
             <p className="muted small">A match only confirms the published UTME score and subject rules in our catalogue. It is not an admission offer or guarantee.</p>
           </div>}
         </div>}
-        {active === "aggregate" && <AggregateCalculator initialProgramme={selectedProgramme} utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} />}
+        {active === "aggregate" && <AggregateCalculator initialProgramme={selectedProgramme} utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
         {active === "requirements" && <RequirementsChecker initialProgramme={selectedProgramme} subjects={subjects} onSubjectsChange={setSubjects} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
         {active === "updates" && <AdmissionUpdates />}
       </section>}
