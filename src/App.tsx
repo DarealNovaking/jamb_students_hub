@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
+import RequirementsChecker from "./components/RequirementsChecker";
 
 type Section = "home" | "finder" | "aggregate" | "requirements" | "updates";
 
@@ -113,7 +114,7 @@ export default function App() {
           </div>}
         </div>}
         {active === "aggregate" && <div className="notice-panel"><span className="notice-icon">◎</span><h2>Accurate calculations, not assumptions.</h2><p>Choose an institution and programme to calculate its actual published aggregate. We will only show a result when the complete formula for the applicable admission cycle has been verified.</p><span className="status-label">Verified programme data is being prepared</span></div>}
-        {active === "requirements" && <div className="choice-grid"><button className="choice-card"><span>01 / UTME</span><h2>Subject Combination</h2><p>Check whether your four UTME subjects match JAMB and institution requirements.</p><b>Check subjects →</b></button><button className="choice-card"><span>02 / O'LEVEL</span><h2>O'Level Results</h2><p>Check required credits, grades, examination bodies and accepted sittings.</p><b>Check results →</b></button></div>}
+        {active === "requirements" && <RequirementsChecker />}
         {active === "updates" && <div className="notice-panel"><span className="notice-icon">◷</span><h2>Official information. Clear dates.</h2><p>Admission notices will appear here with their original source, publication date, applicable cycle and last-checked date. We won't present rumours as confirmed updates.</p><span className="status-label">Updates feed is being connected</span></div>}
       </section>}
     </main>
