@@ -24,7 +24,7 @@
 - JAMB official website, current admission guidelines, policy announcements and official bulletins.
   - https://www.jamb.gov.ng/
 
-Use these sources for JAMB-level guidance and to cross-check programme requirements. JAMB guidance does not replace a current institution-specific admission notice where the institution publishes additional conditions or a different process.
+Use these sources for JAMB-level guidance and to cross-check programme requirements. IBASS is an interactive eligibility checker; do not assume it provides a bulk data export or a supported API. Use it as a reference/checking source and retain the exact official brochure or notice reference used for each stored requirement. JAMB guidance does not replace a current institution-specific admission notice where the institution publishes additional conditions or a different process.
 
 ### Tier 2 — Official institution sources
 
@@ -79,13 +79,13 @@ Keep distinct records for:
 Each requirement record needs its institution/course scope, applicable cycle/year, source reference, date checked and plain-language notes. Do not collapse institution-specific requirements into one national rule.
 
 ### Admission method
-For each institution/course/cycle, identify the documented method:
-- Screening based on submitted credentials
-- Post-UTME examination plus other components
-- Another explicitly documented method
+For each institution/course/cycle, identify the documented method and the actual assessment format:
+- Online/credential screening using submitted JAMB and O'Level information
+- A separately sat Post-UTME examination, combined with JAMB and/or O'Level components
+- Another explicitly documented assessment method
 - Method not yet confirmed
 
-Do not assume every institution's use of the word “screening” means the same calculation. Record the actual components and process described in its notice.
+Important: institutions sometimes use “Post-UTME screening” as the name of the overall admission exercise. That wording alone does not prove that candidates sit a Post-UTME examination or that a particular aggregate formula applies. Read the actual instructions and identify the score components. Record the method and formula separately.
 
 ### Aggregate formula
 Store the formula as structured data, not a paragraph alone:
@@ -190,6 +190,7 @@ Coverage should expand based on verified records, not on a headline number of in
 - JAMB has stated that there is no uniform national UTME cut-off for all institutions; institutions set their own requirements. JAMB also explains that aggregate rankings may combine UTME, Post-UTME/Post-A'Level and O'Level components.
 - Official institution notices demonstrate material differences in formulas. For example, University of Ilorin's 2026/2027 notice describes UTME/A'Level, Post-UTME and O'Level components; KWASU's 2026/2027 notice describes UTME and relevant O'Level grades; FUSTECH's published guidelines describe a UTME/O'Level screening calculation.
 - These examples are evidence that formulas differ, not reusable templates for other institutions. Each institution's current notice must be collected and interpreted separately.
+- FUTA's 2026/2027 notice calls its exercise a “Post-UTME screening exercise” and specifies eligibility and registration conditions, but the notice located in this research does not publish an aggregate formula or state enough to establish a separate Post-UTME test score. This is a useful example: do not infer a calculator formula from the label “Post-UTME screening”. Until an official formula and actual scoring method are located, FUTA's aggregate calculation must remain unavailable. Source: https://futa.edu.ng/news/1399-extension-of-registration-for-screening-exercise-for-utme-and-direct-entry-candidates-for-the-2026-2027-undergraduate-admissions
 
 ## 10. Open Stage 2 work
 
