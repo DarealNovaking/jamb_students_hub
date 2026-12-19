@@ -245,3 +245,16 @@ Each release should pass:
 - Netlify pricing: https://www.netlify.com/pricing/
 
 Checked 2026-12-19. Provider limits, pricing, terminology and product features can change.
+
+
+## 20. Recommended launch configuration
+
+The recommended low-complexity path is:
+
+- **Build/test:** Netlify Free + Supabase Free, using test data and manual exports. This keeps early experimentation at $0 while the product and data are still being validated.
+- **Public production:** Netlify Free can remain the starting hosting tier if its current usage limits fit. For the authoritative production admissions database, prefer Supabase Pro (currently listed from US$25/month) because daily automatic backups and seven-day retention materially reduce recovery risk.
+- **If the paid database tier is not affordable:** Supabase Free may be used only with a documented manual export routine, off-platform backup storage, a named person responsible, and a successful restore test before launch. Export after each substantial admin update session and before bulk/high-impact changes; test restoration at least monthly. The owner must consciously accept that changes since the last export could be lost.
+- **Do not purchase a paid hosting tier pre-emptively.** Upgrade only when current Netlify usage/feature requirements justify it.
+- **Domain is a separate recurring cost.** Check renewal price, not just first-year promotional price, before purchase.
+
+This is the cost-conscious recommendation: spend nothing while building, but do not launch the authoritative data service without a real recovery plan.
