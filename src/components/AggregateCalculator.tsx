@@ -19,8 +19,7 @@ export default function AggregateCalculator({ utmeScore, onUtmeScoreChange, post
   };
 
   const choose = async (programme: ProgrammeOption) => {
-    setSelected(programme); setFormula(null); setResult(null); setError(""); setGrades({});
-    setUtmeScore(""); setPostUtmeScore(""); setLoading(true);
+    setSelected(programme); setFormula(null); setResult(null); setError(""); setLoading(true);
     try { setFormula(await getAggregateFormula(programme.id)); }
     catch (e) { setError(e instanceof Error ? e.message : "A verified formula is not available."); }
     finally { setLoading(false); }
