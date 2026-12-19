@@ -92,3 +92,4 @@ These are not decisions yet and must not be treated as settled:
 - 2026-12-19 — Approved the O'Level Checker functional blueprint in full.
 - 2026-12-19 — Approved the Subject Combination Checker functional blueprint, including cross-checking JAMB guidance against institution-specific official requirements and clearly labelling unverified institution-specific information.
 - 2026-12-19 — Approved the Admission News blueprint. Confirmed the owner is in charge of its editorial direction and oversight, with source verification, accurate summaries and ongoing review of time-sensitive announcements.
+- 2026-12-19 — Approved one central shared database for institution, course and admission requirements. Simplified data governance: the owner personally verifies information before adding or changing it; no elaborate multi-status verification workflow. Keep basic source and applicable year/session details where relevant.
