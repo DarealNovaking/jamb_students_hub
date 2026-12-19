@@ -10,7 +10,8 @@ A standalone, mobile-first admission-guidance website for Nigerian UTME candidat
 
 - React + TypeScript + Vite candidate application and responsive homepage.
 - Admission Finder search API using only published, verified programme UTME rules.
-- Requirements Checker with independent UTME subject-combination and O'Level grade/sitting checks.
+- Requirements Checker with independent UTME subject-combination checks, including optional subject counts, and O'Level grade/sitting checks.
+- Shared visit-only candidate inputs and direct links from Finder results into the selected programme's requirements and aggregate tools.
 - Institution-specific aggregate calculator driven by published formula components.
 - Admission Updates feed with source, cycle, deadline and last-checked details.
 - Private admin dashboard for admission notice management and source-backed institution/programme data entry, editing and archiving.
