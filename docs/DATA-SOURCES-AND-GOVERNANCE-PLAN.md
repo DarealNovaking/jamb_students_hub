@@ -270,3 +270,58 @@ A focused re-check of the 2026/2027 primary sources confirmed the following deta
 ### Current conclusion
 
 The follow-up confirms useful current-cycle requirements and formula structures, but it does not close the launch-data gap. No pilot programme is approved for a live Aggregate Calculator yet. Continue collecting official programme-level requirements, and seek direct clarification only for ambiguities that change eligibility or scoring. Do not delay the broader product indefinitely in pursuit of a perfect national dataset; a small pilot can launch once at least one programme has complete, reproducible and current official data.
+
+
+## 13. Strongest complete formula pilot candidate — FUHSI Biochemistry (2026/2027)
+
+A stronger candidate has now been identified from FUHSI's own official website.
+
+**Institution:** Federal University of Health Sciences, Ila-Orangun (FUHSI), Osun State.  
+**Programme:** B.Sc. Biochemistry (UTME, 100 Level).  
+**Applicable cycle:** 2026/2027.
+
+### Programme requirements
+
+The programme page, maintained by the Faculty of Sciences & Academic Planning and last reviewed 14 December 2026, specifies:
+- UTME subjects: English Language, Physics, Chemistry and Biology.
+- O'Level: five credits in English Language, Mathematics, Physics, Chemistry and Biology.
+- Accepted examination bodies: WAEC, NECO or NABTEB.
+- Maximum: two sittings.
+- Official programme page: https://fuhsi.edu.ng/academics/programmes/biochemistry/
+
+### Published aggregate formula
+
+FUHSI's official 2026/2027 admissions page publishes a reproducible formula for UTME candidates:
+- UTME component: (UTME score ÷ 400) × 70.
+- O'Level component: (sum of points in the five core subjects ÷ 40) × 30.
+- Grade points: A1=8, B2=7, B3=6, C4=5, C5=4, C6=3.
+- Five scored O'Level subjects: English Language, Mathematics, Physics, Chemistry and Biology.
+- Maximum O'Level points: 40; maximum aggregate: 100.
+- The official page provides a worked example: UTME 273 gives 47.78; O'Level points 24/40 gives 18.00; total 65.78/100.
+- Official admissions/formula page: https://fuhsi.edu.ng/admissions.html
+
+The example is reproducible using the published formula. The institution's published worked example rounds the component and final outputs to two decimal places; use two-decimal display and retain sufficient internal precision to avoid premature rounding.
+
+### Eligibility and cycle-specific comparison
+
+The same official admissions page lists 2026/2027 departmental cut-offs. B.Sc. Biochemistry is listed at 50.3% for merit and each catchment column shown. Treat this strictly as the published 2026/2027 departmental cut-off reference, not an admission prediction or guarantee. It must be replaced or archived when a later cycle is published. The page also states a minimum aggregate of 50.0% and requires verified O'Level results on JAMB; programme-specific cut-off is the more specific comparison where applicable.
+
+The application portal now says it is no longer receiving new applications for 2026/2027. The formula and cut-off remain useful as the latest published cycle reference, but the website must clearly identify the cycle and must not imply that 2026/2027 applications remain open. Sources: https://portal.fuhsi.edu.ng/apply/ and https://fuhsi.edu.ng/admissions.html
+
+### Activation decision
+
+**Status: first strong pilot candidate; final activation pending JAMB IBASS cross-check and owner source review.**
+
+This is materially more complete than the earlier KWASU, UNILORIN and FUSTECH examples because the institution publishes the exact UTME transformation, O'Level grade mapping, five scored subjects and a worked calculation, while its Biochemistry programme page independently lists the same five O'Level subjects and the applicable UTME combination. Before the programme is made live, cross-check the course's general eligibility and subject combination against current JAMB IBASS and manually verify the captured record against the cited official pages.
+
+### Formula test case
+
+Use the institution's own published worked example as the acceptance test:
+- UTME = 273.
+- O'Level: Biology B2, Chemistry C5, English C6, Mathematics B2, Physics C6.
+- Grade points = 7 + 4 + 3 + 7 + 3 = 24/40.
+- UTME = (273/400) × 70 = 47.775, displayed as 47.78.
+- O'Level = (24/40) × 30 = 18.00.
+- Total = 65.775, displayed as 65.78/100.
+
+Do not compare this worked example to the 50.3% departmental cut-off as a guarantee; it only demonstrates that the calculator reproduces the institution's published arithmetic.
