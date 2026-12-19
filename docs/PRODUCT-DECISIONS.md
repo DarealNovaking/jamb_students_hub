@@ -108,3 +108,16 @@ These are not decisions yet and must not be treated as settled:
 - Requirements Checker combines the O'Level Checker and Subject Combination Checker as two functions within one section. Both remain usable independently and share the central requirements data.
 - Admission Updates remains a small curated information section.
 - All sections reuse one central institution/course/requirements dataset. Candidate information can carry across tools only during the current visit and is cleared on exit.
+
+
+## Stage 2 data planning decisions and working rules — 2026-12-19
+
+- Use JAMB IBASS as the primary starting point for general programme eligibility, O'Level requirements and UTME subject combinations; institution-specific current official notices and portals determine additional institution rules and aggregate methods.
+- Secondary websites and social posts may help discover a notice but cannot be the sole source for a current requirement or aggregate formula.
+- No uniform national cut-off or aggregate formula is assumed. Each institution/course/cycle must have its own verified method and components.
+- Aggregate eligibility requirements must be stored separately from aggregate-score components. A required credit or minimum score does not automatically contribute points to the aggregate.
+- The formula engine must represent component weights, scales, transformations, grade mappings, counted subjects, sitting bonuses/penalties, course variations and rounding rules when officially specified.
+- Never carry a formula into a new admission cycle without current confirmation. If a current formula is unavailable or conflicting, do not calculate a guessed aggregate.
+- The owner verifies information before adding or changing it. Retain source and applicable cycle/year metadata without building an elaborate verification workflow.
+- Initial data coverage should be a manageable, carefully verified pilot and expand gradually rather than chasing a large institution count.
+- Detailed working plan: `docs/DATA-SOURCES-AND-GOVERNANCE-PLAN.md`.
