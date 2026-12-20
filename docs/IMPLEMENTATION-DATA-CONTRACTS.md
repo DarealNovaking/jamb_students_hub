@@ -121,6 +121,6 @@ Admission update records must include a factual summary, issuer, category, origi
 The regression test includes the official FUHSI Biochemistry example values as an engine test fixture only. It does not insert a live admission rule or publish the programme formula to candidates. The FUHSI pilot remains pending the separate IBASS cross-check and owner source review.
 
 
-## Admin source-entry limitation
+## Admin source entry
 
-The programme editor uses one shared official source as a default and supports a separate source title, URL, type and publication date for UTME, O'Level and aggregate rules when needed. Each rule retains its own source reference. The last-checked date applies to all rules saved in that edit. Use rule-specific sources whenever the evidence comes from different official documents.
+The programme editor uses one shared official source as a default and supports a separate source title, URL, type and publication date for UTME, O'Level and aggregate rules when needed. Each rule retains its own source reference and issuer. JAMB IBASS sources are attributed to the Joint Admissions and Matriculation Board. The last-checked date applies to all rules saved in that edit. Use rule-specific sources whenever the evidence comes from different official documents.
