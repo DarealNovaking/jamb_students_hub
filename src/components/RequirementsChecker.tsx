@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { findProgrammes, getProgrammeRequirements, type ProgrammeOption, type PublishedRequirement } from "../lib/requirements";
+import { normalizeUtmeSubject } from "../lib/utme-subjects";
 
 function parseRule(value: string): Record<string, unknown> {
   try {
@@ -12,29 +13,23 @@ function parseRule(value: string): Record<string, unknown> {
 
 
 const subjectChoices = ["Use of English","Agriculture","Arabic","Art","Biology","Chemistry","Christian Religious Studies","Commerce","Economics","French","Geography","Government","Hausa Language","History","Home Economics","Igbo Language","Islamic Religious Studies","Literature in English","Mathematics","Music","Physics","Principles of Accounts","Yoruba Language"];
-const normalize = (value: string) => {
-  const s = value.toLowerCase().replace(/[^a-z]/g, "");
-  if (["useofenglish","english","englishlanguage"].includes(s)) return "englishlanguage";
-  if (["agriculturalscience","agriculture"].includes(s)) return "agriculturalscience";
-  if (["crs","christianreligiousstudies"].includes(s)) return "christianreligiousstudies";
-  if (["irs","islamicreligiousstudies"].includes(s)) return "islamicreligiousstudies";
-  return s;
-};
+const normalize = normalizeUtmeSubject;
 function UtmeSubjectCheck({ rule, chosen, onChosenChange }: { rule: PublishedRequirement; chosen: string[]; onChosenChange: (next: string[]) => void }) {
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_subjects) ? data.required_subjects as string[] : [];
   const alternatives = Array.isArray(data.alternative_subject_groups) ? data.alternative_subject_groups as (string[] | { subjects: string[]; minimum?: number })[] : [];
   const toggle = (subject: string) => {
+    if (normalize(subject) === "englishlanguage") return;
     setChecked(false);
-    onChosenChange(chosen.includes(subject) ? chosen.filter(x => x !== subject) : chosen.length < 4 ? [...chosen, subject] : chosen);
+    onChosenChange(chosen.includes(subject) ? chosen.filter(x => normalize(x) !== "englishlanguage" && x !== subject) : chosen.length < 4 ? [...chosen, subject] : chosen);
   };
   const missing = required.filter(subject => !chosen.some(item => normalize(item) === normalize(subject)));
   const missingAlternatives = alternatives.filter(group => { if (Array.isArray(group)) return !group.some(subject => chosen.some(item => normalize(item) === normalize(subject))); if (group && Array.isArray(group.subjects)) return group.subjects.filter(subject => chosen.some(item => normalize(item) === normalize(subject))).length < (group.minimum ?? 1); return true; });
   return <div className="rule-checker">
     <strong>Check your own UTME subjects</strong>
-    <p>Select the four subjects you registered for in UTME.</p>
-    <div className="subject-grid">{subjectChoices.map(subject => <button type="button" key={subject} className={chosen.includes(subject) ? "subject selected" : "subject"} onClick={() => toggle(subject)}>{chosen.includes(subject) ? "✓ " : "+ "}{subject}</button>)}</div>
+    <p>Use of English is compulsory and is already included. Select the other three subjects you registered for.</p>
+    <div className="subject-grid">{subjectChoices.map(subject => <button type="button" key={subject} className={chosen.includes(subject) ? "subject selected" : "subject"} onClick={() => toggle(subject)}>{chosen.includes(subject) ? "✓ " : "+ "}{subject}{normalize(subject) === "englishlanguage" ? " · compulsory" : ""}</button>)}</div>
     <button className="secondary-action" type="button" disabled={chosen.length !== 4} onClick={() => setChecked(true)}>Check my combination</button>
     {checked && <p className={missing.length === 0 && missingAlternatives.length === 0 ? "check-pass" : "check-warning"}>{missing.length === 0 && missingAlternatives.length === 0 ? "Your selected subjects satisfy the published combination for this programme." : `This combination does not match the published rule. ${missing.length ? `Required subjects missing: ${missing.join(", ")}. ` : ""}${missingAlternatives.length ? "Choose at least one subject from each accepted alternative group." : ""}`}</p>}
     <small>Based on the institution's published requirement for {rule.applicable_cycle}; not a guarantee of admission.</small>
