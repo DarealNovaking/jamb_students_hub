@@ -60,7 +60,7 @@ Selected stack:
 - Private GitHub repository; development work stays on the `development` branch.
 - Free provider-issued `workers.dev` address; no purchased domain.
 
-The D1 database `jamb-match-hub-db` has been created and the initial schema applied. Cloudflare Access currently reports that it is not enabled for this account. Admin paths must remain inaccessible until Access is enabled, the admin paths are protected, the exact admin email is authorised and Worker secrets are configured. See `docs/ADMIN-ACCESS-SETUP.md`.
+The D1 database `jamb-match-hub-db` has been created and the initial schema applied. The owner has completed Cloudflare Zero Trust onboarding. Confirmed team domain: `lami-lakes.cloudflareaccess.com`; sole authorised admin email: `oluwafemimayowa480@gmail.com`. The account currently has no Access applications and the JAMB Match Hub Worker is not deployed, so path-scoped Access policies and Worker secrets are intentionally deferred until the actual Worker hostname exists. Public candidate routes must remain unprotected. See `docs/ADMIN-ACCESS-SETUP.md`.
 
 ## Stage 5 — Development and testing
 
@@ -89,8 +89,8 @@ GitHub Actions validates dependency installation, TypeScript type-checking, auto
 
 **Active:** application hardening, Stage 2 pilot verification and launch-data planning.
 
-**Not done:** Cloudflare Access onboarding/policies, administrator email allowlist, Worker secrets, Worker deployment, production smoke tests, initial verified programme population and public launch.
+**Not done:** path-scoped Cloudflare Access applications/policies, Worker secrets, Worker deployment, production smoke tests, initial verified programme population and public launch. Zero Trust onboarding and the administrator email confirmation are complete.
 
 No Worker has been deployed. No candidate or admission records have been inserted into D1. No paid service or domain has been purchased.
 
-**Next:** validate the latest GitHub Actions run; continue code/data-safety review; complete the FUHSI IBASS cross-check and owner source review; configure Access only when the owner enables it and supplies the exact admin email; then run security and mobile smoke tests before deployment. Keep all work on `development`; do not merge to `main` without explicit authorisation.
+**Next:** continue code/data-safety review; complete the FUHSI IBASS cross-check and owner source review; deploy only when the application is ready; then create path-scoped Access applications on the actual Worker hostname, configure secrets and run security/mobile smoke tests. Keep all work on `development`; do not merge to `main` without explicit authorisation. Keep all work on `development`; do not merge to `main` without explicit authorisation.
