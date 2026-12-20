@@ -63,13 +63,16 @@ function validateFormula(components: FormulaComponent[]): void {
         !validNumber(component.max_points) || component.max_points <= 0) {
       throw new AggregateInputError("The O'Level scoring configuration is incomplete.");
     }
-    const grades = Object.entries(component.grade_points);
-    const allowedGrades = new Set(["A1", "B2", "B3", "C4", "C5", "C6"]);
-    if (grades.length === 0 || grades.some(([grade, points]) =>
-      !allowedGrades.has(grade) || !validNumber(points) || points < 0)) {
-      throw new AggregateInputError("The O'Level grade-point table contains unsupported values.");
+    const gradeOrder = ["A1", "B2", "B3", "C4", "C5", "C6"];
+    const grades = component.grade_points;
+    if (Object.keys(grades).length !== gradeOrder.length ||
+        gradeOrder.some(grade => !Object.prototype.hasOwnProperty.call(grades, grade)) ||
+        Object.entries(grades).some(([grade, points]) =>
+          !gradeOrder.includes(grade) || !validNumber(points) || points < 0) ||
+        gradeOrder.some((grade, index) => index > 0 && grades[grade] > grades[gradeOrder[index - 1]])) {
+      throw new AggregateInputError("The O'Level grade-point table must define A1-C6 with points that do not increase as grades decline.");
     }
-    const maximumPossible = Math.max(...grades.map(([, points]) => points)) * component.subject_keys.length;
+    const maximumPossible = grades.A1 * component.subject_keys.length;
     if (Math.abs(maximumPossible - component.max_points) > 0.000001) {
       throw new AggregateInputError("The O'Level maximum points do not match the configured subjects and grade scale.");
     }
