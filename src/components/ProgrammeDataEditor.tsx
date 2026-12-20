@@ -187,7 +187,7 @@ export default function ProgrammeDataEditor() {
     <div className="admin-fields-two">
       <label>Applicable cycle<input required value={form.cycle} onChange={e => change("cycle",e.target.value)} /></label>
       <label>Publication date <span className="muted">Optional — date on the official source</span><input type="date" value={form.publicationDate} onChange={e => change("publicationDate",e.target.value)} /></label>
-      <label>Last checked<input required type="date" value={form.checkedAt} onChange={e => change("checkedAt",e.target.value)} /></label>
+      <label>Last checked <span className="muted">Applies to all rules saved here</span><input required type="date" value={form.checkedAt} onChange={e => change("checkedAt",e.target.value)} /></label>
     </div>
     <div className="data-rule-section">
       <h4>UTME requirements <span className="muted">Optional</span></h4>
