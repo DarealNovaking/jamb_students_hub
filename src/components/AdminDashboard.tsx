@@ -10,7 +10,7 @@ type Notice = {
 type Draft = Omit<Notice, "id" | "is_published"> & { is_published: boolean };
 const emptyDraft = (): Draft => ({
   headline: "", issuer: "", category: "Admission screening", summary: "", source_url: "",
-  published_at: new Date().toISOString().slice(0,10), applicable_cycle: "2026/2027",
+  published_at: new Date().toISOString().slice(0,10), applicable_cycle: "",
   deadline: "", last_checked_at: new Date().toISOString().slice(0,10), status: "current", is_published: false
 });
 async function apiError(response: Response): Promise<string> {
