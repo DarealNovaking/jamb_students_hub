@@ -123,4 +123,4 @@ The regression test includes the official FUHSI Biochemistry example values as a
 
 ## Admin source-entry limitation
 
-The current programme editor applies one official source record to all rule types entered for a programme and admission cycle. Do not combine UTME, O'Level and aggregate rules from different source documents in one record. The editor refuses to edit a saved record if its rule sources differ, preventing source attribution from being overwritten. Per-rule source entry is a known admin-workflow enhancement required before publishing a programme whose rules depend on multiple official documents.
+The programme editor uses one shared official source as a default and supports a separate source title, URL, type and publication date for UTME, O'Level and aggregate rules when needed. Each rule retains its own source reference. The last-checked date applies to all rules saved in that edit. Use rule-specific sources whenever the evidence comes from different official documents.
