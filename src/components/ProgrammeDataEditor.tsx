@@ -52,9 +52,9 @@ export default function ProgrammeDataEditor() {
         minScore: utme ? String(utme.min_utme_score ?? "") : "",
         utmeSubjects: utme && Array.isArray(utme.required_subjects) ? (utme.required_subjects as string[]).join(", ") : "",
         alternativeGroups: utme && Array.isArray(utme.alternative_subject_groups) ? utme.alternative_subject_groups.map(group => {
-          if (Array.isArray(group)) return \`1 | \${(group as string[]).join(", ")}\`;
+          if (Array.isArray(group)) return `1 | ${(group as string[]).join(", ")}`;
           const option = group as { subjects?: string[]; minimum?: number };
-          return \`\${option.minimum ?? 1} | \${(option.subjects ?? []).join(", ")}\`;
+          return `${option.minimum ?? 1} | ${(option.subjects ?? []).join(", ")}`;
         }).join("\n") : "",
         olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
         minimumGrade: String(olevel?.minimum_grade ?? "C6"),
