@@ -33,6 +33,23 @@ The project is standalone and must never be merged with or coupled to ÑØVÃ AC
 
 Do not create or modify Access applications for any other Worker. Do not protect the whole Workers account or all Workers.
 
+## Free-tier operating envelope
+
+The application must remain on Cloudflare's free allowances. Current published limits relevant to this design are:
+
+- Workers Free: 100,000 requests per day across the account and 10 ms CPU time per request.
+- D1 Free: 5 million rows read per day, 100,000 rows written per day, and a 500 MB maximum database size (with 5 GB total account storage).
+- D1 daily query limits are enforced: once a daily read/write limit is reached, D1 queries fail until the daily reset rather than silently continuing on a paid allowance.
+
+Operational consequences:
+- Keep public APIs lightweight and indexed; avoid full-table scans as the catalogue grows.
+- Do not add scheduled polling, background automation, analytics collection or expensive external integrations.
+- If a free quota is exhausted, the affected API may temporarily return an unavailable response until the reset. Do not upgrade or enable paid usage to restore service.
+- Reassess catalogue/query efficiency before adding large datasets. If the site cannot operate within the free envelope, reduce scope rather than incur a charge.
+- The project must never configure a paid fallback or automatic plan upgrade.
+
+These are current published limits, not a promise that every future Cloudflare feature or account configuration will be free. Check the live official pricing/limits pages before any infrastructure change.
+
 ## 3. Application shape
 
 One responsive public website contains four connected sections:
