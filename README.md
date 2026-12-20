@@ -45,7 +45,7 @@ npm run build
 
 The Worker and D1 binding are configured in `wrangler.jsonc`. The initial schema is in `migrations/0001_initial_schema.sql`. The D1 database `jamb-match-hub-db` has been created and the initial schema applied.
 
-No Worker has been deployed yet. Cloudflare Access is not enabled on the account, so the admin area remains unavailable until Access is enabled, the admin paths are protected and the required Worker secrets are configured. See `docs/ADMIN-ACCESS-SETUP.md`.
+No Worker has been deployed yet. Cloudflare Zero Trust onboarding is complete and the sole admin email has been confirmed. Path-scoped Access applications and Worker secrets will be configured after deployment against the actual Worker hostname. The admin area remains unavailable until then. See `docs/ADMIN-ACCESS-SETUP.md`.
 
 Do not commit Cloudflare API tokens, Access secrets or admin credentials. Admin writes must remain protected by Cloudflare Access and the Worker-side JWT/email checks.
 
