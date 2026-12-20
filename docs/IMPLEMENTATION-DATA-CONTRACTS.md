@@ -26,11 +26,11 @@ These contracts define the JSON stored in `admission_rules.rule_data` and `aggre
 }
 ```
 
-- `required_subjects` contains subjects that must all be present in the candidate's four UTME subjects.
+- `required_subjects` contains subjects that must all be present in the candidate's four UTME subjects. It must include English Language (also known as Use of English), which JAMB makes compulsory for every UTME candidate.
 - Each `alternative_subject_groups` entry can be a legacy array (at least one required) or an object with `subjects` and `minimum` (the exact minimum number the candidate must select from that group). This supports JAMB IBASS optional-subject counts such as “choose one from this list”.
 - The admin editor supports multiple independent groups. Enter one group per line as `minimum | subject 1, subject 2`; for example, `1 | Government, History, Economics` means at least one of those subjects must be selected. Each line is stored as its own `{ subjects, minimum }` group.
 - Required subjects and alternative groups must not contain duplicate or overlapping subjects after alias normalisation. The minimum number of required and alternative selections must fit within the four UTME subject slots; impossible rules are rejected at admin save time.
-- Use canonical subject names. The search API normalizes common aliases such as Use of English and English Language.
+- Use canonical subject names. The search API normalizes common aliases such as Use of English and English Language. The public finder requires exactly four distinct subjects including compulsory English; admin publication rejects UTME rules that omit it.
 - The minimum UTME score is an eligibility threshold, not an aggregate score component unless the institution's published formula explicitly says so.
 
 ## O'Level rule (`rule_type = olevel`)
