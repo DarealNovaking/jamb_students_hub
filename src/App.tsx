@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 import type { ProgrammeOption } from "./lib/requirements";
 import { normalizeUtmeSubject } from "./lib/utme-subjects";
@@ -17,7 +17,12 @@ const sections: { id: Section; number: string; title: string; description: strin
 ];
 
 export default function App() {
-  const [active, setActive] = useState<Section>(() => window.location.pathname === "/admin" ? "admin" : "home");
+  const [active, setActive] = useState<Section>(() => {
+    const url = new URL(window.location.href);
+    if (url.pathname === "/admin") return "admin";
+    const section = url.searchParams.get("section");
+    return sections.some(item => item.id === section) ? section as Section : "home";
+  });
   const [score, setScore] = useState("");
   const [subjects, setSubjects] = useState<string[]>(["Use of English"]);
   const [olevelGrades, setOlevelGrades] = useState<Record<string,string>>({});
@@ -29,9 +34,25 @@ export default function App() {
   const [finderError, setFinderError] = useState("");
   const [searching, setSearching] = useState(false);
 
+  useEffect(() => {
+    const handlePopState = () => {
+      const url = new URL(window.location.href);
+      if (url.pathname === "/admin") {
+        setActive("admin");
+      } else {
+        const section = url.searchParams.get("section");
+        setActive(sections.some(item => item.id === section) ? section as Section : "home");
+      }
+      setMobileMenu(false);
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
   const go = (section: Section) => {
     setActive(section);
-    window.history.pushState({}, "", section === "admin" ? "/admin" : "/");
+    const path = section === "admin" ? "/admin" : section === "home" ? "/" : `/?section=${section}`;
+    window.history.pushState({ section }, "", path);
     setMobileMenu(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
