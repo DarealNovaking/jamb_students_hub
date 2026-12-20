@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 const split = (value: string) => value.split(",").map(item => item.trim()).filter(Boolean);
 const today = () => new Date().toISOString().slice(0,10);
 const initial = () => ({
-  institutionName: "", institutionType: "Federal", state: "", website: "",
+  institutionName: "", institutionType: "University", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "", campusVariant: "", currentlyOffered: true,
   sourceTitle: "", sourceUrl: "", cycle: "", publicationDate: "", checkedAt: today(),
   minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
@@ -41,7 +41,7 @@ export default function ProgrammeDataEditor() {
       const source = payload.source ?? {};
       setForm({
         institutionName: String(payload.institution.name ?? ""),
-        institutionType: String(payload.institution.institution_type ?? "Federal"),
+        institutionType: String(payload.institution.institution_type ?? "University"),
         state: String(payload.institution.state ?? ""),
         website: String(payload.institution.official_website ?? ""),
         programmeName: String(payload.programme.name ?? ""),
@@ -142,7 +142,7 @@ export default function ProgrammeDataEditor() {
     <p className="muted">One official source currently applies to all rules in this record. If UTME, O-Level or aggregate details come from different official documents, keep the record unpublished until separate rule-source support is available.</p>
     <div className="admin-fields-two">
       <label>Institution name<input required value={form.institutionName} onChange={e => change("institutionName",e.target.value)} /></label>
-      <label>Institution type<select value={form.institutionType} onChange={e => change("institutionType",e.target.value)}><option>Federal</option><option>State</option><option>Private</option><option>Other</option></select></label>
+      <label>Institution type<select value={form.institutionType} onChange={e => change("institutionType",e.target.value)}><option>University</option><option>Polytechnic</option><option>College of Education</option><option>Other</option></select></label>
     </div>
     <div className="admin-fields-two">
       <label>State<input value={form.state} onChange={e => change("state",e.target.value)} /></label>
