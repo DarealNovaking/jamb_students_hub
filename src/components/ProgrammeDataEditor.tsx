@@ -4,7 +4,7 @@ const split = (value: string) => value.split(",").map(item => item.trim()).filte
 const today = () => new Date().toISOString().slice(0,10);
 const initial = () => ({
   institutionName: "", institutionType: "Federal", state: "", website: "",
-  programmeName: "", aliases: "", faculty: "", department: "",
+  programmeName: "", aliases: "", faculty: "", department: "", campusVariant: "", currentlyOffered: true,
   sourceTitle: "", sourceUrl: "", cycle: "", publicationDate: "", checkedAt: today(),
   minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
@@ -14,7 +14,7 @@ const initial = () => ({
 export default function ProgrammeDataEditor() {
   const [form, setForm] = useState(initial);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [records, setRecords] = useState<{id:string;programme:string;institution:string;state:string|null;is_published:number}[]>([]);
+  const [records, setRecords] = useState<{id:string;programme:string;institution:string;state:string|null;is_published:number;is_currently_offered:number}[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -32,6 +32,7 @@ export default function ProgrammeDataEditor() {
       const response = await fetch(`/api/admin/programme-records/${encodeURIComponent(id)}`);
       const payload = await response.json() as { institution: Record<string, unknown>; programme: Record<string, unknown>; source: Record<string, unknown> | null; cycle: string | null; rules: Record<string, unknown>[]; error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Unable to load programme record.");
+      if (payload.programme.entry_mode !== "UTME") throw new Error("This editor currently supports UTME programmes only. This record was left unchanged.");
       const utme = payload.rules.find(rule => rule.rule_type === "utme")?.rule_data as Record<string, unknown> | undefined;
       const olevel = payload.rules.find(rule => rule.rule_type === "olevel")?.rule_data as Record<string, unknown> | undefined;
       const aggregate = payload.rules.find(rule => rule.rule_type === "aggregate")?.components as unknown[] | undefined;
@@ -45,6 +46,8 @@ export default function ProgrammeDataEditor() {
         aliases: Array.isArray(payload.programme.aliases) ? (payload.programme.aliases as string[]).join(", ") : "",
         faculty: String(payload.programme.faculty ?? ""),
         department: String(payload.programme.department ?? ""),
+        campusVariant: String(payload.programme.campus_variant ?? ""),
+        currentlyOffered: payload.programme.is_currently_offered === 1,
         sourceTitle: String(source.title ?? ""),
         sourceUrl: String(source.url ?? ""),
         cycle: payload.cycle ?? "",
@@ -117,7 +120,7 @@ export default function ProgrammeDataEditor() {
         method: editingId ? "PUT" : "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({
           institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
-          programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, entry_mode: "UTME" },
+          programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, campus_variant: form.campusVariant || null, is_currently_offered: form.currentlyOffered, entry_mode: "UTME" },
           source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: "official_admission_notice" },
           rules, publish: form.publish
         })
@@ -149,6 +152,7 @@ export default function ProgrammeDataEditor() {
     <div className="admin-fields-two">
       <label>Faculty<input value={form.faculty} onChange={e => change("faculty",e.target.value)} /></label>
       <label>Department<input value={form.department} onChange={e => change("department",e.target.value)} /></label>
+      <label>Campus / programme variant <span className="muted">Only if admission rules differ</span><input value={form.campusVariant} onChange={e => change("campusVariant",e.target.value)} /></label>
     </div>
     <div className="admin-fields-two">
       <label>Official source title<input required value={form.sourceTitle} onChange={e => change("sourceTitle",e.target.value)} /></label>
@@ -183,9 +187,10 @@ export default function ProgrammeDataEditor() {
       <label>Formula components JSON<textarea rows={7} value={form.aggregateComponents} onChange={e => change("aggregateComponents",e.target.value)} placeholder={'[\n  {"key":"utme","label":"UTME","weight":70,"configuration":{"kind":"utme_normalized","max_score":400}},\n  {"key":"olevel","label":"O\'Level","weight":30,"configuration":{"kind":"olevel_grade_points","subject_keys":["English Language","Mathematics","Physics","Chemistry","Biology"],"grade_points":{"A1":8,"B2":7,"B3":6,"C4":5,"C5":4,"C6":3},"max_points":40}}\n]'} /></label>
       <p className="muted">Weights must total 100%. Only supported, source-confirmed formula methods can be published.</p>
     </div>
+    <label className="publish-toggle"><input type="checkbox" checked={form.currentlyOffered} onChange={e => change("currentlyOffered",e.target.checked)} /> Programme is currently offered</label>
     <label className="publish-toggle"><input type="checkbox" checked={form.publish} onChange={e => change("publish",e.target.checked)} /> Publish these records immediately after saving</label>
     <button className="primary-btn" disabled={busy}>{busy ? "Saving records…" : editingId ? "Save programme changes" : "Save programme data"} <span>→</span></button>
     {message && <p className="check-pass">{message}</p>}
     {error && <p className="error-message" role="alert">{error}</p>}
-  </form><section className="programme-record-list"><div className="admin-form-title"><h3>Existing programme records</h3><span>{records.length} records</span></div>{records.map(record => <article className="admin-notice" key={record.id}><div><strong>{record.programme}</strong><small>{record.institution}{record.state ? `, ${record.state}` : ""} · {record.is_published ? "Published" : "Draft"}</small></div><div className="admin-notice-actions"><button type="button" disabled={busy} onClick={() => void editRecord(record.id)}>Edit</button><button type="button" disabled={busy} onClick={() => void archiveRecord(record.id)}>Archive</button></div></article>)}</section></div>;
+  </form><section className="programme-record-list"><div className="admin-form-title"><h3>Existing programme records</h3><span>{records.length} records</span></div>{records.map(record => <article className="admin-notice" key={record.id}><div><strong>{record.programme}</strong><small>{record.institution}{record.state ? `, ${record.state}` : ""} · {record.is_published ? "Published" : "Draft"} · {record.is_currently_offered ? "Currently offered" : "Archived / not offered"}</small></div><div className="admin-notice-actions"><button type="button" disabled={busy} onClick={() => void editRecord(record.id)}>Edit</button><button type="button" disabled={busy} onClick={() => void archiveRecord(record.id)}>Archive</button></div></article>)}</section></div>;
 }
