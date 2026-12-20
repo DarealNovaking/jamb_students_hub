@@ -146,3 +146,13 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The admin list shows published/draft and currently-offered/archived state.
 - Create and edit APIs reject duplicate institution + programme + campus-variant records case-insensitively. Institution matching is also case-insensitive, avoiding duplicate records caused only by name casing.
 - This version explicitly limits programme entry mode to UTME; Direct Entry records are not supported by the current Finder and cannot be silently converted during editing.
+
+
+## 2026-12-20 — Latest data-integrity and admin checkpoint
+
+- Public tools now resolve the newest cycle present in the programme record, including a newer draft cycle. A draft for a newer session blocks older published rules from being presented as current; only verified and published rules within that newest cycle are returned.
+- Programme and institution search now includes case-insensitive aliases as well as official names.
+- Programme admin records preserve campus/variant identity and current-offering state. Archived records can be deliberately restored and republished after re-verification.
+- Duplicate institution/course/campus-variant records are rejected case-insensitively. This release supports UTME entry mode only; Direct Entry workflows remain out of scope.
+- The programme editor currently has one source shared by all rules in a programme/cycle. It blocks editing records whose rule sources differ, to avoid overwriting source attribution. Per-rule source entry remains an explicit admin-workflow enhancement and a blocker for programmes whose requirements and formula depend on different official documents.
+- GitHub Actions run #148 passed dependency installation, type-checking, tests and production build after the programme editor and Worker changes. Later commits are undergoing their own CI checks; do not treat them as validated until the latest branch-head run passes.
