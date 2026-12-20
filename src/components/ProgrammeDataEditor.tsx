@@ -6,7 +6,7 @@ const initial = () => ({
   institutionName: "", institutionType: "Federal", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "",
   sourceTitle: "", sourceUrl: "", cycle: "2026/2027", checkedAt: today(),
-  minScore: "", utmeSubjects: "", alternativeSubjects: "", alternativeSubjectCount: "1", olevelSubjects: "", minimumGrade: "C6",
+  minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
 });
@@ -51,8 +51,11 @@ export default function ProgrammeDataEditor() {
         checkedAt: String(payload.rules[0]?.checked_at ?? today()),
         minScore: utme ? String(utme.min_utme_score ?? "") : "",
         utmeSubjects: utme && Array.isArray(utme.required_subjects) ? (utme.required_subjects as string[]).join(", ") : "",
-        alternativeSubjects: utme && Array.isArray(utme.alternative_subject_groups) && utme.alternative_subject_groups.length ? (Array.isArray(utme.alternative_subject_groups[0]) ? utme.alternative_subject_groups[0] as string[] : (utme.alternative_subject_groups[0] as {subjects?:string[]}).subjects ?? []).join(", ") : "",
-        alternativeSubjectCount: utme && Array.isArray(utme.alternative_subject_groups) && utme.alternative_subject_groups.length && !Array.isArray(utme.alternative_subject_groups[0]) ? String((utme.alternative_subject_groups[0] as {minimum?:number}).minimum ?? 1) : "1",
+        alternativeGroups: utme && Array.isArray(utme.alternative_subject_groups) ? utme.alternative_subject_groups.map(group => {
+          if (Array.isArray(group)) return \`1 | \${(group as string[]).join(", ")}\`;
+          const option = group as { subjects?: string[]; minimum?: number };
+          return \`\${option.minimum ?? 1} | \${(option.subjects ?? []).join(", ")}\`;
+        }).join("\n") : "",
         olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
         minimumGrade: String(olevel?.minimum_grade ?? "C6"),
         maxSittings: String(olevel?.max_sittings ?? "2"),
@@ -84,7 +87,18 @@ export default function ProgrammeDataEditor() {
       if (form.minScore.trim() || form.utmeSubjects.trim()) {
         const required_subjects = split(form.utmeSubjects);
         if (!form.minScore.trim() || !required_subjects.length) throw new Error("Complete both the minimum UTME score and required UTME subjects.");
-        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups: split(form.alternativeSubjects).length ? [{ subjects: split(form.alternativeSubjects), minimum: Number(form.alternativeSubjectCount) }] : [] } });
+        const alternative_subject_groups = form.alternativeGroups.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+          const parts = line.split("|");
+          const minimumText = parts.length > 1 ? parts[0].trim() : "1";
+          const subjectsText = parts.length > 1 ? parts.slice(1).join("|") : parts[0];
+          const subjects = split(subjectsText);
+          const minimum = Number(minimumText);
+          if (!subjects.length || !Number.isInteger(minimum) || minimum < 1 || minimum > subjects.length) {
+            throw new Error("Each alternative group must use the format: minimum | subject 1, subject 2, with a valid minimum.");
+          }
+          return { subjects, minimum };
+        });
+        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups } });
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
@@ -148,8 +162,8 @@ export default function ProgrammeDataEditor() {
       <div className="admin-fields-two">
         <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
-        <label>Alternative subjects <span className="muted">Comma-separated; optional</span><input value={form.alternativeSubjects} onChange={e => change("alternativeSubjects",e.target.value)} placeholder="Government, History, Economics, Geography" /></label>
-        {form.alternativeSubjects.trim() && <label>How many must the candidate choose from this group?<select value={form.alternativeSubjectCount} onChange={e => change("alternativeSubjectCount",e.target.value)}>{[1,2,3].map(n => <option key={n} value={String(n)}>{n}</option>)}</select></label>}
+        <label>Alternative subject groups <span className="muted">Optional — one group per line</span><textarea rows={3} value={form.alternativeGroups} onChange={e => change("alternativeGroups",e.target.value)} placeholder={"1 | Government, History, Economics\n2 | Biology, Chemistry, Physics"} /></label>
+        <p className="muted">Format: minimum number to choose, then a vertical bar, then the accepted subjects. Use a separate line for each independent group.</p>
       </div>
     </div>
     <div className="data-rule-section">
