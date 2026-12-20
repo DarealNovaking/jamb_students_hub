@@ -134,6 +134,6 @@ No Worker has been deployed. No candidate or admission records have been inserte
 
 - Admin API now validates ISO calendar dates and consecutive YYYY/YYYY admission-cycle labels before saving programme sources or admission notices.
 - Removed the prefilled 2026/2027 cycle from the Admission Updates editor as well as the programme editor; the owner must enter the cycle shown by the official notice.
-- Public Admission Updates now automatically suppress notices whose explicit deadline has passed, even if an editor has not yet changed their status. Notices without a deadline remain governed by their manually maintained current/updated status.
+- The notice date field is labelled Deadline / key date, so the system does not automatically expire every item after that date. The owner must set a notice to expired or withdrawn when its meaning and source justify that change; only current/updated statuses appear publicly.
 - Requirements Checker now shows an explicit Not verified state for missing UTME or O'Level rules instead of silently omitting that part of the check. Its API returns only those two rule types; aggregate formulas remain in the separate calculator.
 - Added date/cycle validation tests. These changes do not populate or publish D1 records.
