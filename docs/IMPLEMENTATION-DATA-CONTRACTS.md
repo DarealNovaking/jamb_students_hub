@@ -137,3 +137,8 @@ The programme editor uses one shared official source as a default and supports a
 ## Admin mutation and audit atomicity
 
 Admission notice create, edit and archive operations, and programme archive operations, write their audit record in the same D1 batch as the underlying change. The notice/programme mutation and its audit entry therefore succeed or roll back together. Updates and archives only insert an audit row when the target record exists.
+
+
+## Catalogue identity constraints
+
+Migration `0002_case_insensitive_catalogue_uniqueness.sql` adds database-level unique indexes for normalized institution names and institution + programme + campus-variant identities. API duplicate checks remain for clear user feedback; the database indexes enforce the same identity rules under concurrent writes.
