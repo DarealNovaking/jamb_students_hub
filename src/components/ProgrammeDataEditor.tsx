@@ -2,10 +2,19 @@ import { useEffect, useState, type FormEvent } from "react";
 
 const split = (value: string) => value.split(",").map(item => item.trim()).filter(Boolean);
 const today = () => new Date().toISOString().slice(0,10);
+const sourceTypes = ["official_admission_notice","jamb_ibass","official_admissions_portal","prospectus","written_admissions_clarification"];
+function ruleSourceOverride(title: string, url: string, publicationDate: string, sourceType: string) {
+  if (!title.trim() && !url.trim()) return undefined;
+  if (!title.trim() || !url.trim()) throw new Error("Complete both the rule-specific source title and URL, or leave both blank.");
+  return { title: title.trim(), url: url.trim(), publication_date: publicationDate || null, source_type: sourceType };
+}
 const initial = () => ({
   institutionName: "", institutionType: "University", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "", campusVariant: "", currentlyOffered: true,
-  sourceTitle: "", sourceUrl: "", cycle: "", publicationDate: "", checkedAt: today(),
+  sourceTitle: "", sourceUrl: "", sourceType: "official_admission_notice", cycle: "", publicationDate: "", checkedAt: today(),
+  utmeSourceTitle: "", utmeSourceUrl: "", utmeSourceType: "jamb_ibass", utmeSourcePublicationDate: "",
+  olevelSourceTitle: "", olevelSourceUrl: "", olevelSourceType: "jamb_ibass", olevelSourcePublicationDate: "",
+  aggregateSourceTitle: "", aggregateSourceUrl: "", aggregateSourceType: "official_admission_notice", aggregateSourcePublicationDate: "",
   minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
@@ -32,13 +41,19 @@ export default function ProgrammeDataEditor() {
       const response = await fetch(`/api/admin/programme-records/${encodeURIComponent(id)}`);
       const payload = await response.json() as { institution: Record<string, unknown>; programme: Record<string, unknown>; source: Record<string, unknown> | null; cycle: string | null; rules: Record<string, unknown>[]; error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Unable to load programme record.");
-      const sourceSignatures = new Set(payload.rules.map(rule => { const item = rule.source as Record<string, unknown> | undefined; return JSON.stringify([item?.title, item?.url, item?.publication_date, item?.source_type]); }));
-      if (sourceSignatures.size > 1) throw new Error("This programme uses different official sources for separate rules. The current editor cannot safely edit it yet; no changes were made.");
       if (payload.programme.entry_mode !== "UTME") throw new Error("This editor currently supports UTME programmes only. This record was left unchanged.");
       const utme = payload.rules.find(rule => rule.rule_type === "utme")?.rule_data as Record<string, unknown> | undefined;
       const olevel = payload.rules.find(rule => rule.rule_type === "olevel")?.rule_data as Record<string, unknown> | undefined;
       const aggregate = payload.rules.find(rule => rule.rule_type === "aggregate")?.components as unknown[] | undefined;
       const source = payload.source ?? {};
+      const overrideFor = (type: string, fallbackType: string) => {
+        const item = payload.rules.find(rule => rule.rule_type === type)?.source as Record<string, unknown> | undefined;
+        const same = !item || (item.title === source.title && item.url === source.url && item.publication_date === source.publication_date && item.source_type === source.source_type);
+        return { title: same ? "" : String(item?.title ?? ""), url: same ? "" : String(item?.url ?? ""), sourceType: String(item?.source_type ?? fallbackType), publicationDate: same ? "" : String(item?.publication_date ?? "") };
+      };
+      const utmeSource = overrideFor("utme", "jamb_ibass");
+      const olevelSource = overrideFor("olevel", "jamb_ibass");
+      const aggregateSource = overrideFor("aggregate", "official_admission_notice");
       setForm({
         institutionName: String(payload.institution.name ?? ""),
         institutionType: String(payload.institution.institution_type ?? "University"),
@@ -52,6 +67,10 @@ export default function ProgrammeDataEditor() {
         currentlyOffered: payload.programme.is_currently_offered === 1,
         sourceTitle: String(source.title ?? ""),
         sourceUrl: String(source.url ?? ""),
+        sourceType: String(source.source_type ?? "official_admission_notice"),
+        utmeSourceTitle: utmeSource.title, utmeSourceUrl: utmeSource.url, utmeSourceType: utmeSource.sourceType, utmeSourcePublicationDate: utmeSource.publicationDate,
+        olevelSourceTitle: olevelSource.title, olevelSourceUrl: olevelSource.url, olevelSourceType: olevelSource.sourceType, olevelSourcePublicationDate: olevelSource.publicationDate,
+        aggregateSourceTitle: aggregateSource.title, aggregateSourceUrl: aggregateSource.url, aggregateSourceType: aggregateSource.sourceType, aggregateSourcePublicationDate: aggregateSource.publicationDate,
         cycle: payload.cycle ?? "",
         publicationDate: String(source.publication_date ?? ""),
         checkedAt: String(payload.rules[0]?.checked_at ?? today()),
@@ -104,17 +123,20 @@ export default function ProgrammeDataEditor() {
           }
           return { subjects, minimum };
         });
-        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups } });
+        const source = ruleSourceOverride(form.utmeSourceTitle, form.utmeSourceUrl, form.utmeSourcePublicationDate, form.utmeSourceType);
+        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups }, ...(source ? { source } : {}) });
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
-        rules.push({ rule_type: "olevel", rule_data: { required_credits, minimum_grade: form.minimumGrade, max_sittings: Number(form.maxSittings), accepted_exam_bodies: split(form.examBodies), allow_combined_bodies: form.allowCombined } });
+        const source = ruleSourceOverride(form.olevelSourceTitle, form.olevelSourceUrl, form.olevelSourcePublicationDate, form.olevelSourceType);
+        rules.push({ rule_type: "olevel", rule_data: { required_credits, minimum_grade: form.minimumGrade, max_sittings: Number(form.maxSittings), accepted_exam_bodies: split(form.examBodies), allow_combined_bodies: form.allowCombined }, ...(source ? { source } : {}) });
       }
       if (form.aggregateComponents.trim()) {
         let components: unknown;
         try { components = JSON.parse(form.aggregateComponents); } catch { throw new Error("Aggregate components must be valid JSON."); }
         if (!Array.isArray(components)) throw new Error("Aggregate components must be a JSON array.");
-        rules.push({ rule_type: "aggregate", rule_data: { method: "weighted_components" }, components });
+        const source = ruleSourceOverride(form.aggregateSourceTitle, form.aggregateSourceUrl, form.aggregateSourcePublicationDate, form.aggregateSourceType);
+        rules.push({ rule_type: "aggregate", rule_data: { method: "weighted_components" }, components, ...(source ? { source } : {}) });
       }
       if (!rules.length) throw new Error("Add at least one UTME, O'Level or aggregate rule.");
       if (form.minScore.trim() && (!Number.isInteger(Number(form.minScore)) || Number(form.minScore) < 0 || Number(form.minScore) > 400)) throw new Error("Minimum UTME score must be between 0 and 400.");
@@ -123,7 +145,7 @@ export default function ProgrammeDataEditor() {
         body: JSON.stringify({
           institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
           programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, campus_variant: form.campusVariant || null, is_currently_offered: form.currentlyOffered, entry_mode: "UTME" },
-          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: "official_admission_notice" },
+          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: form.sourceType },
           rules, publish: form.publish
         })
       });
@@ -139,7 +161,7 @@ export default function ProgrammeDataEditor() {
   return <div className="programme-editor-wrap"><form className="form-panel programme-data-editor" onSubmit={save}>
     <div className="admin-form-title"><h3>{editingId ? "Edit institution and programme data" : "Add institution and programme data"}</h3>{editingId && <button type="button" className="text-btn" onClick={() => { setEditingId(null); setForm(initial()); }}>Cancel edit</button>}</div>
     <p className="muted">Enter details from an official admission source. The system records you as the verifier; publication is a separate choice.</p>
-    <p className="muted">One official source currently applies to all rules in this record. If UTME, O-Level or aggregate details come from different official documents, keep the record unpublished until separate rule-source support is available.</p>
+    <p className="muted">Use the shared source as a default. Add a rule-specific source only when that rule comes from a different official document.</p>
     <div className="admin-fields-two">
       <label>Institution name<input required value={form.institutionName} onChange={e => change("institutionName",e.target.value)} /></label>
       <label>Institution type<select value={form.institutionType} onChange={e => change("institutionType",e.target.value)}><option>University</option><option>Polytechnic</option><option>College of Education</option><option>Other</option></select></label>
@@ -160,6 +182,7 @@ export default function ProgrammeDataEditor() {
     <div className="admin-fields-two">
       <label>Official source title<input required value={form.sourceTitle} onChange={e => change("sourceTitle",e.target.value)} /></label>
       <label>Official source URL<input required type="url" value={form.sourceUrl} onChange={e => change("sourceUrl",e.target.value)} placeholder="https://" /></label>
+      <label>Source type<select value={form.sourceType} onChange={e => change("sourceType",e.target.value)}>{sourceTypes.map(type => <option key={type} value={type}>{type.replaceAll("_"," ")}</option>)}</select></label>
     </div>
     <div className="admin-fields-two">
       <label>Applicable cycle<input required value={form.cycle} onChange={e => change("cycle",e.target.value)} /></label>
@@ -173,6 +196,12 @@ export default function ProgrammeDataEditor() {
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
         <label>Alternative subject groups <span className="muted">Optional — one group per line</span><textarea rows={3} value={form.alternativeGroups} onChange={e => change("alternativeGroups",e.target.value)} placeholder={"1 | Government, History, Economics\n2 | Biology, Chemistry, Physics"} /></label>
         <p className="muted">Use of English is compulsory in every UTME combination. Include English Language in the required subjects. Format: minimum number to choose, then a vertical bar, then the accepted subjects. Use a separate line for each independent group.</p>
+      <div className="admin-fields-two">
+        <label>UTME source title <span className="muted">Optional override</span><input value={form.utmeSourceTitle} onChange={e => change("utmeSourceTitle",e.target.value)} /></label>
+        <label>UTME source URL <span className="muted">Optional override</span><input type="url" value={form.utmeSourceUrl} onChange={e => change("utmeSourceUrl",e.target.value)} placeholder="https://" /></label>
+        <label>UTME source type<select value={form.utmeSourceType} onChange={e => change("utmeSourceType",e.target.value)}>{sourceTypes.map(type => <option key={type} value={type}>{type.replaceAll("_"," ")}</option>)}</select></label>
+        <label>UTME source publication date<input type="date" value={form.utmeSourcePublicationDate} onChange={e => change("utmeSourcePublicationDate",e.target.value)} /></label>
+      </div>
       </div>
     </div>
     <div className="data-rule-section">
@@ -184,10 +213,22 @@ export default function ProgrammeDataEditor() {
       </div>
       <label>Accepted exam bodies <span className="muted">Comma-separated</span><input value={form.examBodies} onChange={e => change("examBodies",e.target.value)} /></label>
       <label className="publish-toggle"><input type="checkbox" checked={form.allowCombined} onChange={e => change("allowCombined",e.target.checked)} /> Combining examination bodies is allowed</label>
+      <div className="admin-fields-two">
+        <label>O'Level source title <span className="muted">Optional override</span><input value={form.olevelSourceTitle} onChange={e => change("olevelSourceTitle",e.target.value)} /></label>
+        <label>O'Level source URL <span className="muted">Optional override</span><input type="url" value={form.olevelSourceUrl} onChange={e => change("olevelSourceUrl",e.target.value)} placeholder="https://" /></label>
+        <label>O'Level source type<select value={form.olevelSourceType} onChange={e => change("olevelSourceType",e.target.value)}>{sourceTypes.map(type => <option key={type} value={type}>{type.replaceAll("_"," ")}</option>)}</select></label>
+        <label>O'Level source publication date<input type="date" value={form.olevelSourcePublicationDate} onChange={e => change("olevelSourcePublicationDate",e.target.value)} /></label>
+      </div>
     </div>
     <div className="data-rule-section">
       <h4>Aggregate formula <span className="muted">Optional — advanced</span></h4>
       <label>Formula components JSON<textarea rows={7} value={form.aggregateComponents} onChange={e => change("aggregateComponents",e.target.value)} placeholder={'[\n  {"key":"utme","label":"UTME","weight":70,"configuration":{"kind":"utme_normalized","max_score":400}},\n  {"key":"olevel","label":"O\'Level","weight":30,"configuration":{"kind":"olevel_grade_points","subject_keys":["English Language","Mathematics","Physics","Chemistry","Biology"],"grade_points":{"A1":8,"B2":7,"B3":6,"C4":5,"C5":4,"C6":3},"max_points":40}}\n]'} /></label>
+      <div className="admin-fields-two">
+        <label>Aggregate source title <span className="muted">Optional override</span><input value={form.aggregateSourceTitle} onChange={e => change("aggregateSourceTitle",e.target.value)} /></label>
+        <label>Aggregate source URL <span className="muted">Optional override</span><input type="url" value={form.aggregateSourceUrl} onChange={e => change("aggregateSourceUrl",e.target.value)} placeholder="https://" /></label>
+        <label>Aggregate source type<select value={form.aggregateSourceType} onChange={e => change("aggregateSourceType",e.target.value)}>{sourceTypes.map(type => <option key={type} value={type}>{type.replaceAll("_"," ")}</option>)}</select></label>
+        <label>Aggregate source publication date<input type="date" value={form.aggregateSourcePublicationDate} onChange={e => change("aggregateSourcePublicationDate",e.target.value)} /></label>
+      </div>
       <p className="muted">Weights must total 100%. Only supported, source-confirmed formula methods can be published.</p>
     </div>
     <label className="publish-toggle"><input type="checkbox" checked={form.currentlyOffered} onChange={e => change("currentlyOffered",e.target.checked)} /> Programme is currently offered</label>
