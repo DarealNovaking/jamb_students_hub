@@ -32,6 +32,8 @@ export default function ProgrammeDataEditor() {
       const response = await fetch(`/api/admin/programme-records/${encodeURIComponent(id)}`);
       const payload = await response.json() as { institution: Record<string, unknown>; programme: Record<string, unknown>; source: Record<string, unknown> | null; cycle: string | null; rules: Record<string, unknown>[]; error?: string };
       if (!response.ok) throw new Error(payload.error ?? "Unable to load programme record.");
+      const sourceSignatures = new Set(payload.rules.map(rule => { const item = rule.source as Record<string, unknown> | undefined; return JSON.stringify([item?.title, item?.url, item?.publication_date, item?.source_type]); }));
+      if (sourceSignatures.size > 1) throw new Error("This programme uses different official sources for separate rules. The current editor cannot safely edit it yet; no changes were made.");
       if (payload.programme.entry_mode !== "UTME") throw new Error("This editor currently supports UTME programmes only. This record was left unchanged.");
       const utme = payload.rules.find(rule => rule.rule_type === "utme")?.rule_data as Record<string, unknown> | undefined;
       const olevel = payload.rules.find(rule => rule.rule_type === "olevel")?.rule_data as Record<string, unknown> | undefined;
@@ -137,6 +139,7 @@ export default function ProgrammeDataEditor() {
   return <div className="programme-editor-wrap"><form className="form-panel programme-data-editor" onSubmit={save}>
     <div className="admin-form-title"><h3>{editingId ? "Edit institution and programme data" : "Add institution and programme data"}</h3>{editingId && <button type="button" className="text-btn" onClick={() => { setEditingId(null); setForm(initial()); }}>Cancel edit</button>}</div>
     <p className="muted">Enter details from an official admission source. The system records you as the verifier; publication is a separate choice.</p>
+    <p className="muted">One official source currently applies to all rules in this record. If UTME, O-Level or aggregate details come from different official documents, keep the record unpublished until separate rule-source support is available.</p>
     <div className="admin-fields-two">
       <label>Institution name<input required value={form.institutionName} onChange={e => change("institutionName",e.target.value)} /></label>
       <label>Institution type<select value={form.institutionType} onChange={e => change("institutionType",e.target.value)}><option>Federal</option><option>State</option><option>Private</option><option>Other</option></select></label>
