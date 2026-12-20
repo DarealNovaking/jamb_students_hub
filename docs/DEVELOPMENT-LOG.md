@@ -75,3 +75,8 @@
 - Updated direct Requirements Checker and Aggregate Calculator API lookups to require the programme to be published and currently offered, and its parent institution to be published.
 - This closes a stale-link/direct-ID gap where archived programmes could otherwise remain reachable through previously known programme IDs even after disappearing from Finder/search results.
 - Public catalogue visibility is now consistently checked at the API boundary as well as in the Finder/list queries.
+
+## 2026-12-20 — Source date accuracy
+
+- Replaced the obsolete Supabase/Netlify architecture plan with the actual selected React/Vite + Cloudflare Workers + D1 + Cloudflare Access design and the permanent zero-spend operating boundary.
+- Added a separate optional official-source publication date field to the programme admin editor. It is no longer incorrectly populated from the last-checked date; the two dates now retain their distinct meanings when editing and saving records.
