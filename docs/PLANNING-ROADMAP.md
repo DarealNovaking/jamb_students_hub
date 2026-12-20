@@ -60,7 +60,7 @@ Selected stack:
 - Private GitHub repository; development work stays on the `development` branch.
 - Free provider-issued `workers.dev` address; no purchased domain.
 
-The D1 database `jamb-match-hub-db` has been created and the initial schema applied. The owner has completed Cloudflare Zero Trust onboarding. Confirmed team domain: `lami-lakes.cloudflareaccess.com`; sole authorised admin email: `oluwafemimayowa480@gmail.com`. The account currently has no Access applications and the JAMB Match Hub Worker is not deployed, so path-scoped Access policies and Worker secrets are intentionally deferred until the actual Worker hostname exists. Public candidate routes must remain unprotected. See `docs/ADMIN-ACCESS-SETUP.md`.
+The D1 database `jamb-match-hub-db` has been created and the initial schema applied. The owner has completed Cloudflare Zero Trust onboarding. Confirmed team domain: `lami-lakes.cloudflareaccess.com`; sole authorised admin email: `oluwafemimayowa480@gmail.com`. The JAMB Match Hub Worker is not deployed, so path-scoped Access policies and Worker secrets are intentionally deferred until the actual Worker hostname exists. Public candidate routes must remain unprotected. See `docs/ADMIN-ACCESS-SETUP.md`.
 
 ## Stage 5 — Development and testing
 
@@ -93,4 +93,16 @@ GitHub Actions validates dependency installation, TypeScript type-checking, auto
 
 No Worker has been deployed. No candidate or admission records have been inserted into D1. No paid service or domain has been purchased.
 
-**Next:** continue code/data-safety review; complete the FUHSI IBASS cross-check and owner source review; deploy only when the application is ready; then create path-scoped Access applications on the actual Worker hostname, configure secrets and run security/mobile smoke tests. Keep all work on `development`; do not merge to `main` without explicit authorisation. Keep all work on `development`; do not merge to `main` without explicit authorisation.
+**Next:** continue code/data-safety review; complete the FUHSI IBASS cross-check and owner source review; deploy only when the application is ready; then create path-scoped Access applications on the actual Worker hostname, configure secrets and run security/mobile smoke tests. Keep all work on `development`; do not merge to `main` without explicit authorisation.
+
+
+## Current checkpoint — 2026-12-20 (continued)
+
+- GitHub Actions run #102 passed dependency installation, TypeScript type-checking, automated tests and production build on the code checkpoint.
+- The Worker review confirmed admin endpoints require Access-backed authentication; admin writes also require same-origin requests. Forty prepared SQL statements were inspected and no request-derived SQL interpolation was found.
+- Public direct programme-rule APIs require the programme and institution to be published and the programme to be currently offered.
+- The D1 database remains empty by design; no unverified admission data has been imported.
+- The old Supabase/Netlify recommendation has been marked historical. Cloudflare Workers + D1 + Access is the active architecture.
+- The official JAMB IBASS page was rechecked. It is an interactive eligibility checker requiring entry mode, institution type/category, institution, programme, O'Level credits/passes and UTME subjects. The page's readable public content does not expose the selected FUHSI Biochemistry result. No paid browser automation will be used because it would violate the owner's zero-spend rule.
+- FUHSI Biochemistry remains a formula-complete pilot candidate, not an IBASS-confirmed or live programme. The dynamic IBASS selection/result and owner source review remain outstanding.
+- The Worker remains undeployed. Live Access tests, production smoke tests and initial dataset publication remain blocked until release readiness is met.
