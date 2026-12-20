@@ -83,7 +83,7 @@ These are not decisions yet and must not be treated as settled:
 - Exact admin permissions and workflow.
 - Final homepage layout and visual identity.
 - Exact features/resources that will be gated behind WhatsApp channel membership and how membership will be verified.
-- Final technology, hosting and deployment choices.
+- Remaining Stage 5 readiness checks and initial verified dataset approval (see the current roadmap and technology plan).
 
 ## Change log
 
@@ -149,11 +149,7 @@ These are not decisions yet and must not be treated as settled:
 
 - Stage 3 UX baseline is complete and documented in `docs/WEBSITE-STRUCTURE-AND-UX-PLAN.md`. It includes low-end Android/slow-network behaviour, accessibility, freshness and error states, session-only input handling and 23 acceptance checks.
 - Stage 3 completion does not depend on completing the external JAMB IBASS pilot cross-check. That check remains a Stage 2 data activation dependency.
-- Initial Stage 4 recommendation: React + TypeScript + Vite frontend; Supabase Postgres for the shared relational dataset and Supabase Auth for authorised admins only; Netlify static hosting connected to the private GitHub repository.
-- This stack is a recommendation, not an approved final selection or a commitment to paid plans. Confirm provider limits, current pricing, domain and security design before provisioning.
-- Candidate inputs should remain in in-memory application state only; no database, URL, analytics or persistent browser storage. A full reload starts clean.
-- Supabase public access must be read-only and limited to approved public records. Admin writes require authorised identity checks, least-privilege grants and RLS. Never expose privileged service keys in the browser.
-- No services have been provisioned and no application code has been started.
+- Historical note: the initial Stage 4 recommendation was React + TypeScript + Vite with Supabase Postgres/Auth and Netlify. This recommendation was superseded by the owner's permanent zero-spend decision and the later Cloudflare architecture selection documented below. It is not the active architecture.
 
 
 ## Owner's permanent zero-spend decision — 2026-12-19
@@ -163,3 +159,13 @@ These are not decisions yet and must not be treated as settled:
 - **Free address:** Use a provider-issued free subdomain unless a suitable domain is already available to the owner at no cost. Purchasing or renewing a custom domain is out of scope.
 - **Freshness honesty:** Since the owner does not intend to maintain a frequent update schedule, current-cycle claims and Admission Updates must display their last-checked/source dates and must not remain labelled current after their validity is uncertain. Where freshness cannot be established, show a clear limitation or suppress the item.
 - **Feature trade-off:** Any feature that cannot be operated safely within permanent free allowances and the low-maintenance model must be simplified, deferred or removed rather than introducing a cost.
+
+
+## Superseding architecture decision — 2026-12-20
+
+- The Supabase/Netlify recommendation above is historical and no longer applies. The selected architecture is React + TypeScript + Vite, Cloudflare Workers with Workers Static Assets, Cloudflare D1, and Cloudflare Access for path-scoped admin protection.
+- The project remains permanently ₦0/$0. Use the provider-issued `workers.dev` address; no custom domain, paid upgrade, subscription or paid integration is permitted.
+- The D1 database and initial schema have been created/applied. Cloudflare Zero Trust onboarding is complete. The Worker is not deployed yet, so Access applications and Worker secrets are intentionally deferred until the real Worker hostname exists.
+- The private `development` branch contains the implementation. Continue development and security testing there; do not merge to `main` without explicit owner authorisation.
+- Admin access is limited to the sole authorised email recorded in `docs/ADMIN-ACCESS-SETUP.md`. Only `/admin*` and `/api/admin/*` should be protected; public candidate routes remain public.
+- Current implementation and deployment status are maintained in `docs/PLANNING-ROADMAP.md`, `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md` and `docs/DEVELOPMENT-LOG.md`.
