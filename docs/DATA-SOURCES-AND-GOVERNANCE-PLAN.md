@@ -355,3 +355,24 @@ Therefore:
 - Do not block UX planning on this one check; keep the pilot's activation gate explicit in the data/admin plan.
 
 JAMB IBASS: https://eligibility.jamb.gov.ng/
+
+
+## 15. Fresh IBASS verification checkpoint — 2026-12-20
+
+The official JAMB IBASS eligibility page was re-opened on 20 December 2026: https://eligibility.jamb.gov.ng/
+
+The currently readable page confirms that a candidate must select:
+- Entry mode.
+- Institution type and institution category.
+- Institution.
+- Programme.
+- O'Level credit subjects (A1–C6) and pass subjects (D7–E8).
+- UTME subject combination; English Language is preselected by default.
+
+The page is dynamically interactive. The readable page content does not expose a selected institution/programme result, and therefore does not prove that FUHSI B.Sc. Biochemistry was selected or approved by IBASS. Do not treat this page inspection as a completed course-level IBASS check.
+
+The current official FUHSI Biochemistry programme page was also rechecked. It continues to state UTME subjects English Language, Physics, Chemistry and Biology; five O'Level credits in English Language, Mathematics, Physics, Chemistry and Biology; and a maximum of two sittings, accepting WAEC, NECO or NABTEB. Source: https://fuhsi.edu.ng/academics/programmes/ (programme page linked from the official programme catalogue).
+
+The live FUHSI undergraduate portal currently displays instructions for the 2026/2027 Post-UTME exercise, including a minimum UTME score of 180 for candidates who made FUHSI first choice (or change to first choice). Source: https://portal.fuhsi.edu.ng/apply/
+
+**No-cost boundary:** Completing the interactive IBASS selection would require a browser interaction. The available connected browser automation is metered, so it must not be used for this project under the owner's permanent ₦0/$0 rule. Do not ask the owner to add funds or pay. Keep the pilot blocked until the IBASS result can be checked through a genuinely free route or the owner supplies the result after manual checking. Do not add a live D1 record based solely on the institution's own page.
