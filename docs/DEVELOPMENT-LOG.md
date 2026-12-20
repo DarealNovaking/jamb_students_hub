@@ -47,3 +47,14 @@
 - GitHub Actions typecheck, aggregate regression tests and Vite production builds have passed for the completed feature commits through the optional UTME subject-group implementation.
 - The programme edit/list workflow and the shared candidate-session flow have passed automated checks.
 - The latest documentation commit is still being checked; always validate the latest branch head before merge or deployment.
+
+## 2026-12-20 — O'Level rule safety hardening
+
+- Tightened Worker-side O'Level validation for both programme creation and editing.
+- Required-credit subjects must be non-empty and unique.
+- A required-credit threshold must be C6 or better. D7, E8 and F9 cannot be accepted as credits.
+- Sitting limit must be explicitly one or two; accepted examination bodies must be non-empty; the combined-body policy must be explicitly true or false.
+- The candidate checker now fails closed for legacy/pass-only thresholds that it cannot accurately represent.
+- The admin editor now explains that pass-only rules, subject alternatives and special combinations must remain unpublished until supported.
+- These checks intentionally narrow what can be published rather than approximating unsupported O'Level structures.
+- CI validation is required for the resulting commits before treating this hardening as complete.
