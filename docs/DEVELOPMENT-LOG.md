@@ -58,3 +58,13 @@
 - The admin editor now explains that pass-only rules, subject alternatives and special combinations must remain unpublished until supported.
 - These checks intentionally narrow what can be published rather than approximating unsupported O'Level structures.
 - CI validation is required for the resulting commits before treating this hardening as complete.
+
+## 2026-12-20 — Aggregate formula validation hardening
+
+- Added a shared pre-calculation validation pass for supported aggregate formula components.
+- Formula component keys and labels must be non-empty; component keys must be unique; weights must be finite and total 100%.
+- Normalized score components require a finite positive maximum score.
+- O'Level components require unique non-empty subject keys, supported grade keys (A1–C6), finite non-negative grade points and a maximum-points denominator that matches the maximum achievable score for the configured subjects and grade scale.
+- Mirrored these checks in Worker-side admin validation so malformed formulas are rejected before being stored or published, not merely when a candidate attempts a calculation.
+- Added regression tests for duplicate component keys, impossible O'Level maximum points and unsupported grade keys. The existing FUHSI arithmetic fixture remains a test-only fixture and does not publish live data.
+- CI must pass on the latest development branch head before this hardening is considered validated.
