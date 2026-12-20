@@ -119,3 +119,8 @@ Admission update records must include a factual summary, issuer, category, origi
 ## Formula regression fixture
 
 The regression test includes the official FUHSI Biochemistry example values as an engine test fixture only. It does not insert a live admission rule or publish the programme formula to candidates. The FUHSI pilot remains pending the separate IBASS cross-check and owner source review.
+
+
+## Admin source-entry limitation
+
+The current programme editor applies one official source record to all rule types entered for a programme and admission cycle. Do not combine UTME, O'Level and aggregate rules from different source documents in one record. The editor refuses to edit a saved record if its rule sources differ, preventing source attribution from being overwritten. Per-rule source entry is a known admin-workflow enhancement required before publishing a programme whose rules depend on multiple official documents.
