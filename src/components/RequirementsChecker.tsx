@@ -55,7 +55,7 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const maxSittings = typeof data.max_sittings === "number" ? data.max_sittings : 0;
   const minimumGrade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
   const minimumRank = gradeRank[minimumGrade] ?? Number.POSITIVE_INFINITY;
-  const unsupported = !required.length || !bodies.length || !Number.isFinite(minimumRank) || maxSittings < 1;
+  const unsupported = !required.length || !bodies.length || !["A1","B2","B3","C4","C5","C6"].includes(minimumGrade) || !Number.isFinite(minimumRank) || maxSittings < 1;
   const runCheck = () => setChecked(true);
   const updateGrade = (key: string, value: string) => { const next = { ...grades, [key]: value }; for (const subject of required) { const candidates = [next[`1|${subject}`], next[`2|${subject}`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]); if (candidates[0]) next[subject] = candidates[0]; else delete next[subject]; } onGradesChange(next); setChecked(false); };
   const selectedResults = required.map(subject => {
