@@ -64,3 +64,24 @@ test("rejects unsupported O'Level grade keys in a formula", () => {
     olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
   }), /unsupported values/);
 });
+
+
+test("rejects grade-point scales that reward a lower O'Level grade more", () => {
+  const invalid = fuhsiFormula.map(component => component.key === "olevel"
+    ? { ...component, grade_points: { A1: 8, B2: 7, B3: 6, C4: 5, C5: 2, C6: 4 } }
+    : component);
+  assert.throws(() => calculateAggregate(invalid, {
+    utmeScore: 300,
+    olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
+  }), /do not increase as grades decline/);
+});
+
+test("requires an explicit point value for every supported O'Level credit grade", () => {
+  const invalid = fuhsiFormula.map(component => component.key === "olevel"
+    ? { ...component, grade_points: { A1: 8, B2: 7, B3: 6, C4: 5, C5: 4 } }
+    : component);
+  assert.throws(() => calculateAggregate(invalid, {
+    utmeScore: 300,
+    olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
+  }), /must define A1-C6/);
+});
