@@ -163,3 +163,10 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - A deeper formula review identified that the previous validator accepted grade-point tables that could award more points for a lower grade or omit one of the supported credit grades.
 - The calculation engine and Worker admin API now require explicit A1-C6 mappings in non-increasing grade order and validate the maximum against the A1 value and number of scored subjects.
 - Added regression tests for reversed grade scales and missing grade mappings. No database records were added or published.
+
+
+## 2026-12-20 — Database-level catalogue uniqueness
+
+- Added migration `0002_case_insensitive_catalogue_uniqueness.sql` to enforce case-insensitive, whitespace-normalized uniqueness for institution names and institution/programme/campus-variant identities.
+- This complements the API pre-checks and closes the concurrent-write race that could otherwise create duplicate catalogue records.
+- The migration is committed but has not been applied to the D1 database. Apply it before importing any starter records. D1 remains empty.
