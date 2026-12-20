@@ -69,3 +69,9 @@
 - Mirrored these checks in Worker-side admin validation so malformed formulas are rejected before being stored or published, not merely when a candidate attempts a calculation.
 - Added regression tests for duplicate component keys, impossible O'Level maximum points and unsupported grade keys. The existing FUHSI arithmetic fixture remains a test-only fixture and does not publish live data.
 - CI must pass on the latest development branch head before this hardening is considered validated.
+
+## 2026-12-20 — Public catalogue visibility hardening
+
+- Updated direct Requirements Checker and Aggregate Calculator API lookups to require the programme to be published and currently offered, and its parent institution to be published.
+- This closes a stale-link/direct-ID gap where archived programmes could otherwise remain reachable through previously known programme IDs even after disappearing from Finder/search results.
+- Public catalogue visibility is now consistently checked at the API boundary as well as in the Finder/list queries.
