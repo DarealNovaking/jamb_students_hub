@@ -153,10 +153,10 @@ export default function ProgrammeDataEditor() {
       </div>
     </div>
     <div className="data-rule-section">
-      <h4>O'Level requirements <span className="muted">Optional</span></h4>
+      <h4>O'Level requirements <span className="muted">Optional</span></h4><p className="muted">This checker currently supports required credits only (C6 or better). Rules based on passes, subject alternatives or special combinations must stay unpublished until those exact conditions are supported.</p>
       <label>Required credits <span className="muted">Comma-separated</span><input value={form.olevelSubjects} onChange={e => change("olevelSubjects",e.target.value)} placeholder="English Language, Mathematics, Physics, Chemistry, Biology" /></label>
       <div className="admin-fields-two">
-        <label>Minimum grade<select value={form.minimumGrade} onChange={e => change("minimumGrade",e.target.value)}>{["A1","B2","B3","C4","C5","C6","D7","E8"].map(g => <option key={g}>{g}</option>)}</select></label>
+        <label>Minimum grade<select value={form.minimumGrade} onChange={e => change("minimumGrade",e.target.value)}>{["A1","B2","B3","C4","C5","C6"].map(g => <option key={g}>{g}</option>)}</select></label>
         <label>Maximum sittings<select value={form.maxSittings} onChange={e => change("maxSittings",e.target.value)}><option value="1">1</option><option value="2">2</option></select></label>
       </div>
       <label>Accepted exam bodies <span className="muted">Comma-separated</span><input value={form.examBodies} onChange={e => change("examBodies",e.target.value)} /></label>
