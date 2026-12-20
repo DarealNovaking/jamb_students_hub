@@ -113,3 +113,6 @@
 - Expanded the UTME unit tests to cover valid compulsory-English rules, missing English, duplicate English aliases, impossible alternative-group counts and valid alternative groups. All six UTME helper tests passed in an isolated Node 22 test run. This is not a substitute for the full project typecheck/build; a fresh GitHub Actions result is still pending.
 
 - GitHub Actions Build check run #122 on Worker commit `99893d682dff67e4f316462a9d27f5e95154231c` completed successfully: dependency installation, TypeScript typecheck, automated tests and production build all passed.
+
+- Freshly rechecked the FUHSI official undergraduate portal. It now explicitly says it is no longer receiving new 2026/2027 applications; updated the data-governance record to supersede the previous interpretation of the visible registration instructions. The formula remains a latest-cycle reference, not an open application notice.
+- Reviewed the official JAMB CAPS/IBASS manual: it states English Language is selected by default as a required subject for all programme UTME combinations. This independently supports the compulsory-English safeguard, but still does not provide a completed course-specific FUHSI IBASS eligibility result.
