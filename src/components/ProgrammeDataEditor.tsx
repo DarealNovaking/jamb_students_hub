@@ -5,7 +5,7 @@ const today = () => new Date().toISOString().slice(0,10);
 const initial = () => ({
   institutionName: "", institutionType: "Federal", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "",
-  sourceTitle: "", sourceUrl: "", cycle: "2026/2027", publicationDate: "", checkedAt: today(),
+  sourceTitle: "", sourceUrl: "", cycle: "", publicationDate: "", checkedAt: today(),
   minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
