@@ -106,3 +106,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The official JAMB IBASS page was rechecked. It is an interactive eligibility checker requiring entry mode, institution type/category, institution, programme, O'Level credits/passes and UTME subjects. The page's readable public content does not expose the selected FUHSI Biochemistry result. No paid browser automation will be used because it would violate the owner's zero-spend rule.
 - FUHSI Biochemistry remains a formula-complete pilot candidate, not an IBASS-confirmed or live programme. The dynamic IBASS selection/result and owner source review remain outstanding.
 - The Worker remains undeployed. Live Access tests, production smoke tests and initial dataset publication remain blocked until release readiness is met.
+
+
+## 2026-12-20 — UTME subject integrity and free-tier review
+
+- JAMB IBASS currently states that English Language is already selected by default in its UTME subject selector. This matches the compulsory Use of English structure in JAMB's official UTME examination manual.
+- Added a shared subject-normalisation helper, locked compulsory Use of English into the candidate-facing selectors, required English among the four subjects in the Finder API, and rejected admin UTME rules that omit it.
+- Added unit tests for English/Use of English alias handling and compulsory-subject detection. A fresh CI run has not yet been confirmed for these latest code commits; do not treat the earlier #102 run as validating them.
+- Reviewed current Cloudflare free limits: Workers Free allows 100,000 requests/day and 10 ms CPU/request; D1 Free allows 5 million rows read/day and 100,000 rows written/day, with a 500 MB per-database cap. Quota exhaustion can make queries fail until reset, so the design must degrade safely rather than upgrade.
+- No deployment or paid configuration was made.
