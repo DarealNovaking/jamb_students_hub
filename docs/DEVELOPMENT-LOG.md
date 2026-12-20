@@ -97,3 +97,14 @@
 - Updated the roadmap and data-governance plan to record the exact remaining pilot gate and the zero-cost constraint.
 - Confirmed the technology/operations plan no longer recommends Supabase or Netlify as the active stack. The selected stack remains Workers + D1 + Access.
 - No records were inserted into D1. The candidate website must not display an empty catalogue as evidence that candidates have no admission options.
+
+
+## 2026-12-20 — Compulsory UTME English safeguard
+
+- JAMB IBASS displays English Language as already selected by default in the UTME subject selector. The official JAMB UTME examination manual also describes Use of English as compulsory.
+- Added shared UTME subject normalization and compulsory-English detection in `src/lib/utme-subjects.ts`.
+- Admission Finder now starts with Use of English selected and prevents removing it. Requirements Checker treats it as compulsory and prevents toggling it off.
+- Worker Finder requests now reject a four-subject selection that omits English. Admin programme-rule validation now rejects UTME rules whose required subjects omit English.
+- Added unit tests for the canonical English aliases and compulsory-English detection.
+- This commit batch still requires a fresh full CI result. The earlier Actions run #102 predates these changes and is not evidence that this batch passed.
+- Updated the operations plan with the current free Workers/D1 limits and the requirement to degrade rather than upgrade if quotas are reached.
