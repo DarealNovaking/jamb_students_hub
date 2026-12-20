@@ -80,3 +80,12 @@
 
 - Replaced the obsolete Supabase/Netlify architecture plan with the actual selected React/Vite + Cloudflare Workers + D1 + Cloudflare Access design and the permanent zero-spend operating boundary.
 - Added a separate optional official-source publication date field to the programme admin editor. It is no longer incorrectly populated from the last-checked date; the two dates now retain their distinct meanings when editing and saving records.
+
+## 2026-12-20 — API review and validation checkpoint
+
+- Reviewed the Worker admin route boundaries: every implemented `/api/admin/*` handler checks the Access-backed administrator identity; all write handlers also enforce same-origin requests.
+- Reviewed D1 query construction in the Worker. The 40 prepared SQL statements inspected use fixed SQL strings; request-supplied values are passed through D1 `.bind()` parameters rather than interpolated into SQL text.
+- Confirmed the public Requirements Checker and Aggregate Calculator endpoints require a published/current programme and published institution.
+- Confirmed the connected JAMB Match Hub D1 database currently contains zero institution, programme, admission-rule, admission-update or audit rows. This is intentional: no unverified pilot data has been imported.
+- GitHub Actions run #102 on the code commit that separated source publication date from last-checked date passed all four steps: install, typecheck, tests and production build.
+- This is a code/CI checkpoint, not a production security certification. Live Access enforcement and unauthorised-request tests still require the Worker deployment and path-scoped Access configuration.
