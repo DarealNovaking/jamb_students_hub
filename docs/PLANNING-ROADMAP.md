@@ -156,3 +156,10 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Duplicate institution/course/campus-variant records are rejected case-insensitively. This release supports UTME entry mode only; Direct Entry workflows remain out of scope.
 - The programme editor now supports a shared default source plus separate official source overrides for UTME, O'Level and aggregate rules, preserving source provenance when evidence comes from different official documents. JAMB IBASS references are attributed to JAMB rather than the institution.
 - GitHub Actions run #161 passed dependency installation, TypeScript type-checking, automated tests and production build after the per-rule source implementation and Worker changes. Documentation follow-up run #163 also completed all build, type-check, test and production-build steps successfully.
+
+
+## 2026-12-20 — Aggregate grade-scale safety
+
+- A deeper formula review identified that the previous validator accepted grade-point tables that could award more points for a lower grade or omit one of the supported credit grades.
+- The calculation engine and Worker admin API now require explicit A1-C6 mappings in non-increasing grade order and validate the maximum against the A1 value and number of scored subjects.
+- Added regression tests for reversed grade scales and missing grade mappings. No database records were added or published.
