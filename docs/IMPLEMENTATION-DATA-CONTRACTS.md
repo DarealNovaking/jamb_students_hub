@@ -22,7 +22,12 @@ These contracts define the JSON stored in `admission_rules.rule_data` and `aggre
     "Chemistry",
     "Biology"
   ],
-  "alternative_subject_groups": [\n    {\n      "subjects": ["Government", "History", "Economics", "Geography"],\n      "minimum": 1\n    }\n  ]
+  "alternative_subject_groups": [
+    {
+      "subjects": ["Government", "History", "Economics", "Geography"],
+      "minimum": 1
+    }
+  ]
 }
 ```
 
