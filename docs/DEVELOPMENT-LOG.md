@@ -89,3 +89,11 @@
 - Confirmed the connected JAMB Match Hub D1 database currently contains zero institution, programme, admission-rule, admission-update or audit rows. This is intentional: no unverified pilot data has been imported.
 - GitHub Actions run #102 on the code commit that separated source publication date from last-checked date passed all four steps: install, typecheck, tests and production build.
 - This is a code/CI checkpoint, not a production security certification. Live Access enforcement and unauthorised-request tests still require the Worker deployment and path-scoped Access configuration.
+
+## 2026-12-20 — Stage 2 evidence and release checkpoint
+
+- Rechecked the official JAMB IBASS eligibility page and the official FUHSI Biochemistry programme page. IBASS currently exposes an interactive form, but its public page extraction does not reveal the selected institution/programme result. No claim of a completed FUHSI IBASS result is made.
+- The connected browser automation route is metered. It was not used because the owner has explicitly prohibited all project spending. The pilot remains blocked rather than bypassing this verification requirement.
+- Updated the roadmap and data-governance plan to record the exact remaining pilot gate and the zero-cost constraint.
+- Confirmed the technology/operations plan no longer recommends Supabase or Netlify as the active stack. The selected stack remains Workers + D1 + Access.
+- No records were inserted into D1. The candidate website must not display an empty catalogue as evidence that candidates have no admission options.
