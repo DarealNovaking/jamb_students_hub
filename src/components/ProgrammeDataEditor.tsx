@@ -5,7 +5,7 @@ const today = () => new Date().toISOString().slice(0,10);
 const initial = () => ({
   institutionName: "", institutionType: "Federal", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "",
-  sourceTitle: "", sourceUrl: "", cycle: "2026/2027", checkedAt: today(),
+  sourceTitle: "", sourceUrl: "", cycle: "2026/2027", publicationDate: "", checkedAt: today(),
   minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
@@ -48,6 +48,7 @@ export default function ProgrammeDataEditor() {
         sourceTitle: String(source.title ?? ""),
         sourceUrl: String(source.url ?? ""),
         cycle: payload.cycle ?? "",
+        publicationDate: String(source.publication_date ?? ""),
         checkedAt: String(payload.rules[0]?.checked_at ?? today()),
         minScore: utme ? String(utme.min_utme_score ?? "") : "",
         utmeSubjects: utme && Array.isArray(utme.required_subjects) ? (utme.required_subjects as string[]).join(", ") : "",
@@ -117,7 +118,7 @@ export default function ProgrammeDataEditor() {
         body: JSON.stringify({
           institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
           programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, entry_mode: "UTME" },
-          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.checkedAt, source_type: "official_admission_notice" },
+          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: "official_admission_notice" },
           rules, publish: form.publish
         })
       });
@@ -155,6 +156,7 @@ export default function ProgrammeDataEditor() {
     </div>
     <div className="admin-fields-two">
       <label>Applicable cycle<input required value={form.cycle} onChange={e => change("cycle",e.target.value)} /></label>
+      <label>Publication date <span className="muted">Optional — date on the official source</span><input type="date" value={form.publicationDate} onChange={e => change("publicationDate",e.target.value)} /></label>
       <label>Last checked<input required type="date" value={form.checkedAt} onChange={e => change("checkedAt",e.target.value)} /></label>
     </div>
     <div className="data-rule-section">
