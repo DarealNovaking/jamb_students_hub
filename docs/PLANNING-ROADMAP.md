@@ -137,3 +137,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The notice date field is labelled Deadline / key date, so the system does not automatically expire every item after that date. The owner must set a notice to expired or withdrawn when its meaning and source justify that change; only current/updated statuses appear publicly.
 - Requirements Checker now shows an explicit Not verified state for missing UTME or O'Level rules instead of silently omitting that part of the check. Its API returns only those two rule types; aggregate formulas remain in the separate calculator.
 - Added date/cycle validation tests. These changes do not populate or publish D1 records.
+
+
+## 2026-12-20 — Programme admin workflow integrity
+
+- Programme editing now preserves the campus/variant value, rather than silently clearing it when an existing record is saved.
+- The admin editor now exposes whether a programme is currently offered. An archived programme can be deliberately restored by marking it currently offered and republishing its verified rules.
+- The admin list shows published/draft and currently-offered/archived state.
+- Create and edit APIs reject duplicate institution + programme + campus-variant records case-insensitively. Institution matching is also case-insensitive, avoiding duplicate records caused only by name casing.
+- This version explicitly limits programme entry mode to UTME; Direct Entry records are not supported by the current Finder and cannot be silently converted during editing.
