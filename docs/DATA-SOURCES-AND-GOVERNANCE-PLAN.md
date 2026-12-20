@@ -329,7 +329,7 @@ Do not compare this worked example to the 50.3% departmental cut-off as a guaran
 
 ## 14. Live status correction and JAMB cross-check checkpoint — 2026-12-19
 
-A fresh retrieval of the official FUHSI admissions page and undergraduate portal corrects an earlier status note in this document: the 2026/2027 portal currently displays Post-UTME registration instructions for eligible UTME candidates, including a minimum UTME score of 180 for Biochemistry and other listed programmes, and first-choice institution status. Do not describe the 2026/2027 application as closed based on the earlier portal response. Always recheck the live portal before publishing application status or deadlines.
+A fresh retrieval on 20 December 2026 supersedes the earlier status correction in this section: although the portal page still displays the 2026/2027 Post-UTME registration instructions and eligibility criteria, it now explicitly states that it is no longer receiving new applications for the 2026/2027 session. Treat the application as closed as of this check. Always recheck the live portal before publishing application status or deadlines; do not confuse static registration instructions with an open application window.
 
 The current official admissions page confirms:
 - 2026/2027 UTME minimum for Biochemistry: 180.
@@ -376,3 +376,16 @@ The current official FUHSI Biochemistry programme page was also rechecked. It co
 The live FUHSI undergraduate portal currently displays instructions for the 2026/2027 Post-UTME exercise, including a minimum UTME score of 180 for candidates who made FUHSI first choice (or change to first choice). Source: https://portal.fuhsi.edu.ng/apply/
 
 **No-cost boundary:** Completing the interactive IBASS selection would require a browser interaction. The available connected browser automation is metered, so it must not be used for this project under the owner's permanent ₦0/$0 rule. Do not ask the owner to add funds or pay. Keep the pilot blocked until the IBASS result can be checked through a genuinely free route or the owner supplies the result after manual checking. Do not add a live D1 record based solely on the institution's own page.
+
+
+## 16. FUHSI portal status and IBASS manual source clarification — 2026-12-20
+
+A fresh retrieval of the official FUHSI undergraduate portal now explicitly states: "The portal is no longer receiving new applications for the 2026/2027 session." This supersedes the earlier 19 December note that interpreted the presence of registration instructions as an open application window. The 2026/2027 formula and requirements remain useful as the latest published cycle reference, but the portal must be described as closed to new applications as of 20 December 2026. Recheck before publishing any status or deadline.
+
+Official portal: https://portal.fuhsi.edu.ng/apply/
+
+The JAMB 2022 CAPS/IBASS configuration manual explains that English Language is selected by default as a required subject for all programmes in the IBASS UTME combination configuration. This is consistent with the current public eligibility checker, which says English Language is already selected by default. It supports the new shared compulsory-English rule in the application, but it does not substitute for a course-specific FUHSI Biochemistry result from the live IBASS checker.
+
+Official manual: https://www.jamb.gov.ng/Speeches-Presentation/CAPS_and_IBASS_manuals.pdf
+Current eligibility checker: https://eligibility.jamb.gov.ng/
+The public brochure-by-institution page is JavaScript-driven and its readable extraction returns only "You need to enable JavaScript to run this app"; no selected FUHSI programme result was retrieved.
