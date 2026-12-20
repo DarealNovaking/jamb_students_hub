@@ -62,7 +62,7 @@ test("rejects unsupported O'Level grade keys in a formula", () => {
   assert.throws(() => calculateAggregate(invalid, {
     utmeScore: 300,
     olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
-  }), /unsupported values/);
+  }), /must define A1-C6/);
 });
 
 
