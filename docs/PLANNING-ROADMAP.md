@@ -119,3 +119,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - **Latest code validation:** GitHub Actions Build check #122 passed install, typecheck, tests and production build on the compulsory-English/UTME-validator code checkpoint (`99893d682dff67e4f316462a9d27f5e95154231c`). The subsequent changes in this batch were documentation-only.
 
 - **Latest navigation validation:** GitHub Actions Build check #128 passed install, typecheck, tests and production build on `64d783bcd21dc1c0ad775aab5bc6d87158f561cf`. Browser back/forward and direct section URL handling are included in the validated build.
+
+
+## 2026-12-20 — Cross-tool admission-cycle consistency
+
+- Hardened public rule resolution so Admission Finder, Requirements Checker and Aggregate Calculator all use one latest published, verified programme cycle across the complete rule set. They no longer independently select the latest UTME, O'Level and aggregate rule, which could mix different admission cycles or accidentally reuse an older aggregate formula after a newer cycle is published.
+- If a newer cycle has only some rule types published, missing rule types now remain unavailable instead of silently falling back to older-cycle rules.
+- The admin record loader now uses one latest programme cycle when preparing a record for editing.
+- Removed the prefilled 2026/2027 cycle from the programme editor. The owner must enter the applicable cycle from the current official source rather than accidentally carrying a stale default into a later admission exercise.
+- This is a fail-closed data-integrity change. It does not add records to D1 or publish any programme.
