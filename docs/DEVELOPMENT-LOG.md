@@ -38,7 +38,8 @@
 
 ### Cloudflare account state
 - Verified the D1 schema directly against the connected Cloudflare account.
-- Cloudflare Access currently reports that it is not enabled for this account. Admin routes are therefore intentionally unavailable until Access is enabled, the admin paths are protected and Worker secrets are configured.
+- Cloudflare Zero Trust onboarding has since been completed. The confirmed team domain and sole admin email are recorded in `docs/ADMIN-ACCESS-SETUP.md`.
+- No path-scoped Access applications or Worker secrets have been created because the Worker is not yet deployed; these must be configured against its actual hostname.
 - No Worker deployment has occurred. The public site is not live.
 - No admission or candidate records have been inserted into D1.
 - No paid services or domains have been purchased.
