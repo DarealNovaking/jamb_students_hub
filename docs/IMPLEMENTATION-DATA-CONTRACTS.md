@@ -103,6 +103,8 @@ The aggregate rule is a source-backed publication gate. Its component rows live 
 
 Each component row separately stores `component_key`, `label`, `weight` and `sort_order`. Weights must total exactly 100 (tolerance 0.01). The calculation engine retains full precision internally and rounds only the displayed final result to two decimal places.
 
+Before arithmetic, the engine rejects empty or duplicate component keys, invalid weights, unsupported component types, duplicate or empty O'Level subject keys, unsupported grade keys and non-finite or negative point values. For the supported shared O'Level grade-point scale, the configured maximum must equal the highest configured grade value multiplied by the number of scored subjects. This prevents a denominator that cannot be reached from the published scoring table.
+
 The first supported calculation types are normalized UTME, normalized Post-UTME and O'Level grade-points. If an institution publishes a different scoring method (for example, bonuses, sitting penalties, best-of-two rules, subject-specific scales or another transformation), do not approximate it with these types. Keep the programme's aggregate unavailable until that exact method is implemented and tested.
 
 ## Admission update fields
