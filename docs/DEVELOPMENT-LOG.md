@@ -116,3 +116,9 @@
 
 - Freshly rechecked the FUHSI official undergraduate portal. It now explicitly says it is no longer receiving new 2026/2027 applications; updated the data-governance record to supersede the previous interpretation of the visible registration instructions. The formula remains a latest-cycle reference, not an open application notice.
 - Reviewed the official JAMB CAPS/IBASS manual: it states English Language is selected by default as a required subject for all programme UTME combinations. This independently supports the compulsory-English safeguard, but still does not provide a completed course-specific FUHSI IBASS eligibility result.
+
+## 2026-12-20 — Navigation history and portal status follow-up
+
+- Updated section navigation to preserve the active tool in a non-sensitive `?section=` URL parameter, support direct links/reload to a section, and synchronise the view with browser Back/Forward navigation. Candidate scores, subjects and grades are not placed in the URL.
+- Corrected the FUHSI 2026/2027 application status using the current official portal text: it is no longer receiving new applications. This supersedes the previous note that mistook visible registration instructions for an open application window.
+- The new navigation code is on `development`; its GitHub Actions run #128 is in progress. Do not call this change validated until the run completes.
