@@ -124,3 +124,11 @@ The regression test includes the official FUHSI Biochemistry example values as a
 ## Admin source entry
 
 The programme editor uses one shared official source as a default and supports a separate source title, URL, type and publication date for UTME, O'Level and aggregate rules when needed. Each rule retains its own source reference and issuer. JAMB IBASS sources are attributed to the Joint Admissions and Matriculation Board. The last-checked date applies to all rules saved in that edit. Use rule-specific sources whenever the evidence comes from different official documents.
+
+
+## O'Level aggregate grade-scale integrity
+
+- Every published O'Level grade-points formula must explicitly define A1, B2, B3, C4, C5 and C6.
+- Point values must be finite, nonnegative numbers and must not increase as grades decline (A1 ≥ B2 ≥ B3 ≥ C4 ≥ C5 ≥ C6).
+- The configured maximum must equal the A1 point value multiplied by the number of scored subjects.
+- Both the admin API and calculation engine enforce these constraints. This prevents a malformed formula from rewarding a lower grade more highly or leaving an otherwise valid credit grade without a defined point value.
