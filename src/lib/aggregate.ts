@@ -35,6 +35,51 @@ function validNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
+/** Validate the supported formula subset before any arithmetic is performed. */
+function validateFormula(components: FormulaComponent[]): void {
+  if (!Array.isArray(components) || components.length === 0) {
+    throw new AggregateInputError("This programme has no published aggregate formula.");
+  }
+  const keys = new Set<string>();
+  for (const component of components) {
+    if (!component || typeof component.key !== "string" || !component.key.trim() ||
+        typeof component.label !== "string" || !component.label.trim() ||
+        keys.has(component.key) || !validNumber(component.weight) ||
+        component.weight < 0 || component.weight > 100) {
+      throw new AggregateInputError("The published formula contains an invalid or duplicate component.");
+    }
+    keys.add(component.key);
+    if (component.kind === "utme_normalized" || component.kind === "post_utme_normalized") {
+      if (!validNumber(component.max_score) || component.max_score <= 0) {
+        throw new AggregateInputError("The published scoring scale is incomplete.");
+      }
+      continue;
+    }
+    if (component.kind !== "olevel_grade_points" ||
+        !Array.isArray(component.subject_keys) || component.subject_keys.length === 0 ||
+        component.subject_keys.some(subject => typeof subject !== "string" || !subject.trim()) ||
+        new Set(component.subject_keys).size !== component.subject_keys.length ||
+        !component.grade_points || typeof component.grade_points !== "object" ||
+        !validNumber(component.max_points) || component.max_points <= 0) {
+      throw new AggregateInputError("The O'Level scoring configuration is incomplete.");
+    }
+    const grades = Object.entries(component.grade_points);
+    const allowedGrades = new Set(["A1", "B2", "B3", "C4", "C5", "C6"]);
+    if (grades.length === 0 || grades.some(([grade, points]) =>
+      !allowedGrades.has(grade) || !validNumber(points) || points < 0)) {
+      throw new AggregateInputError("The O'Level grade-point table contains unsupported values.");
+    }
+    const maximumPossible = Math.max(...grades.map(([, points]) => points)) * component.subject_keys.length;
+    if (Math.abs(maximumPossible - component.max_points) > 0.000001) {
+      throw new AggregateInputError("The O'Level maximum points do not match the configured subjects and grade scale.");
+    }
+  }
+  const totalWeight = components.reduce((sum, component) => sum + component.weight, 0);
+  if (Math.abs(totalWeight - 100) > 0.01) {
+    throw new AggregateInputError("The published formula is incomplete or its component weights do not total 100%.");
+  }
+}
+
 /**
  * Calculates only from an institution's already-verified formula components.
  * The caller must enforce the rule's verified/published/current status before
@@ -44,19 +89,14 @@ export function calculateAggregate(
   components: FormulaComponent[],
   input: AggregateInput
 ): AggregateResult {
-  if (!components.length) throw new AggregateInputError("This programme has no published aggregate formula.");
-  const totalWeight = components.reduce((sum, component) => sum + component.weight, 0);
-  if (components.some(component => !validNumber(component.weight) || component.weight < 0 || component.weight > 100) ||
-      Math.abs(totalWeight - 100) > 0.01) {
-    throw new AggregateInputError("The published formula is incomplete or its component weights do not total 100%.");
-  }
+  validateFormula(components);
 
   const breakdown = components.map(component => {
     if (component.kind === "utme_normalized" || component.kind === "post_utme_normalized") {
       const raw = component.kind === "utme_normalized" ? input.utmeScore : input.postUtmeScore;
       const label = component.kind === "utme_normalized" ? "JAMB score" : "Post-UTME score";
       if (!validNumber(raw)) throw new AggregateInputError(`Enter your ${label}.`);
-      if (!validNumber(component.max_score) || component.max_score <= 0 || raw < 0 || raw > component.max_score) {
+      if (raw < 0 || raw > component.max_score) {
         throw new AggregateInputError(`The ${label} is outside the scoring scale published for this programme.`);
       }
       return {
@@ -69,9 +109,6 @@ export function calculateAggregate(
       };
     }
 
-    if (!Array.isArray(component.subject_keys) || !validNumber(component.max_points) || component.max_points <= 0) {
-      throw new AggregateInputError("The O'Level scoring configuration is incomplete.");
-    }
     const grades = input.olevelGrades ?? {};
     let rawScore = 0;
     for (const subject of component.subject_keys) {
