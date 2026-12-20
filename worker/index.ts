@@ -83,11 +83,14 @@ function validFormulaComponent(item: Record<string, unknown>): boolean {
         new Set(subjects).size !== subjects.length ||
         !gradePoints || typeof gradePoints !== "object" || Array.isArray(gradePoints) ||
         typeof value.max_points !== "number" || !Number.isFinite(value.max_points) || value.max_points <= 0) return false;
-    const entries = Object.entries(gradePoints as Record<string, unknown>);
-    const allowedGrades = new Set(["A1", "B2", "B3", "C4", "C5", "C6"]);
-    if (!entries.length || entries.some(([grade, points]) =>
-      !allowedGrades.has(grade) || typeof points !== "number" || !Number.isFinite(points) || points < 0)) return false;
-    const maximumPossible = Math.max(...entries.map(([, points]) => points as number)) * subjects.length;
+    const gradeOrder = ["A1", "B2", "B3", "C4", "C5", "C6"];
+    const points = gradePoints as Record<string, unknown>;
+    if (Object.keys(points).length !== gradeOrder.length ||
+        gradeOrder.some(grade => !Object.prototype.hasOwnProperty.call(points, grade)) ||
+        Object.entries(points).some(([grade, score]) =>
+          !gradeOrder.includes(grade) || typeof score !== "number" || !Number.isFinite(score) || score < 0) ||
+        gradeOrder.some((grade, index) => index > 0 && Number(points[grade]) > Number(points[gradeOrder[index - 1]]))) return false;
+    const maximumPossible = Number(points.A1) * subjects.length;
     return Math.abs(maximumPossible - value.max_points) <= 0.000001;
   }
   return false;
