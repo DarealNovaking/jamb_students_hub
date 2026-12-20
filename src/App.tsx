@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { searchAdmissionOptions, type FinderResponse } from "./lib/admissions";
 import type { ProgrammeOption } from "./lib/requirements";
+import { normalizeUtmeSubject } from "./lib/utme-subjects";
 import RequirementsChecker from "./components/RequirementsChecker";
 import AggregateCalculator from "./components/AggregateCalculator";
 import AdmissionUpdates from "./components/AdmissionUpdates";
@@ -18,7 +19,7 @@ const sections: { id: Section; number: string; title: string; description: strin
 export default function App() {
   const [active, setActive] = useState<Section>(() => window.location.pathname === "/admin" ? "admin" : "home");
   const [score, setScore] = useState("");
-  const [subjects, setSubjects] = useState<string[]>([]);
+  const [subjects, setSubjects] = useState<string[]>(["Use of English"]);
   const [olevelGrades, setOlevelGrades] = useState<Record<string,string>>({});
   const [postUtmeScore, setPostUtmeScore] = useState("");
   const [selectedProgramme, setSelectedProgramme] = useState<ProgrammeOption | null>(null);
@@ -50,9 +51,11 @@ export default function App() {
   };
 
   const toggleSubject = (subject: string) => {
-    setSubjects(current => current.includes(subject)
-      ? current.filter(item => item !== subject)
-      : current.length < 4 ? [...current, subject] : current);
+    setSubjects(current => normalizeUtmeSubject(subject) === "englishlanguage"
+      ? current.includes("Use of English") ? current : ["Use of English", ...current].slice(0, 4)
+      : current.includes(subject)
+        ? current.filter(item => normalizeUtmeSubject(item) !== "englishlanguage" && item !== subject)
+        : current.length < 4 ? [...current, subject] : current);
   };
 
   return <div className="site-shell">
@@ -102,8 +105,8 @@ export default function App() {
             <p className="panel-lead">Find institutions and courses that match your UTME score and subject combination. You can search with or without a preferred course.</p>
             <label>Preferred course <span className="muted">Optional</span><input value={course} onChange={e => setCourse(e.target.value)} placeholder="e.g. Biochemistry" maxLength={100} /></label>
             <label>JAMB score<input inputMode="numeric" type="number" min="0" max="400" value={score} onChange={e => setScore(e.target.value)} placeholder="e.g. 245" /></label>
-            <label>UTME subjects <span className="muted">Choose exactly four ({subjects.length}/4)</span></label>
-            <div className="subject-grid">{["Use of English","Agriculture","Arabic","Art","Biology","Chemistry","Christian Religious Studies","Commerce","Economics","French","Geography","Government","Hausa Language","History","Home Economics","Igbo Language","Islamic Religious Studies","Literature in English","Mathematics","Music","Physics","Principles of Accounts","Yoruba Language"].map(s => <button type="button" key={s} className={subjects.includes(s) ? "subject selected" : "subject"} onClick={() => toggleSubject(s)}>{subjects.includes(s) ? "✓ " : "+ "}{s}</button>)}</div>
+            <label>UTME subjects <span className="muted">Choose four, including compulsory Use of English ({subjects.length}/4)</span></label>
+            <div className="subject-grid">{["Use of English","Agriculture","Arabic","Art","Biology","Chemistry","Christian Religious Studies","Commerce","Economics","French","Geography","Government","Hausa Language","History","Home Economics","Igbo Language","Islamic Religious Studies","Literature in English","Mathematics","Music","Physics","Principles of Accounts","Yoruba Language"].map(s => <button type="button" key={s} className={subjects.includes(s) ? "subject selected" : "subject"} onClick={() => toggleSubject(s)}>{subjects.includes(s) ? "✓ " : "+ "}{s}{normalizeUtmeSubject(s) === "englishlanguage" ? " · compulsory" : ""}</button>)}</div>
             <button className="primary-btn" onClick={() => void runFinder()} disabled={!score || Number(score) < 0 || Number(score) > 400 || subjects.length !== 4 || searching}>{searching ? "Searching verified records…" : "Find matching options"} <span>→</span></button>
             <p className="muted small">Your score and subjects are used only for this search. They are not saved to your account or database.</p>
             {finderError && <p className="error-message" role="alert">{finderError}</p>}
