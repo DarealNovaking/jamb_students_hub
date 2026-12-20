@@ -108,3 +108,6 @@
 - Added unit tests for the canonical English aliases and compulsory-English detection.
 - This commit batch still requires a fresh full CI result. The earlier Actions run #102 predates these changes and is not evidence that this batch passed.
 - Updated the operations plan with the current free Workers/D1 limits and the requirement to degrade rather than upgrade if quotas are reached.
+
+- Extracted the full UTME admission-rule validator into the shared `src/lib/utme-subjects.ts` module and wired both admin create and edit endpoints to that single tested validator, avoiding drift between the two write paths.
+- Expanded the UTME unit tests to cover valid compulsory-English rules, missing English, duplicate English aliases, impossible alternative-group counts and valid alternative groups. All six UTME helper tests passed in an isolated Node 22 test run. This is not a substitute for the full project typecheck/build; a fresh GitHub Actions result is still pending.
