@@ -132,3 +132,8 @@ The programme editor uses one shared official source as a default and supports a
 - Point values must be finite, nonnegative numbers and must not increase as grades decline (A1 ≥ B2 ≥ B3 ≥ C4 ≥ C5 ≥ C6).
 - The configured maximum must equal the A1 point value multiplied by the number of scored subjects.
 - Both the admin API and calculation engine enforce these constraints. This prevents a malformed formula from rewarding a lower grade more highly or leaving an otherwise valid credit grade without a defined point value.
+
+
+## Admin mutation and audit atomicity
+
+Admission notice create, edit and archive operations, and programme archive operations, write their audit record in the same D1 batch as the underlying change. The notice/programme mutation and its audit entry therefore succeed or roll back together. Updates and archives only insert an audit row when the target record exists.
