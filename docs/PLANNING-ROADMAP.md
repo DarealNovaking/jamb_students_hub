@@ -115,3 +115,5 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Added unit tests for English/Use of English alias handling and compulsory-subject detection. A fresh CI run has not yet been confirmed for these latest code commits; do not treat the earlier #102 run as validating them.
 - Reviewed current Cloudflare free limits: Workers Free allows 100,000 requests/day and 10 ms CPU/request; D1 Free allows 5 million rows read/day and 100,000 rows written/day, with a 500 MB per-database cap. Quota exhaustion can make queries fail until reset, so the design must degrade safely rather than upgrade.
 - No deployment or paid configuration was made.
+
+- **Latest code validation:** GitHub Actions Build check #122 passed install, typecheck, tests and production build on the compulsory-English/UTME-validator code checkpoint (`99893d682dff67e4f316462a9d27f5e95154231c`). The subsequent changes in this batch were documentation-only.
