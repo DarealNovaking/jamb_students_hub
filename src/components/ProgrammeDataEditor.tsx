@@ -165,7 +165,7 @@ export default function ProgrammeDataEditor() {
         <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
         <label>Alternative subject groups <span className="muted">Optional — one group per line</span><textarea rows={3} value={form.alternativeGroups} onChange={e => change("alternativeGroups",e.target.value)} placeholder={"1 | Government, History, Economics\n2 | Biology, Chemistry, Physics"} /></label>
-        <p className="muted">Format: minimum number to choose, then a vertical bar, then the accepted subjects. Use a separate line for each independent group.</p>
+        <p className="muted">Use of English is compulsory in every UTME combination. Include English Language in the required subjects. Format: minimum number to choose, then a vertical bar, then the accepted subjects. Use a separate line for each independent group.</p>
       </div>
     </div>
     <div className="data-rule-section">
