@@ -37,3 +37,30 @@ test("supports a post-UTME component without requiring an O'Level input", () => 
   ], { utmeScore: 300, postUtmeScore: 80 });
   assert.equal(result.displayTotal, "76.50");
 });
+
+test("rejects duplicate formula component keys", () => {
+  assert.throws(() => calculateAggregate([
+    ...fuhsiFormula,
+    { ...fuhsiFormula[0], label: "Duplicate UTME" }
+  ], { utmeScore: 300 }), /invalid or duplicate component/);
+});
+
+test("rejects an O'Level maximum that cannot be reached from its grade scale", () => {
+  const invalid = fuhsiFormula.map(component => component.key === "olevel"
+    ? { ...component, max_points: 50 }
+    : component);
+  assert.throws(() => calculateAggregate(invalid, {
+    utmeScore: 300,
+    olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
+  }), /maximum points do not match/);
+});
+
+test("rejects unsupported O'Level grade keys in a formula", () => {
+  const invalid = fuhsiFormula.map(component => component.key === "olevel"
+    ? { ...component, grade_points: { ...component.grade_points, D7: 2 } }
+    : component);
+  assert.throws(() => calculateAggregate(invalid, {
+    utmeScore: 300,
+    olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
+  }), /unsupported values/);
+});
