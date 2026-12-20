@@ -128,3 +128,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The admin record loader now uses one latest programme cycle when preparing a record for editing.
 - Removed the prefilled 2026/2027 cycle from the programme editor. The owner must enter the applicable cycle from the current official source rather than accidentally carrying a stale default into a later admission exercise.
 - This is a fail-closed data-integrity change. It does not add records to D1 or publish any programme.
+
+
+## 2026-12-20 — Admin input and public-notice safeguards
+
+- Admin API now validates ISO calendar dates and consecutive YYYY/YYYY admission-cycle labels before saving programme sources or admission notices.
+- Removed the prefilled 2026/2027 cycle from the Admission Updates editor as well as the programme editor; the owner must enter the cycle shown by the official notice.
+- Public Admission Updates now automatically suppress notices whose explicit deadline has passed, even if an editor has not yet changed their status. Notices without a deadline remain governed by their manually maintained current/updated status.
+- Requirements Checker now shows an explicit Not verified state for missing UTME or O'Level rules instead of silently omitting that part of the check. Its API returns only those two rule types; aggregate formulas remain in the separate calculator.
+- Added date/cycle validation tests. These changes do not populate or publish D1 records.
