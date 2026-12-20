@@ -117,3 +117,5 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - No deployment or paid configuration was made.
 
 - **Latest code validation:** GitHub Actions Build check #122 passed install, typecheck, tests and production build on the compulsory-English/UTME-validator code checkpoint (`99893d682dff67e4f316462a9d27f5e95154231c`). The subsequent changes in this batch were documentation-only.
+
+- **Latest navigation validation:** GitHub Actions Build check #128 passed install, typecheck, tests and production build on `64d783bcd21dc1c0ad775aab5bc6d87158f561cf`. Browser back/forward and direct section URL handling are included in the validated build.
