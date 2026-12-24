@@ -75,3 +75,13 @@ The only non-technical gates that cannot be responsibly invented or delegated ar
 3. Complete the Cloudflare Access sign-in/configuration step if Cloudflare presents an interactive identity or policy confirmation that only the account owner can perform.
 
 Everything else above is engineering, verification, testing or release preparation. No candidate-facing launch should happen until the relevant gates pass.
+
+
+## Batch 1 review checkpoint — 2026-12-24
+
+- Static review completed for the four candidate-facing sections, shared session/navigation state, WhatsApp gate, admin dashboard/editor and Worker API route structure.
+- Added accessible pressed-state announcements to Finder and Requirements Checker subject selectors.
+- Tightened O'Level grade-grid sizing for narrow 320px-class screens.
+- Latest code checkpoint: 88020459558c7936a19ed6d8b8dccacc7efcb0a8.
+- CI run #203 was queued when this checkpoint was written; confirm its final result before treating these changes as validated.
+- Live browser/device and real-record acceptance remain pending because there is no deployed Worker and the D1 catalogue is intentionally empty. Do not mark those items complete based on static review.
