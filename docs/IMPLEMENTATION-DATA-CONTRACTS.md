@@ -151,3 +151,8 @@ Migration `0002_case_insensitive_catalogue_uniqueness.sql` adds database-level u
 - All rule types for a programme still resolve to one shared cycle. Never combine a newer UTME rule with older O'Level or aggregate rules. If a newer cycle has only some published rule types, missing types remain unavailable rather than silently falling back individually.
 - The expected cycle is derived from the UTME year: December registration maps to the following year's academic session. Revisit this mapping if JAMB changes its annual registration schedule.
 - The owner will manually update the catalogue through the admin dashboard when new official requirements/formulas are released. Add the new cycle's official sources and rules, verify them, then publish; the new cycle supersedes the provisional fallback automatically. Do not delete the historical record.
+
+
+### Additional institution eligibility conditions
+
+The UTME rule may include an optional `other_conditions` array of plain-language conditions such as first-choice institution or CAPS upload. These conditions are displayed by the Requirements Checker and preserved by the admin editor. They are informational eligibility requirements; they are not automatically tested against candidate data unless the UI explicitly collects the required input.
