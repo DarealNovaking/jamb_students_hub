@@ -143,8 +143,9 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
           {rule.rule_type === "utme" && <>
             {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
-            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}{Array.isArray(data.other_conditions) && data.other_conditions.length > 0 && <p>Other eligibility conditions: <b>{(data.other_conditions as string[]).join("; ")}</b></p>}
+            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>
           </>}
+          {rule.rule_type === "utme" && Array.isArray(data.other_conditions) && data.other_conditions.length > 0 && <p>Other eligibility conditions: <b>{(data.other_conditions as string[]).join("; ")}</b></p>}
           {rule.rule_type === "olevel" && <>
             {Array.isArray(data.required_credits) && <p>Required credits: <b>{(data.required_credits as string[]).join(", ")}</b></p>}
             {typeof data.max_sittings === "number" && <p>Maximum sittings: <b>{data.max_sittings}</b></p>}
