@@ -12,7 +12,7 @@ This checklist is the single release gate for JAMB Match Hub. It is intentionall
 - [x] D1 migration ledger reconciled: migrations 0001 and 0002 are recorded.
 - [x] D1 catalogue confirmed empty (0 institutions, 0 programmes, 0 rules, 0 updates, 0 audit rows); no unverified data has been exposed.
 - [x] Zero-spend constraint preserved; no paid plan, domain, subscription or paid automation used.
-- [ ] CI rerun after the latest documentation-only commits and verify the final head.
+- [x] CI rerun after the documentation batch: GitHub Actions run #198 passed install, typecheck, tests and production build on commit 50e22d34c1c1404c1e7f1715898aec2efb184924.
 
 ## 1. Data and source verification — blocking
 
