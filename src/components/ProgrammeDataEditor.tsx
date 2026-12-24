@@ -11,7 +11,7 @@ function ruleSourceOverride(title: string, url: string, publicationDate: string,
 const initial = () => ({
   institutionName: "", institutionType: "University", state: "", website: "",
   programmeName: "", aliases: "", faculty: "", department: "", campusVariant: "", currentlyOffered: true,
-  sourceTitle: "", sourceUrl: "", sourceType: "official_admission_notice", cycle: "", publicationDate: "", checkedAt: today(),
+  sourceTitle: "", sourceUrl: "", sourceType: "official_admission_notice", sourceNotes: "", cycle: "", publicationDate: "", checkedAt: today(),
   utmeSourceTitle: "", utmeSourceUrl: "", utmeSourceType: "jamb_ibass", utmeSourcePublicationDate: "",
   olevelSourceTitle: "", olevelSourceUrl: "", olevelSourceType: "jamb_ibass", olevelSourcePublicationDate: "",
   aggregateSourceTitle: "", aggregateSourceUrl: "", aggregateSourceType: "official_admission_notice", aggregateSourcePublicationDate: "",
@@ -68,6 +68,7 @@ export default function ProgrammeDataEditor() {
         sourceTitle: String(source.title ?? ""),
         sourceUrl: String(source.url ?? ""),
         sourceType: String(source.source_type ?? "official_admission_notice"),
+        sourceNotes: String(source.notes ?? ""),
         utmeSourceTitle: utmeSource.title, utmeSourceUrl: utmeSource.url, utmeSourceType: utmeSource.sourceType, utmeSourcePublicationDate: utmeSource.publicationDate,
         olevelSourceTitle: olevelSource.title, olevelSourceUrl: olevelSource.url, olevelSourceType: olevelSource.sourceType, olevelSourcePublicationDate: olevelSource.publicationDate,
         aggregateSourceTitle: aggregateSource.title, aggregateSourceUrl: aggregateSource.url, aggregateSourceType: aggregateSource.sourceType, aggregateSourcePublicationDate: aggregateSource.publicationDate,
@@ -146,7 +147,7 @@ export default function ProgrammeDataEditor() {
         body: JSON.stringify({
           institution: { name: form.institutionName, institution_type: form.institutionType, state: form.state, official_website: form.website || null },
           programme: { name: form.programmeName, aliases: split(form.aliases), faculty: form.faculty, department: form.department, campus_variant: form.campusVariant || null, is_currently_offered: form.currentlyOffered, entry_mode: "UTME" },
-          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: form.sourceType },
+          source: { title: form.sourceTitle, url: form.sourceUrl, applicable_cycle: form.cycle, checked_at: form.checkedAt, publication_date: form.publicationDate || null, source_type: form.sourceType, notes: form.sourceNotes },
           rules, publish: form.publish
         })
       });
@@ -184,6 +185,7 @@ export default function ProgrammeDataEditor() {
       <label>Official source title<input required value={form.sourceTitle} onChange={e => change("sourceTitle",e.target.value)} /></label>
       <label>Official source URL<input required type="url" value={form.sourceUrl} onChange={e => change("sourceUrl",e.target.value)} placeholder="https://" /></label>
       <label>Source type<select value={form.sourceType} onChange={e => change("sourceType",e.target.value)}>{sourceTypes.map(type => <option key={type} value={type}>{type.replaceAll("_"," ")}</option>)}</select></label>
+      <label className="full-width">Source notes / caveats <span className="muted">Optional — record contradictions, scope limits or interpretation details</span><textarea rows={3} value={form.sourceNotes} onChange={e => change("sourceNotes",e.target.value)} placeholder="Example: The source contains conflicting sitting-policy wording; keep unpublished until reconciled." /></label>
     </div>
     <div className="admin-fields-two">
       <label>Applicable cycle<input required value={form.cycle} onChange={e => change("cycle",e.target.value)} /></label>
