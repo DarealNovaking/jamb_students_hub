@@ -196,3 +196,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - This resolves the database migration prerequisite before starter-data import. It does not publish any candidate-facing records or deploy the Worker.
 - Added a consolidated release checklist documenting the remaining verification, data, security, deployment and live-acceptance gates. The FUHSI Biochemistry pilot remains blocked from publication pending the actual IBASS course-specific cross-check and owner review of the source evidence; its old 2026/27 application window is closed, so its formula must not be presented as a current live-cycle formula.
 - The Worker remains undeployed. Cloudflare Access applications and secrets remain correctly deferred until the real Worker hostname exists. No workers.dev deployment, Access policy, secret, merge to main, paid service or domain purchase was made in this batch.
+
+
+## 2026-12-24 — Batch 1 engineering review progress
+
+- Completed static review of the four candidate-facing sections, shared candidate state, navigation, WhatsApp gate, admin dashboard/editor and Worker API route structure.
+- Improved accessible selected-state announcements for UTME subject buttons and narrowed the O'Level grade grid for small screens.
+- Added explicit empty-search feedback to Aggregate Calculator.
+- Latest code fix: a6f22780797c127bfdbc28fc28aa6965901395a3; its GitHub Actions run #206 was queued when this roadmap note was written.
+- The Batch 1 engineering/code-hardening work is nearing completion. Live browser/device acceptance, real catalogue workflows and Access authentication must be performed after deployment in the dedicated live acceptance batch; these are not being falsely marked passed while the Worker and verified catalogue are absent.
