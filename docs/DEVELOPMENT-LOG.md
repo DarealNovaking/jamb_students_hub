@@ -323,6 +323,14 @@ The assistant handles engineering, automated tests, technical review, source res
 - Confirmed the updates gate is limited to Admission Updates; the three core tools remain ungated. The interface explicitly states that joining is honour-system confirmation because WhatsApp does not provide reliable membership verification to this site.
 - Found two small usability/accessibility improvements during the review and applied them on development: UTME subject-choice buttons now expose their selected state through aria-pressed in both Finder and Requirements Checker; the O'Level two-sitting grade grid now uses narrower columns below 390px to avoid a small-screen horizontal overflow at 320px.
 - Code commits for those fixes: 0fea953d235a858baac2f8095530160688664d2a, 59a147a7b373f8149fa3e3f66517b74372c65758, 88020459558c7936a19ed6d8b8dccacc7efcb0a8.
-- GitHub Actions run #203 for 88020459558c7936a19ed6d8b8dccacc7efcb0a8 was queued at the time of this log entry. Do not treat the changes as CI-validated until the run completes successfully.
+- GitHub Actions run #203 for 88020459558c7936a19ed6d8b8dccacc7efcb0a8 subsequently completed successfully; install, typecheck, tests and production build all passed.
 - Static code review is not a substitute for browser/device acceptance. The Worker is not deployed and D1 contains no catalogue records, so end-to-end live data flows, admin Access sign-in, and real 320px/Android visual checks cannot yet be honestly certified in Batch 1. These remain explicit release acceptance gates; do not deploy or fabricate records merely to force a green checklist.
 - Next action: confirm Actions run #203; if successful, complete the remaining code-level review and test coverage. Keep live end-to-end acceptance for the proper deployed acceptance stage once verified starter records and Cloudflare Access are ready.
+
+
+## 2026-12-24 — Aggregate search empty-state fix
+
+- Continued the Batch 1 review and found that Aggregate Calculator did not show feedback when a programme search returned zero records. Added an explicit empty-state message with a suggestion to try another course or institution.
+- Code commit: a6f22780797c127bfdbc28fc28aa6965901395a3.
+- GitHub Actions run #206 was queued at the time of this entry; verify the run before treating this final code fix as validated.
+- The remaining live/browser acceptance items are intentionally not claimed complete: no Worker is deployed and the D1 catalogue is empty. The live acceptance batch will test actual public/admin journeys after the verified data and Access gates are satisfied.
