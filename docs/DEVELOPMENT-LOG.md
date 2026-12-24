@@ -598,3 +598,10 @@ undefined
 - Added `tests/fuoye-draft-migration.test.mjs` for the three records, source/cycle linkage, cut-offs, subject combinations, unpublished status and explicit absence of unsupported rules.
 - Updated `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with the official portal findings and exclusions.
 - Migration 0006 is draft-only and has not been applied to remote D1. No candidate-facing publication, Worker deployment, spend or merge to `main`.
+
+
+### FUOYE CI follow-up
+
+- Build check runs #337–#340 were triggered by the FUOYE migration, its test and follow-on documentation commits. Runs #337–#339 failed immediately; run #340 briefly queued and then also completed as failure.
+- The latest inspected job for run #340 again reported no steps and no downloadable logs. This continues the same pre-step execution/runner-stage failure pattern; no code-level failure or root cause can be established from the available evidence.
+- The FUNAAB and FUOYE migrations/tests therefore remain unvalidated by CI on their own commits. Do not apply either migration to remote D1 or publish any of their rows.
