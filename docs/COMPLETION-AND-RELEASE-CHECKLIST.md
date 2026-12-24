@@ -116,10 +116,10 @@ undefined
 
 ## Provisional starter-data checkpoint — 24 December 2026
 
-- [x] Prepare a source-backed, previous-cycle provisional starter migration for FUSTECH Biotechnology and Nursing Science.
+- [x] Prepare a source-backed, previous-cycle provisional starter migration for ten FUSTECH programmes with exact supported UTME and O'Level requirements.
 - [x] Keep all draft institution/programme/rule rows unpublished in the migration.
-- [x] Add the published 70/30 formula and FUSTECH grade-point mapping regression test.
+- [x] Add the published 70/30 formula and FUSTECH grade-point mapping regression test using exact production subject keys.
 - [x] Display provisional previous-cycle status in Admission Finder, Requirements Checker and Aggregate Calculator.
-- [ ] Owner review the FUSTECH source interpretation and draft records before publishing.
+- [ ] Owner review the ten FUSTECH draft records and documented sitting-policy wording conflict before publishing.
 - [ ] Apply the draft seed migration to remote D1 only after the database/data checkpoint is ready; keep records unpublished until owner approval.
 - [ ] Confirm the latest documentation CI run and continue with the next verified institution prospects.
