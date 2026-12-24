@@ -212,3 +212,13 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Batch 1 code review and hardening is complete on a6f22780797c127bfdbc28fc28aa6965901395a3; GitHub Actions run #206 passed all required CI steps.
 - Live browser/device acceptance and real-data/admin Access journeys are reserved for Batch 5, once verified catalogue data and deployment are ready. This avoids pretending that an undeployed Worker or empty database has passed live acceptance.
 - Proceed to Batch 2: current official source and course-specific IBASS verification, then owner evidence approval before any starter catalogue publication.
+
+
+## 2026-12-24 — Batch 2 official-source research checkpoint
+
+- Confirmed JAMB's 2027 UTME notice is for the 2027/2028 admission session. The official notice lists UTME registration from 7 December 2026 to 17 January 2027, with e-PIN vending from 3 December 2026 to 15 January 2027.
+- Rechecked the official JAMB IBASS Eligibility Checker and brochure-by-institution interface. Both require interactive programme selection; static page extraction does not prove a course-specific eligibility result or provide a reliable bulk export.
+- JAMB's 16 November 2026 Bulletin reported that 50% of universities had not updated their IBASS records at that point, with an extended deadline of 27 November 2026. No post-deadline official completion figure was located; programme-level checks remain mandatory.
+- Added `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with official sources, per-institution evidence, conflicts and activation decisions.
+- No 2027/2028 institution/programme aggregate formula has yet passed the full source gate. 2026/2027 examples (FUHSI, FUMMSA, FUSTECH, UNILORIN, KWASU, UNILAG, FUTA, FUOYE, UNN and LASU) are historical evidence only and are not being loaded as current candidate rules.
+- Batch 2 remains in progress. Next: check for new 2027/2028 institutional notices as they appear, perform actual course-specific IBASS checks for any proposed pilot, and prepare the smallest complete source-backed catalogue. Owner review is required before D1 publication.
