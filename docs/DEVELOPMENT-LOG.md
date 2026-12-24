@@ -546,3 +546,13 @@ undefined
 - Reviewed JAMB's official 2026 Training Manual. Its general 100-level degree baseline is five O'Level credits in English and other relevant subjects within no more than two sittings; Mathematics is mandatory for Science/Technology and Social Science programmes.
 - Recorded this only as a possible general-guidance baseline for the Requirements Checker, not as a substitute for course-level IBASS or institution-specific requirements. It cannot supply missing programme subjects, override stricter sitting/grade conditions, or be presented as a 2027/2028 institution rule.
 - Research register updated with the source and restrictions. No application code or catalogue records changed.
+
+
+## 2026-12-24 — UNILORIN and KWASU formula-completeness review
+
+- Rechecked the official UNILORIN 2026/2027 pre-admission notice. It confirms UTME/A'Level 50%, Post-UTME 30%, and five relevant O'Level grades 20%, but does not publish the O'Level grade conversion or scoring transformation. The 2025/2026 official notice repeats the same weights but still does not supply the missing mechanics.
+- Decision: no complete UNILORIN aggregate calculator. Do not silently show a score out of 80 as a final aggregate; any partial-component estimator would require an explicit product decision and a clear “not the final aggregate” warning.
+- Rechecked the official KWASU 2026/2027 Registrar's notice and undergraduate information page. They confirm UTME/DE 70%, five relevant O'Level grades 30%, five credits at up to two sittings (MBBS one sitting), but neither provides the grade conversion/transformation needed to calculate the O'Level component.
+- Decision: no complete KWASU aggregate calculator until official grade mapping and programme-specific scored subjects are verified. Both institutions remain previous-cycle research leads; no rule rows or catalogue migration created.
+- Reconfirmed UNIJOS's 2026/2027 notice versus its “UTME 2025/2026 admission” cut-off table heading discrepancy. It remains excluded pending official clarification.
+- Research register updated with source links, evidence gaps and explicit non-publication decisions. No application code or database changes.
