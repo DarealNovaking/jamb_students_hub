@@ -434,3 +434,6 @@ undefined
 - Documentation CI runs #268 and #269 also passed. Run #270 for the latest implementation-data contract documentation was still in progress at this checkpoint.
 - Draft migration `0003_fustech_provisional_drafts.sql` remains committed but unapplied to remote D1. It creates two unpublished 2026/2027 draft programme records only; no candidate-facing records are live. Owner review and explicit publication are still required.
 - Branch remains `development`; `main` untouched. No Worker deployment, Access app/secrets, paid service, custom domain or spend occurred.
+
+
+- Additional prospect check: TASUED's 2026/2027 official screening notice publishes a 160 UTME minimum, first-choice condition, O'Level sitting requirements and point-grading approach, but does not provide complete aggregate weights/grade conversion. Result-slip examples are not sufficient to reverse-engineer the formula. Added TASUED as a requirements research lead only; no automated aggregate record prepared.
