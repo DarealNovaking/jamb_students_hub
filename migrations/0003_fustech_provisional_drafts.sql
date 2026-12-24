@@ -14,7 +14,7 @@ VALUES
   ('fustech-2026-27-portal', '2026/2027 FUSTECH Programme Requirements',
    'https://admissions.fustech.edu.ng/', 'Federal University of Science and Technology, Epe',
    '2026/2027', NULL, '2026-12-24', 'official_admissions_portal',
-   'Official portal page labels the 2026/2027 session and lists programme-specific UTME and O''Level requirements. Provisional previous-cycle guidance only.'),
+   'Official portal page labels the 2026/2027 session and lists programme-specific UTME and O''Level requirements. Provisional previous-cycle guidance only. The university's main site later posted the 2026/2027 merit list on 28 November 2026; do not describe this cycle's screening as open.'),
   ('fustech-2026-27-guidelines', '2026/2027 FUSTECH Admission Screening Guidelines',
    'https://admissions.fustech.edu.ng/applicant/guidelines', 'Federal University of Science and Technology, Epe',
    '2026/2027', NULL, '2026-12-24', 'official_admission_notice',
