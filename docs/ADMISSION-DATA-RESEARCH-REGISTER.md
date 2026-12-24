@@ -239,3 +239,13 @@ The owner's 24 December IBASS screenshot showed a blank Biochemistry details pan
 - FUSTECH's previous conflicting sitting wording is superseded for this research by the currently accessible official portal/guideline, which states one sitting and no combination. Recheck at data-entry time and retain the exact source URLs.
 
 **Batch 2 decision:** FUSTECH is the first strong previous-cycle provisional catalogue candidate. FUHSI Biochemistry is a second potential candidate pending precise course-row reconciliation. Batch 2 remains open until the initial programme records are fully structured, tested and owner-reviewed; Batch 3 population/integration must not begin with incomplete formulas or ambiguous requirements.
+
+
+### Draft seed preparation — FUSTECH Biotechnology and Nursing Science
+
+A draft-only seed migration has been prepared at `migrations/0003_fustech_provisional_drafts.sql` for two FUSTECH 2026/2027 programme records:
+
+- Biotechnology: UTME English + Biology + Chemistry + one of Physics/Mathematics; five exact O'Level credits English, Mathematics, Biology, Chemistry and Physics.
+- Nursing Science: UTME English, Physics, Chemistry and Biology; five exact O'Level credits English, Mathematics, Physics, Chemistry and Biology.
+
+Both drafts carry the 185 minimum UTME score, first-choice/CAPS conditions, one sitting/no combination policy and the 70/30 formula with A1=6 through C6=1 across the five programme subjects. The migration sets institution/programme/rule `is_published=0`; these rows remain invisible to candidates until the owner reviews and publishes them. The migration has been committed to `development` but has **not** been applied to remote D1. This is preparation for Batch 3, not a claim of live catalogue population.
