@@ -119,3 +119,19 @@ Source: https://jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62
 As at 24 December 2026, the stated public- and private-university deadlines have passed. JAMB's homepage still shows a broad “2026/2027 admissions open” banner alongside 2027/2028 UTME registration, but that banner alone does not override the more specific policy-meeting deadlines or establish that a particular institution has an open application window. Individual institutional extensions or special admission notices must be checked directly before any live deadline claim.
 
 **Data decision:** Do not use a generic homepage banner to mark a programme's application window open. The 2026/2027 formula and cut-off research remains historical/cycle-specific; it must not power the 2027/2028 candidate tools. For degree programmes, prioritise new 2027/2028 rules as institutions publish them.
+
+
+## 10. Further JAMB 2027/2028 source check — 24 December 2026
+
+The official JAMB 2027 UTME application notice explicitly states that the exercise is for the 2027/2028 academic session and includes a reference to the 2027 Integrated Brochure & Syllabus System (IBASS) QR code. JAMB's current homepage also displays the 2027 UTME registration window and a planned March 2027 examination window.
+
+Sources:
+- Official 2027 UTME application notice: https://www.jamb.gov.ng/uploads/news/4e9e0d7e-3c1c-48ad-8c50-36264d9670b0.pdf
+- Official JAMB homepage: https://www.jamb.gov.ng/
+- Official IBASS brochure-by-institution listing: https://ibass.jamb.gov.ng/brochure-by-institution
+
+The current IBASS listing exposes institution names and “View Courses” actions. This does not itself verify any selected course's UTME combination, O'Level requirements or entry conditions. No additional course-level IBASS result was captured during this check.
+
+A fresh search did not establish a complete official 2027/2028 university notice with both programme-specific requirements and a reproducible aggregate formula. Secondary admission guides, generic institutional pages and old-cycle documents remain discovery aids only; they are not sufficient publication evidence.
+
+**Decision unchanged:** no 2027/2028 institution/programme record or aggregate formula is approved for publication. D1 remains empty until the course-level IBASS check, current institutional notice, formula mechanics and owner approval are all complete.
