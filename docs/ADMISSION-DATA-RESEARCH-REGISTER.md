@@ -249,3 +249,15 @@ A draft-only seed migration has been prepared at `migrations/0003_fustech_provis
 - Nursing Science: UTME English, Physics, Chemistry and Biology; five exact O'Level credits English, Mathematics, Physics, Chemistry and Biology.
 
 Both drafts carry the 185 minimum UTME score, first-choice/CAPS conditions, one sitting/no combination policy and the 70/30 formula with A1=6 through C6=1 across the five programme subjects. The migration sets institution/programme/rule `is_published=0`; these rows remain invisible to candidates until the owner reviews and publishes them. The migration has been committed to `development` but has **not** been applied to remote D1. This is preparation for Batch 3, not a claim of live catalogue population.
+
+
+### Tai Solarin Federal University of Education (TASUED) — previous-cycle lead, aggregate incomplete
+
+Official 2026/2027 screening notice: https://tasued.edu.ng/post-utme-de-admission-screening-exercise-for-the-2026-2027-academic-session/
+Official undergraduate requirements: https://tasued.edu.ng/undergraduate-admission/
+
+The 2026/2027 notice states a 160 minimum UTME score, first-choice requirement, five relevant O'Level credits at no more than two sittings, English and Mathematics as compulsory for all programmes, and a point-grading system using UTME score plus the five best relevant O'Level subjects. It refers candidates to the 2026 JAMB brochure for programme subject requirements.
+
+The official notice does **not** specify the exact UTME/O'Level weights, the full grade-to-point mapping, or the scoring transformation. Individual result slips surfaced by search show computed values, but isolated result examples are not accepted as a complete authoritative formula specification.
+
+**Decision:** useful previous-cycle requirements lead; not eligible for an automated Aggregate Calculator record until TASUED publishes the complete formula mechanics. Do not reverse-engineer weights from sample result slips.
