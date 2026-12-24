@@ -467,3 +467,28 @@ The Help Desk 50:50 formula remains an approximately nine-year-old article. It d
 ### Automated integrity test
 
 Added `tests/funaab-draft-migration.test.mjs` to check the ten programme/rule counts, source/cycle linkage, unpublished status, expected subject combinations, compulsory English condition, and deliberate absence of unsupported O'Level/aggregate rules. CI must pass on the final documentation/code branch head before treating the migration as validated.
+
+
+## 15. FUOYE 2026/2027 UTME-only draft scope — 24 December 2026
+
+Official 2026/2027 screening portal: https://www.putme.fuoye.edu.ng/utme/index.php
+
+The official portal explicitly states that the 2026/2027 UTME application portal is closed. It lists programme-level UTME core subjects, option pools, O'Level core/option pools and programme cut-off marks. Its table is not uniformly structured: many programmes have a large option pool without a stated number of options required, and the O'Level table similarly does not define the number of credits to be selected from the optional pool. The portal's introductory note says English Language and Mathematics are compulsory O'Level requirements for all programmes; that statement alone does not resolve each programme's complete credit-count logic.
+
+### Three fully explicit UTME-only drafts prepared
+
+Migration `0006_fuoye_utme_drafts.sql` includes only the three programme rows whose UTME table explicitly lists three core subjects and no option group:
+
+- Geophysics — Physics, Chemistry and Mathematics; 2026/2027 cut-off 150.
+- Mathematics — Mathematics, Physics and Chemistry; 2026/2027 cut-off 150.
+- Physics — Physics, Mathematics and Chemistry; 2026/2027 cut-off 150.
+
+Use of English is recorded as compulsory. These are 2026/2027 previous-cycle provisional records only; the official portal currently says the UTME portal is closed. All programme and rule records remain unpublished.
+
+### Explicit exclusions
+
+No O'Level rules were added because the portal's option pools do not establish a reliable count/selection rule for the current checker. No aggregate rule was added because the official portal does not provide a complete scoring formula or grade/sitting conversion. Other programmes with ambiguous or broad UTME option pools were intentionally excluded rather than guessed.
+
+**Decision:** retain only the three fully explicit UTME subject/cut-off drafts. Do not present the 2026/2027 application as open or these records as confirmed 2027/2028 rules. Complete individual IBASS checks and owner review before any candidate-facing publication. Migration 0006 has not been applied to remote D1.
+
+Added `tests/fuoye-draft-migration.test.mjs` to check the three source-linked unpublished records, cut-offs, exact core subjects and deliberate absence of unsupported O'Level/aggregate rules.
