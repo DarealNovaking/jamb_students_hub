@@ -565,3 +565,17 @@ undefined
 - FUOYE's official 2026/2027 portal publishes programme-level UTME/O'Level core and optional subject pools and programme minimum scores. The retrieved official material does not establish the widely circulated 60/30/10 scoring method or grade conversion; those details were found only in secondary guides.
 - Decision: retain FUOYE as a requirements-data prospect, not an aggregate-calculator candidate. Do not import secondary formula claims. Resolve O'Level optional-subject logic and complete course-level IBASS checks before publication.
 - Research register updated with official URLs, cycle caveats and explicit decisions. No catalogue migration or application/database change made.
+
+
+## 2026-12-24 — FUNAAB requirements draft preparation and CI runner anomaly
+
+- Rechecked the official FUNAAB 2026/2027 admission landing page, UTME candidate information page and programme-requirements PDF. The current admission pages provide course-level UTME combinations and a general O'Level baseline for several programme groups.
+- Prepared migration `0005_funaab_utme_drafts.sql` with ten programme records and ten source-linked 2026/2027 UTME rules: Biochemistry, Microbiology, Computer Science, Cyber Security, Data Science, Civil Engineering, Mechanical Engineering, Veterinary Medicine, Public Health and Chemistry.
+- All ten programme and rule records are explicitly unpublished. The drafts include only subject combinations supported by the official programme PDF; no programme minimum UTME scores or faculty labels were guessed.
+- Deliberately omitted O'Level rule rows: although the official information page states a five-credit baseline and up to two sittings for the relevant programme groups, the complete examination-body/combined-result details required by the current rule schema were not established. Deliberately omitted aggregate rules: the detailed 50:50 Help Desk formula is approximately nine years old and is not confirmed by the current 2026/2027 admission portal or a current-cycle official notice.
+- Added `tests/funaab-draft-migration.test.mjs` to check the ten source-linked unpublished drafts, expected subject combinations and absence of unsupported O'Level/aggregate rows.
+- Updated `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with the fresh source set, exact draft scope and exclusions.
+- GitHub Actions run #327's failed-job rerun completed with failure and no reported steps; run #328 also failed with no steps. The returned job records have no runner assignment/step data, and the log download returns not found. This establishes only that these attempts failed before producing workflow-step evidence; the underlying cause is not known. Do not count these attempts as code/test/build failures or as passes.
+- Earlier run #311 remains a confirmed pass on its exact FUTMINNA code/test commit, but the new FUNAAB migration/test and subsequent documentation commits still require a successful CI run on the latest branch head.
+- No migration has been applied to remote D1. No catalogue data has been published. No Worker deployment, Access configuration, spend or merge to `main`.
+- Next: complete the release checklist/handoff update, inspect the latest Actions attempt after the final docs commit, and continue source-backed requirements research without adding unsupported formula/O'Level data.
