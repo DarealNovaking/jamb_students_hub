@@ -139,3 +139,10 @@ undefined
 
 
 - [ ] Review whether the JAMB 2026 Training Manual's general five-credit/two-sitting baseline should appear as separately labelled general guidance in the Requirements Checker; do not treat it as course-specific or current-cycle evidence.
+
+
+## Batch 2 — formula completeness follow-up
+
+- [ ] Obtain official UNILORIN O'Level grade-to-point conversion and scoring transformation; until then do not present its 50/30/20 weights as a complete calculator.
+- [ ] Obtain official KWASU O'Level grade conversion/transformation and exact programme-specific scored subjects; until then do not calculate the 30% O'Level component.
+- [ ] Obtain UNIJOS clarification/corrected cut-off schedule resolving the “UTME 2025/2026 admission” heading in its 2026/2027 screening notice.
