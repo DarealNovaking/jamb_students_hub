@@ -460,3 +460,9 @@ undefined
 
 - Re-fetched the official FUHSI 2026/2027 admissions page previously used for the Biochemistry aggregate formula; the URL now returns HTTP 404. The current official Biochemistry programme page states a two-sitting O'Level rule and the UTME/O'Level subject requirements, but has no admission-cycle label and no aggregate formula.
 - Reclassified FUHSI Biochemistry from a potential provisional starter record to research lead only. Do not seed or calculate from the old search-indexed formula until a reliable official source for that exact session/formula is recovered.
+
+
+## 2026-12-24 — FUSTECH formula test aligned to production keys
+
+- Updated the FUSTECH aggregate regression test to use the exact O'Level subject keys stored in the draft migration (including the full key "English Language"), rather than shortened test-only labels. This checks the same subject identifiers the candidate-facing calculator will use.
+- Migration 0003 currently contains ten unpublished programme drafts, 30 source-linked rule records and 20 aggregate component records. It has not been applied to remote D1.
