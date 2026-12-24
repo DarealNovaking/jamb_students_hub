@@ -499,3 +499,10 @@ undefined
 - Added a dedicated optional “Source notes / caveats” field to the programme data editor. When editing a programme, existing source notes are loaded into the field and saved again through both the create and update API payloads.
 - This protects important evidence context such as conflicting sitting-policy wording, source scope limits and unresolved interpretation details from being lost during routine owner edits. The Worker admin create/update handlers already persist the source `notes` field.
 - This supports the owner's plan to maintain the catalogue through the admin dashboard when new admission-cycle information is released. It does not change public publication rules or automatically publish drafts.
+
+
+## 2026-12-24 — FUHSI indexed source clarification
+
+- A fresh search-index lookup surfaced the official FUHSI Biochemistry programme page with a 14 December 2026 last-reviewed marker. It specifies UTME English, Physics, Chemistry and Biology; five O'Level credits in English, Mathematics, Physics, Chemistry and Biology; and up to two sittings.
+- The official 2026/2027 admissions page remains present in search index with the 70/30 UTME/O'Level formula and A1=8 through C6=3 mapping, but the earlier direct fetch of that admission URL returned 404. The programme page does not itself state an admission cycle or confirm that the formula carries into 2027/2028.
+- Kept FUHSI out of the draft migration. The research register records this evidence distinction; no formula or cycle is inferred from an indexed result alone.
