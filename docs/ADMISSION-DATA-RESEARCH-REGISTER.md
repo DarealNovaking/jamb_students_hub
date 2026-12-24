@@ -85,3 +85,23 @@ The existing FUHSI formula remains a regression fixture for arithmetic only. The
 ## 7. Zero-cost constraint
 
 The official interactive IBASS result could not be fully extracted through static page access. A paid/credit-metered browser automation route is not authorised under the project's permanent ₦0/$0 ceiling. Do not purchase credits, subscribe, activate a trial or use an unofficial hidden endpoint. If a specific interactive check needs the account owner's browser, ask only for that one necessary action and provide the exact steps; otherwise continue with other independently verifiable research.
+
+
+## 8. Additional 2027/2028 prospect checks
+
+### Prime University Abuja — discovery candidate only
+
+Official university page dated 9 December 2026: https://primeuniversity.edu.ng/why-choose-prime-university-abuja/
+
+The page lists undergraduate programmes across Science and Computing, Social and Management Sciences, Law and Allied Medical Sciences. It states a general minimum UTME score of 150 and at least five relevant O'Level credits, ordinarily within two sittings. However, it does not provide the exact IBASS course-level subject combinations, detailed O'Level subjects for each programme or a current aggregate formula. The page itself tells candidates to confirm the applicable programme requirements for the 2027/2028 cycle.
+
+**Decision:** Retain as a potential institution to investigate, not as an approved catalogue record. First verify the university and each selected programme in current IBASS, then obtain a current 2027/2028 admission notice with programme-specific conditions. Do not treat the general score of 150 as every programme's minimum.
+
+### UNIZIK — conflicting page, not accepted
+
+Official page surfaced: https://www.unizik.edu.ng/admissions
+
+It labels its page 2027/2028 admissions but lists a calendar with UTME in February 2026, screening in April 2026, deadline in August 2026 and resumption in October 2026. Those dates precede the current 2027 UTME registration cycle and conflict with the claimed 2027/2028 timeline. The page also provides only broad general requirements and not a complete current programme-by-programme formula.
+
+**Decision:** Do not import this page as 2027/2028 evidence. Seek a dated Registrar/admissions notice and confirm each programme in IBASS before using any detail.
+
