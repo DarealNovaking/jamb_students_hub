@@ -411,3 +411,10 @@ JAMB's 2026 Bi-Annual Report / 2026 Policy Meeting guidelines state the end-of-2
 Source: https://jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62db.pdf (section 19, printed page 50).
 
 This reinforces the decision to treat the researched 2026/2027 formulas as historical only for the upcoming 2027/2028 UTME cohort. Do not publish an application as open based only on a general JAMB homepage banner.
+
+
+## 2026-12-24 — Owner-maintained previous-cycle fallback
+
+The owner clarified that they will personally update JAMB Match Hub when each institution publishes its new admission-cycle information. The product must therefore remain useful before those notices appear: use the latest officially published previous-cycle rules as provisional guidance, show the original cycle and a clear warning, and never present those rules as current-cycle confirmation.
+
+When new-cycle rules are entered and published through the admin dashboard, the latest verified/published cycle takes precedence automatically. Preserve old cycle records for history. Do not mix rule types across cycles; missing rule types in a partially published new cycle remain unavailable.
