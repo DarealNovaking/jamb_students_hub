@@ -91,5 +91,13 @@ Everything else above is engineering, verification, testing or release preparati
 
 - Aggregate Calculator now displays a clear empty state after a search returns no published programmes.
 - Code commit: a6f22780797c127bfdbc28fc28aa6965901395a3.
-- CI run #206 was queued at the time of this note; verify before marking this fix validated.
+- GitHub Actions run #206 completed successfully on the exact code commit; install, typecheck, automated tests and production build all passed.
 - Browser/device and live API acceptance remain assigned to the deployed acceptance batch, because the Worker is not deployed and D1 has no verified catalogue rows yet.
+
+
+## Batch 1 closeout — 2026-12-24
+
+- Batch 1 engineering/code-hardening is complete on code commit a6f22780797c127bfdbc28fc28aa6965901395a3.
+- CI run #206 passed dependency installation, TypeScript typecheck, automated tests and production build.
+- Static review of all four candidate-facing sections, admin workflows, shared state, navigation, WhatsApp gate and Worker API boundaries is complete.
+- Live browser/device acceptance, real-record journeys and Access sign-in remain in Batch 5; they cannot be claimed complete before verified records and a deployed environment exist.
