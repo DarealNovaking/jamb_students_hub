@@ -8,5 +8,5 @@ export function expectedAdmissionCycle(now: Date = new Date()): string {
 export function isProvisionalAdmissionCycle(cycle: string, now: Date = new Date()): boolean {
   const match = /^(\d{4})\/(\d{4})$/.exec(cycle);
   if (!match) return true;
-  return Number(match[1]) < Number(expectedAdmissionCycle(now).slice(0, 4));
+  return cycle !== expectedAdmissionCycle(now);
 }
