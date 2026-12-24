@@ -10,6 +10,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
   const [result, setResult] = useState<AggregateCalculationResponse | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
 
   useEffect(() => {
     if (!initialProgramme || selected?.id === initialProgramme.id) return;
@@ -18,7 +19,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
   }, [initialProgramme, selected?.id]);
 
   const search = async () => {
-    setLoading(true); setError(""); setProgrammes([]); setSelected(null); onProgrammeChange(null); setFormula(null); setResult(null);
+    setLoading(true); setError(""); setSearched(true); setProgrammes([]); setSelected(null); onProgrammeChange(null); setFormula(null); setResult(null);
     try { setProgrammes(await findProgrammes(query)); }
     catch (e) { setError(e instanceof Error ? e.message : "Unable to search programmes."); }
     finally { setLoading(false); }
@@ -49,6 +50,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
       <label>Course or institution<input value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") void search(); }} placeholder="e.g. Biochemistry or FUHSI" maxLength={100} /></label>
       <button className="primary-btn" onClick={() => void search()} disabled={loading}>{loading ? "Loading…" : "Find programmes"} <span>→</span></button>
       {programmes.map(item => <button key={item.id} className={selected?.id === item.id ? "programme-option active" : "programme-option"} onClick={() => void choose(item)}><strong>{item.programme}</strong><span>{item.institution}{item.state ? `, ${item.state}` : ""}</span></button>)}
+      {searched && !loading && !error && programmes.length === 0 && <p className="muted">No published programmes matched that search yet. Try another course or institution.</p>}
       {selected && <div className="selected-programme"><span className="section-kicker">SELECTED PROGRAMME</span><strong>{selected.programme}</strong><span>{selected.institution}</span></div>}
       {error && <p className="error-message" role="alert">{error}</p>}
     </div>
