@@ -476,3 +476,9 @@ undefined
 
 
 - Refined the Requirements Checker empty states to explain that missing rule types are not borrowed from another cycle. This avoids implying that a previous-cycle O'Level rule will be mixed into a programme where a newer cycle has only partially published rules.
+
+
+## 2026-12-24 — Owner data-update guide
+
+- Added `docs/OWNER-DATA-UPDATE-GUIDE.md` and linked it from README. It explains how to add a new academic cycle through the admin dashboard while preserving historical records, using separate official sources per rule type, keeping partial/incomplete data safe, and publishing only evidence-backed rules.
+- The guide makes the owner's planned maintenance straightforward: when new institution rules are released, create a new cycle record rather than overwriting the previous session. The public tools automatically select the latest verified/published cycle without mixing rule types.
