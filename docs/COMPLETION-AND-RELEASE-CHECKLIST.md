@@ -128,3 +128,11 @@ undefined
 - [ ] Review FUTMINNA's ten 2026/2027 UTME-only draft records in migration 0004; keep unpublished until owner review.
 - [ ] Obtain clear official FUTMINNA O'Level credit/alternative rules before adding O'Level records.
 - [ ] Obtain an official FUTMINNA aggregate formula and grade conversion before enabling its Aggregate Calculator.
+
+
+## Batch 2 — UNIJOS evidence follow-up
+
+- [ ] Obtain a corrected official UNIJOS cut-off schedule or written clarification of why the 2026/2027 screening notice's cut-off table is labelled “UTME 2025/2026 admission”.
+- [ ] Verify selected UNIJOS programmes individually in current JAMB IBASS and compare the exact UTME/O'Level requirements with current official university sources.
+- [ ] Obtain the complete official UNIJOS aggregate formula and scoring mechanics before enabling any calculator.
+- [ ] If current-cycle details remain unpublished, apply the approved previous-cycle provisional fallback only to complete, officially sourced rule types; label the original cycle and do not invent missing details or mix cycles.
