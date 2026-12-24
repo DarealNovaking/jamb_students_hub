@@ -175,3 +175,14 @@ undefined
 - Build check runs #329–#334 all failed before any workflow steps were reported. The job records have no steps or downloadable log blob, so there is no evidence of a TypeScript/test/build failure and no confirmed explanation for the runner-stage failures.
 - Run #334 on the prior checklist head also failed before steps. The confirmed #311 pass applies only to its exact earlier commit, not to the new FUNAAB migration or latest branch head.
 - [ ] Resolve/observe a successful Actions execution on a later commit before treating the new FUNAAB migration/test or release candidate as CI-validated. Do not repeatedly rerun identical pre-step failures without new diagnostic evidence.
+
+
+## Batch 2 — FUOYE conservative draft checkpoint — 24 December 2026
+
+- [x] Prepare three source-linked, unpublished 2026/2027 UTME-only drafts for Geophysics, Mathematics and Physics, where the official portal explicitly lists three core subjects and no options.
+- [x] Include the official 2026/2027 cut-off of 150 for each of the three programmes and add a migration integrity test.
+- [x] Exclude programmes with unclear UTME option counts; exclude all O'Level rules because optional-credit selection logic is not sufficiently explicit; exclude aggregate rules because no complete official scoring method is published.
+- [ ] Complete course-specific current IBASS checks for the three selected programmes before publication.
+- [ ] Keep the 2026/2027 drafts labelled provisional previous-cycle guidance; the official portal says the 2026/2027 UTME portal is closed.
+- [ ] Obtain explicit official O'Level option-count/credit rules and full aggregate scoring mechanics before adding those rule types.
+- [ ] Keep migration 0006 unapplied to remote D1 and all rows unpublished until the source/data readiness gates are met.
