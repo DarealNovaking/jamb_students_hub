@@ -366,3 +366,12 @@ The assistant handles engineering, automated tests, technical review, source res
 
 
 - Additional official JAMB policy check: the 2026 Bi-Annual Report's 2026 Policy Meeting guidelines state admission-exercise deadlines of 31 October 2026 for public universities, 30 November 2026 for private universities and 31 December 2026 for other institutions. As at 24 December, the public/private deadlines have passed. The generic homepage “2026/2027 admissions open” banner is not enough to mark any institution's application open. Added this distinction to the admission-data research register.
+
+
+## Batch 2 next-action checkpoint — 2026-12-24
+
+- The source research has established that the 2027/2028 cycle is the relevant next candidate cycle, while the researched 2026/2027 formulas are historical and the public/private university admission deadlines in JAMB's 2026 Policy Meeting guidelines have passed.
+- The remaining immediate owner-only evidence step is a manual current IBASS brochure check for a proposed pilot programme, because static page retrieval does not expose the selected programme's detail and the metered browser route is prohibited by the ₦0/$0 rule. Suggested first check: JAMB IBASS → Brochure by Institution → Federal University of Health Sciences, Ila-Orangun → Biochemistry → View Details. Owner should send the displayed course detail/screenshot only; no personal candidate data is needed.
+- Do not create or publish a D1 programme record until this course-level IBASS evidence and a current 2027/2028 institutional notice are available and approved.
+- GitHub Actions run #225 on the latest documentation commit 5faba71fd6eefc7b73017ab39933e34b76e2478f was still in progress when this checkpoint was written; check its final status before the next release checkpoint.
+- Next assistant action after the owner evidence arrives: reconcile IBASS against the institution's 2027/2028 programme/admission notice, verify the supported data shape, and prepare the smallest candidate record for owner approval.
