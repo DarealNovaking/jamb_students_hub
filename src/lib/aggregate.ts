@@ -85,8 +85,8 @@ function validateFormula(components: FormulaComponent[]): void {
 
 /**
  * Calculates only from an institution's already-verified formula components.
- * The caller must enforce the rule's verified/published/current status before
- * passing formula components to this function.
+ * The caller must enforce the rule's verified/published status before passing
+ * the latest available cycle's formula. Previous-cycle formulas must be labelled provisional.
  */
 export function calculateAggregate(
   components: FormulaComponent[],
