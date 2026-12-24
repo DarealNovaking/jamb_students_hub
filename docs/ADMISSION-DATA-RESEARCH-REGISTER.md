@@ -135,3 +135,12 @@ The current IBASS listing exposes institution names and “View Courses” actio
 A fresh search did not establish a complete official 2027/2028 university notice with both programme-specific requirements and a reproducible aggregate formula. Secondary admission guides, generic institutional pages and old-cycle documents remain discovery aids only; they are not sufficient publication evidence.
 
 **Decision unchanged:** no 2027/2028 institution/programme record or aggregate formula is approved for publication. D1 remains empty until the course-level IBASS check, current institutional notice, formula mechanics and owner approval are all complete.
+
+
+### FUHSI Biochemistry — owner-captured IBASS detail panel (24 December 2026)
+
+The owner opened the official JAMB IBASS Brochure by Institution page, selected Federal University of Health Sciences, Ila-Orangun, opened the Biochemistry course detail, and supplied a screenshot of the modal. The modal title is “BIOCHEMISTRY” and shows tabs/sections labelled “Direct Entry Requirements” and “O'Level”, but the displayed content area is blank. No UTME subject combination, O'Level subjects/grades, sitting rule or Direct Entry requirement is visible in the supplied capture.
+
+**Evidence outcome:** The interactive course-detail panel was reached, but it returned no visible requirements in this capture. This is not evidence that Biochemistry has no requirements. Treat the IBASS course-level check as **attempted but inconclusive / unavailable**, not as a verified empty rule set. Do not encode empty requirements or infer missing details from the 2026/2027 institutional page. Recheck the panel later or seek a separate current official JAMB/institution source that independently supplies the same course-level details.
+
+Screenshot supplied by owner: `Screenshot_20261224-152528.jpg` (conversation attachment; 24 December 2026).
