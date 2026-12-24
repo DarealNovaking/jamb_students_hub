@@ -85,3 +85,17 @@ test("requires an explicit point value for every supported O'Level credit grade"
     olevelGrades: { English: "A1", Mathematics: "A1", Physics: "A1", Chemistry: "A1", Biology: "A1" }
   }), /must define A1-C6/);
 });
+
+
+test("calculates FUSTECH's published 70/30 previous-cycle formula", () => {
+  const fustechFormula = [
+    { key: "utme", label: "UTME", kind: "utme_normalized", weight: 70, max_score: 400 },
+    { key: "olevel", label: "O'Level", kind: "olevel_grade_points", weight: 30, subject_keys: ["English", "Mathematics", "Physics", "Chemistry", "Biology"], grade_points: { A1: 6, B2: 5, B3: 4, C4: 3, C5: 2, C6: 1 }, max_points: 30 }
+  ];
+  const result = calculateAggregate(fustechFormula, {
+    utmeScore: 187,
+    olevelGrades: { English: "A1", Mathematics: "B2", Physics: "B3", Chemistry: "C4", Biology: "C5" }
+  });
+  assert.equal(result.displayTotal, "52.73");
+  assert.ok(Math.abs(result.total - 52.725) < 0.000001);
+});
