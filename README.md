@@ -61,4 +61,4 @@ Do not commit Cloudflare API tokens, Access secrets or admin credentials. Admin 
 
 ## Planning and implementation documents
 
-See `docs/` for the approved functional blueprint, data governance, shared data model, UX plan, operating constraints, implementation data contracts, development log and [release checklist](docs/RELEASE-AND-LAUNCH-CHECKLIST.md).
+See `docs/` for the approved functional blueprint, data governance, shared data model, UX plan, operating constraints, implementation data contracts, development log, [owner data-update guide](docs/OWNER-DATA-UPDATE-GUIDE.md), and [release checklist](docs/COMPLETION-AND-RELEASE-CHECKLIST.md).
