@@ -30,6 +30,7 @@ export default function App() {
   const [selectedProgramme, setSelectedProgramme] = useState<ProgrammeOption | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [course, setCourse] = useState("");
+  const [updatesUnlocked, setUpdatesUnlocked] = useState(false);
   const [finderResult, setFinderResult] = useState<FinderResponse | null>(null);
   const [finderError, setFinderError] = useState("");
   const [searching, setSearching] = useState(false);
@@ -148,7 +149,14 @@ export default function App() {
         </div>}
         {active === "aggregate" && <AggregateCalculator initialProgramme={selectedProgramme} onProgrammeChange={setSelectedProgramme} utmeScore={score} onUtmeScoreChange={setScore} postUtmeScore={postUtmeScore} onPostUtmeScoreChange={setPostUtmeScore} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
         {active === "requirements" && <RequirementsChecker initialProgramme={selectedProgramme} onProgrammeChange={setSelectedProgramme} subjects={subjects} onSubjectsChange={setSubjects} olevelGrades={olevelGrades} onOlevelGradesChange={setOlevelGrades} />}
-        {active === "updates" && <AdmissionUpdates />}
+        {active === "updates" && (updatesUnlocked ? <AdmissionUpdates /> : <div className="form-panel">
+          <span className="section-kicker">A QUICK WHATSAPP STOP</span>
+          <h2>Stay close to important admission updates.</h2>
+          <p className="panel-lead">Join the JAMB Match Hub WhatsApp channel for admission announcements, deadline alerts and useful guidance. Then return here to open the updates feed.</p>
+          <a className="primary-btn" href="https://whatsapp.com/channel/0029VbCW3b1Gk1FtAtO7Qv1N" target="_blank" rel="noreferrer">Join the WhatsApp channel ↗</a>
+          <button className="text-btn" type="button" onClick={() => setUpdatesUnlocked(true)}>I've joined — continue</button>
+          <p className="muted small">WhatsApp does not provide this website with a reliable membership check. This is an honest, one-visit confirmation, not automatic verification. Reloading the site starts a fresh visit. Admission Finder, Requirements Checker and Aggregate Calculator remain open without this step.</p>
+        </div>)}
       </section>}
     </main>
     <footer><div className="footer-brand"><span className="brand-mark">JM</span><b>JAMB Match Hub</b></div><span>Clearer choices. Better-informed decisions.</span><span>Independent admission guidance · No candidate accounts</span><a className="footer-admin" href="/admin">Admin</a></footer>
