@@ -192,3 +192,12 @@ undefined
 
 - Runs #337–#340 also failed before reporting any workflow steps; run #340 briefly queued before the same result. No job logs are available, so the cause remains unknown.
 - Both new migrations and their tests remain unvalidated on their own commits. [ ] Obtain a successful CI run on the latest branch head before applying migrations or considering the drafts accepted.
+
+
+## Batch 2 — FUTA source review — 24 December 2026
+
+- [x] Review the official 2026/2027 Registrar's screening extension notice and record its university-wide 180 UTME eligibility floor, first-choice condition, and general five-credit O'Level baseline.
+- [x] Record the distinction that 180 is a screening eligibility threshold, not a programme-specific admission cut-off or guarantee.
+- [ ] Obtain current IBASS results and complete programme-specific UTME/O'Level subject requirements before adding FUTA catalogue records.
+- [ ] Obtain a complete official aggregate formula and scoring mechanics before enabling any FUTA calculator.
+- [ ] Do not present the 2026/2027 screening exercise as open; the official notice's registration deadline was 31 July 2026.
