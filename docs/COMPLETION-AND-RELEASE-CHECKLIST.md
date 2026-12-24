@@ -123,3 +123,8 @@ undefined
 - [ ] Owner review the ten FUSTECH draft records and documented sitting-policy wording conflict before publishing.
 - [ ] Apply the draft seed migration to remote D1 only after the database/data checkpoint is ready; keep records unpublished until owner approval.
 - [ ] Confirm the latest documentation CI run and continue with the next verified institution prospects.
+
+
+- [ ] Review FUTMINNA's ten 2026/2027 UTME-only draft records in migration 0004; keep unpublished until owner review.
+- [ ] Obtain clear official FUTMINNA O'Level credit/alternative rules before adding O'Level records.
+- [ ] Obtain an official FUTMINNA aggregate formula and grade conversion before enabling its Aggregate Calculator.
