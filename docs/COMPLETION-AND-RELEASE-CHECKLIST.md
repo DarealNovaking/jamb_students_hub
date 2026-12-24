@@ -101,3 +101,11 @@ Everything else above is engineering, verification, testing or release preparati
 - CI run #206 passed dependency installation, TypeScript typecheck, automated tests and production build.
 - Static review of all four candidate-facing sections, admin workflows, shared state, navigation, WhatsApp gate and Worker API boundaries is complete.
 - Live browser/device acceptance, real-record journeys and Access sign-in remain in Batch 5; they cannot be claimed complete before verified records and a deployed environment exist.
+
+
+## Batch 2 research checkpoint — 2026-12-24
+
+- Added official-source evidence register: `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`.
+- Confirmed JAMB's 2027 UTME notice applies to 2027/2028 admission; institution-specific 2026/2027 formulas must not be carried forward automatically.
+- Recorded JAMB's November 2026 warning that half of universities had not updated IBASS as of 16 November; post-deadline completion status remains unconfirmed.
+- Course-specific IBASS results, 2027/2028 institution requirements/formulas and owner evidence approval remain outstanding. No catalogue rows have been imported; D1 remains empty by design.
