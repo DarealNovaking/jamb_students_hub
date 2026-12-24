@@ -203,5 +203,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Completed static review of the four candidate-facing sections, shared candidate state, navigation, WhatsApp gate, admin dashboard/editor and Worker API route structure.
 - Improved accessible selected-state announcements for UTME subject buttons and narrowed the O'Level grade grid for small screens.
 - Added explicit empty-search feedback to Aggregate Calculator.
-- Latest code fix: a6f22780797c127bfdbc28fc28aa6965901395a3; its GitHub Actions run #206 was queued when this roadmap note was written.
+- Latest code fix: a6f22780797c127bfdbc28fc28aa6965901395a3; GitHub Actions run #206 passed install, typecheck, automated tests and production build.
 - The Batch 1 engineering/code-hardening work is nearing completion. Live browser/device acceptance, real catalogue workflows and Access authentication must be performed after deployment in the dedicated live acceptance batch; these are not being falsely marked passed while the Worker and verified catalogue are absent.
+
+
+## 2026-12-24 — Batch 1 engineering complete
+
+- Batch 1 code review and hardening is complete on a6f22780797c127bfdbc28fc28aa6965901395a3; GitHub Actions run #206 passed all required CI steps.
+- Live browser/device acceptance and real-data/admin Access journeys are reserved for Batch 5, once verified catalogue data and deployment are ready. This avoids pretending that an undeployed Worker or empty database has passed live acceptance.
+- Proceed to Batch 2: current official source and course-specific IBASS verification, then owner evidence approval before any starter catalogue publication.
