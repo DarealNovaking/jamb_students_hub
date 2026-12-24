@@ -167,3 +167,11 @@ undefined
 - [ ] Obtain current-cycle official confirmation of the aggregate formula and its scoring mechanics before enabling the FUNAAB Aggregate Calculator.
 - [ ] Confirm a successful GitHub Actions run on the latest development branch head. Runs #327 (including failed-job rerun) and #328 failed before producing workflow steps; no root cause has been established. Do not treat them as code-test failures or passes.
 - [ ] Keep migration 0005 unapplied to remote D1 and all draft records unpublished until the data-readiness gates are met.
+
+
+### CI status update — 24 December 2026
+
+- Latest branch-head documentation commit at the time of this check: `488886f7e73c6e8bb4b3dc568d5439ad4ef557c2`.
+- Build check runs #329–#334 all failed before any workflow steps were reported. The job records have no steps or downloadable log blob, so there is no evidence of a TypeScript/test/build failure and no confirmed explanation for the runner-stage failures.
+- Run #334 on the prior checklist head also failed before steps. The confirmed #311 pass applies only to its exact earlier commit, not to the new FUNAAB migration or latest branch head.
+- [ ] Resolve/observe a successful Actions execution on a later commit before treating the new FUNAAB migration/test or release candidate as CI-validated. Do not repeatedly rerun identical pre-step failures without new diagnostic evidence.
