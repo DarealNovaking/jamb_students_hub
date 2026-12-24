@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const sql = readFileSync(new URL("../migrations/0006_fuoye_utme_drafts.sql", import.meta.url), "utf8");
+
+test("FUOYE migration contains only the three fully explicit UTME combinations", () => {
+  assert.equal((sql.match(/\('fuoye-[^']+'\s*,\s*'fuoye'\s*,/g) ?? []).length, 3);
+  assert.equal((sql.match(/'fuoye-[^']+-utme'\s*,\s*'fuoye-[^']+'\s*,\s*'fuoye-2026-27-screening-portal'\s*,\s*'2026\/2027'\s*,\s*'utme'/g) ?? []).length, 3);
+});
+
+test("all FUOYE draft rows remain unpublished and source-linked", () => {
+  assert.equal((sql.match(/,\s*'UTME'\s*,\s*1\s*,\s*0\)/g) ?? []).length, 3);
+  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 3);
+  assert.match(sql, /portal is closed/);
+});
+
+test("the three programme cut-offs and core subject combinations are explicit", () => {
+  assert.equal((sql.match(/"min_utme_score":150/g) ?? []).length, 3);
+  assert.match(sql, /"required_subjects":\["Physics","Chemistry","Mathematics"\]/);
+  assert.match(sql, /"required_subjects":\["Mathematics","Physics","Chemistry"\]/);
+  assert.match(sql, /"required_subjects":\["Physics","Mathematics","Chemistry"\]/);
+});
+
+test("FUOYE migration does not invent O'Level option counts or aggregate scoring", () => {
+  assert.doesNotMatch(sql, /'olevel'/);
+  assert.doesNotMatch(sql, /'aggregate'/);
+  assert.match(sql, /O'Level option-count logic is not clear enough/);
+  assert.match(sql, /No official aggregate formula\/scoring mechanics/);
+});
