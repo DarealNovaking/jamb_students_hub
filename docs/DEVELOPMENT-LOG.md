@@ -446,3 +446,11 @@ undefined
 - The 2026/2027 portal guidelines state the 70% UTME + 30% O'Level scoring method and A1=6, B2=5, B3=4, C4=3, C5=2, C6=1 point scale. A later line says to upload both first and second sitting results, which conflicts with the same page's one-sitting policy and FAQ prohibition on combining results. The university's dated main-site notice and portal's eligibility section both state one sitting. Draft records remain unpublished pending owner review; preserve this source wording caveat in the record notes.
 - Found and fixed an admin workflow defect: programme-record GET previously returned only verified-and-published rules, so the newly prepared unpublished starter drafts could not be loaded back into the editor for owner review. Admin retrieval now loads the newest cycle's draft/published rules, while public endpoints continue to require verified and published rules. This is necessary for the owner's planned self-service updates.
 - No D1 migration was applied, no Worker deployed, no candidate-facing records published, and no spend occurred.
+
+
+## 2026-12-24 — FUSTECH starter catalogue expanded
+
+- Expanded the draft-only FUSTECH migration from two to ten programme records: Biotechnology, Nursing Science, Forensic Science, Marine Science, Complementary and Alternative Medicine, Health Information Management, Occupational Therapy, Physiotherapy, Prosthetics and Orthotics, and Public Health.
+- Selected only programmes with explicit UTME subject combinations and an exact five-subject O'Level credit list compatible with the current checker. Forensic Science and Marine Science use a supported one-from-Physics/Mathematics UTME alternative group. Programmes requiring O'Level subject alternatives were deliberately excluded rather than flattened into inaccurate fixed lists.
+- Every draft uses its own course-specific O'Level subject set and UTME rule, plus the institution's published 70/30 aggregate formula and A1=6 to C6=1 scale. All records remain unpublished and are not yet inserted into remote D1.
+- Current FUSTECH 2026/2027 application is closed/previous-cycle only. Draft records must show 2026/2027 provisional guidance, not open application status or 2027/2028 confirmation.
