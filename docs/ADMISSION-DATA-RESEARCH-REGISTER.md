@@ -274,3 +274,21 @@ Additional official main-site sources:
 The 2026/2027 screening guidelines contain an internal wording conflict: the sitting-policy section (lines 54–56) and FAQ (lines 215–216) say one sitting and prohibit combining WAEC/NECO etc., while a later reminder (line 75) tells candidates to upload both first and second sitting results. The dated university admission notice and the portal's main eligibility policy independently state one sitting. Draft data currently encodes one sitting/no combination based on the repeated explicit eligibility policy, but remains unpublished pending owner review. Keep the conflicting instruction in the source notes; do not hide the discrepancy.
 
 The latest FUSTECH 2026/2027 merit-list publication means its screening is historical, not open. These records may only appear as 2026/2027 provisional guidance until a new official session's rules are published and entered by the owner.
+
+
+### Expanded FUSTECH provisional draft set — 24 December 2026
+
+The draft-only migration now prepares ten programme records, all for 2026/2027 provisional guidance. Eight additional programmes were selected because the official 2026/2027 portal extraction gives an exact five-subject O'Level set and a sufficiently explicit UTME combination supported by the current checker:
+
+- Forensic Science — UTME English, Biology, Chemistry, and one of Physics/Mathematics; O'Level English, Mathematics, Physics, Chemistry, Biology.
+- Marine Science — same explicit UTME alternative and O'Level set as Forensic Science.
+- Complementary and Alternative Medicine — UTME English, Physics, Chemistry, Biology; O'Level English, Mathematics, Physics, Chemistry, Biology.
+- Health Information Management — UTME English, Physics, Chemistry, Biology; same five O'Level subjects.
+- Occupational Therapy — UTME English, Physics, Chemistry, Biology; same five O'Level subjects.
+- Physiotherapy — UTME English, Physics, Chemistry, Biology; same five O'Level subjects.
+- Prosthetics and Orthotics — UTME English, Physics, Chemistry, Biology; same five O'Level subjects.
+- Public Health — UTME English, Physics, Chemistry, Biology; same five O'Level subjects.
+
+Together with Biotechnology and Nursing Science, this makes ten prepared FUSTECH programme drafts. Each draft has the same institution-wide 185 minimum UTME, first-choice/CAPS conditions, one-sitting O'Level policy and official 70/30 scoring scale, while the programme-specific UTME and five O'Level subjects are encoded separately. The 70/30 aggregate components use the official A1=6, B2=5, B3=4, C4=3, C5=2, C6=1 scale.
+
+**Important scope limit:** these are only the programmes whose subject requirements fit the current data model without inventing O'Level subject alternatives. Other FUSTECH programmes require O'Level subject groups/alternatives not currently supported by the checker, so they are intentionally excluded until the data model supports them or exact fixed requirements are published. All ten records remain unpublished in the draft migration; none has been applied to remote D1.
