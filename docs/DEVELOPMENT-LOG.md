@@ -149,3 +149,12 @@
 - The checker now requests an examination-body selection only for a sitting that actually contains entered grades. This avoids blocking a candidate who selects the two-sitting option but has only entered results from one sitting. Combined-body restrictions are evaluated against the examination bodies that supplied the qualifying grades.
 - Added four focused regression tests for sitting attribution, best-grade selection, single-sitting fallback and below-credit grades. GitHub Actions run #183 passed dependency installation, TypeScript typecheck, all automated tests and production build.
 - No catalogue records or D1 data were changed. All changes remain on the development branch.
+
+
+## 2026-12-24 — Admission Updates deadline safety
+
+- Candidate-journey review found that a published notice marked current/updated could remain visible after its stated deadline if the owner did not return to update it.
+- The public updates API now automatically suppresses notices whose published deadline is before the current Nigeria calendar date (UTC+1). Notices with no stated deadline remain subject to the manually maintained status and source-check date.
+- The public feed explains that passed-deadline notices are hidden pending recheck, and reminds candidates that an official extension may exist and the original source must be checked.
+- This is a conservative visibility safeguard, not an automatic declaration that a notice is expired. The owner must verify any extension or replacement before updating and republishing it.
+- No database records were added or changed. Changes remain on the development branch and require CI validation.
