@@ -136,3 +136,6 @@ undefined
 - [ ] Verify selected UNIJOS programmes individually in current JAMB IBASS and compare the exact UTME/O'Level requirements with current official university sources.
 - [ ] Obtain the complete official UNIJOS aggregate formula and scoring mechanics before enabling any calculator.
 - [ ] If current-cycle details remain unpublished, apply the approved previous-cycle provisional fallback only to complete, officially sourced rule types; label the original cycle and do not invent missing details or mix cycles.
+
+
+- [ ] Review whether the JAMB 2026 Training Manual's general five-credit/two-sitting baseline should appear as separately labelled general guidance in the Requirements Checker; do not treat it as course-specific or current-cycle evidence.
