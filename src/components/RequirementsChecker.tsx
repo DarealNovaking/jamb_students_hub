@@ -33,7 +33,7 @@ function UtmeSubjectCheck({ rule, chosen, onChosenChange }: { rule: PublishedReq
     <div className="subject-grid">{subjectChoices.map(subject => <button type="button" key={subject} className={chosen.includes(subject) ? "subject selected" : "subject"} aria-pressed={chosen.includes(subject)} onClick={() => toggle(subject)}>{chosen.includes(subject) ? "✓ " : "+ "}{subject}{normalize(subject) === "englishlanguage" ? " · compulsory" : ""}</button>)}</div>
     <button className="secondary-action" type="button" disabled={chosen.length !== 4} onClick={() => setChecked(true)}>Check my combination</button>
     {checked && <p className={missing.length === 0 && missingAlternatives.length === 0 ? "check-pass" : "check-warning"}>{missing.length === 0 && missingAlternatives.length === 0 ? "Your selected subjects satisfy the published combination for this programme." : `This combination does not match the published rule. ${missing.length ? `Required subjects missing: ${missing.join(", ")}. ` : ""}${missingAlternatives.length ? "Choose at least one subject from each accepted alternative group." : ""}`}</p>}
-    <small>Based on the institution's published requirement for {rule.applicable_cycle}; not a guarantee of admission.</small>{rule.is_provisional && <p className="check-warning">Provisional guidance: this is the latest official previous-cycle rule available. Confirm with the institution when the new session requirements are released.</p>}
+    <small>Based on the institution's published requirement for {rule.applicable_cycle}; not a guarantee of admission.</small>
   </div>;
 }
 
@@ -137,12 +137,13 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
         const data = parseRule(rule.rule_data);
         return <article className="requirement-card" key={rule.rule_type}>
           <div className="requirement-heading"><strong>{rule.rule_type === "utme" ? "UTME subject combination" : rule.rule_type === "olevel" ? "O'Level requirements" : rule.rule_type.replaceAll("_", " ")}</strong><span>{rule.applicable_cycle}</span></div>
+          {rule.is_provisional && <p className="check-warning">Provisional guidance: this is the latest official previous-cycle rule available. Confirm with the institution when the new session requirements are released.</p>}
           {rule.rule_type === "utme" && <UtmeSubjectCheck rule={rule} chosen={subjects} onChosenChange={onSubjectsChange} />}
           {rule.rule_type === "olevel" && <OlevelRuleCheck rule={rule} grades={olevelGrades} onGradesChange={onOlevelGradesChange} />}
           {rule.rule_type === "utme" && <>
             {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
-            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}{Array.isArray(data.other_conditions) && data.other_conditions.length > 0 && <p>Other eligibility conditions: <b>{(data.other_conditions as string[]).join("; ")}</b></p>
+            {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}{Array.isArray(data.other_conditions) && data.other_conditions.length > 0 && <p>Other eligibility conditions: <b>{(data.other_conditions as string[]).join("; ")}</b></p>}
           </>}
           {rule.rule_type === "olevel" && <>
             {Array.isArray(data.required_credits) && <p>Required credits: <b>{(data.required_credits as string[]).join(", ")}</b></p>}
