@@ -27,9 +27,9 @@ This is the single consolidated remaining-work register for JAMB Match Hub. It s
 ### B. Data model and source verification
 - [ ] Complete a real course-specific JAMB IBASS check for any proposed pilot programme; the static page extraction is not evidence of a completed result.
 - [ ] Complete owner review of every official source, applicable cycle, programme name/campus, UTME subjects, O'Level requirements and aggregate component.
-- [ ] Select a small initial set of programmes only where the current cycle's official rules are fully evidenced and supported by the current data model.
+- [ ] Select a small initial set of programmes where the latest officially published cycle's rules are complete and supported by the data model; if it is an older cycle, publish it only as provisional guidance with the original cycle and warning.
 - [ ] Do not use FUHSI Biochemistry 2026/2027 as a live current programme: its application portal says that cycle is no longer receiving applications. Its worked example remains an arithmetic regression fixture only.
-- [ ] Do not carry old-cycle formulas forward. If a new-cycle formula is unavailable, leave the aggregate unavailable.
+- [ ] If a new-cycle formula is unavailable, use the latest complete official previous-cycle formula as a provisional estimate, clearly labelled with its original cycle. Never present it as current-cycle confirmed or mix components across cycles.
 - [ ] Keep unsupported O'Level cases unpublished: pass-only requirements, subject alternatives, subject-specific grade thresholds and complex sitting/exam-body structures are outside the present checker.
 - [ ] Confirm every formula's weights, raw maximums, transformations, exact scored subjects, grade mappings, rounding and worked example before publication.
 - [ ] Populate a small verified starter catalogue and test it against the Finder, Requirements Checker and Aggregate Calculator before publishing.
