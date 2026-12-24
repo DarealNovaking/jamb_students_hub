@@ -389,3 +389,16 @@ The JAMB 2022 CAPS/IBASS configuration manual explains that English Language is 
 Official manual: https://www.jamb.gov.ng/Speeches-Presentation/CAPS_and_IBASS_manuals.pdf
 Current eligibility checker: https://eligibility.jamb.gov.ng/
 The public brochure-by-institution page is JavaScript-driven and its readable extraction returns only "You need to enable JavaScript to run this app"; no selected FUHSI programme result was retrieved.
+
+
+## 17. 2026-12-24 — 2027/2028 cycle and official-source recheck
+
+The new `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` records the current official-source review and the evidence status of the initial institution candidates. Key findings:
+
+- JAMB's official 2027 UTME application notice states that the examination is for the 2027/2028 admission session. UTME registration is listed for 7 December 2026 to 17 January 2027; e-PIN vending is 3 December 2026 to 15 January 2027.
+- JAMB's 16 November 2026 Bulletin reported that 50% of universities on record had not updated IBASS at that time and that the extended update deadline was 27 November 2026. No official post-deadline completion figure was located in this review. Therefore, do not assume all IBASS entries became current after the deadline.
+- The live IBASS eligibility page is interactive and requires programme selection; static extraction does not expose a selected course result. The brochure-by-institution page requires JavaScript and does not expose a reliable full data export. No course-specific IBASS check is claimed from page listing/search snippets.
+- Most previously researched institutional notices are for 2026/2027. They remain historical research examples and must not power 2027/2028 Finder or Aggregate Calculator records without a new current-cycle official confirmation.
+- No 2027/2028 programme/formula was approved for public publication in this checkpoint. D1 must remain empty until a programme passes current-cycle source checks and the owner approves the evidence.
+
+Official references and per-institution gaps are in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`. The permanent ₦0/$0 rule remains in force; do not pay for metered browser automation or attempt unofficial hidden IBASS endpoints.
