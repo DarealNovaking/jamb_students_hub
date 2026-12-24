@@ -6,6 +6,7 @@ export type PublishedRequirement = {
   source_title: string;
   source_url: string;
   checked_at: string;
+  is_provisional: boolean;
 };
 export async function findProgrammes(search: string): Promise<ProgrammeOption[]> {
   const response = await fetch(`/api/programmes?search=${encodeURIComponent(search)}`);
