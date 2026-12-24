@@ -4,7 +4,7 @@ A standalone, mobile-first admission-guidance website for Nigerian UTME candidat
 
 ## Project status
 
-**Stage 5 — Development in progress (2026-12-19).** The application foundation and the first versions of all four candidate-facing sections are implemented on the private `development` branch. The site is not deployed and is not production-ready.
+**Stage 5 — Development in progress; release gates remain open (2026-12-24).** The application foundation and the first versions of all four candidate-facing sections are implemented on the private `development` branch. The site is not deployed and is not production-ready.
 
 ## Implemented so far
 
@@ -61,4 +61,4 @@ Do not commit Cloudflare API tokens, Access secrets or admin credentials. Admin 
 
 ## Planning and implementation documents
 
-See `docs/` for the approved functional blueprint, data governance, shared data model, UX plan, operating constraints, implementation data contracts and development log.
+See `docs/` for the approved functional blueprint, data governance, shared data model, UX plan, operating constraints, implementation data contracts, development log and [release checklist](docs/RELEASE-AND-LAUNCH-CHECKLIST.md).
