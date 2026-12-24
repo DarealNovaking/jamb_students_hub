@@ -109,3 +109,6 @@ Everything else above is engineering, verification, testing or release preparati
 - Confirmed JAMB's 2027 UTME notice applies to 2027/2028 admission; institution-specific 2026/2027 formulas must not be carried forward automatically.
 - Recorded JAMB's November 2026 warning that half of universities had not updated IBASS as of 16 November; post-deadline completion status remains unconfirmed.
 - Course-specific IBASS results, 2027/2028 institution requirements/formulas and owner evidence approval remain outstanding. No catalogue rows have been imported; D1 remains empty by design.
+
+
+- Additional 2027/2028 prospect checks: Prime University Abuja retained for follow-up only (course-level IBASS and formula missing); UNIZIK page rejected pending correction because its displayed 2027/2028 calendar uses 2026 dates. Details are in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`.
