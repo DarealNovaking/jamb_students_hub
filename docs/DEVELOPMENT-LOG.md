@@ -311,3 +311,18 @@ The assistant handles engineering, automated tests, technical review, source res
 - Batch 6: outstanding; no public launch.
 
 **Immediate next action:** Continue Batch 1 as one consolidated engineering/acceptance pass. Once its exit condition is met, proceed to Batch 2 without reopening settled product-scope decisions.
+
+
+## 2026-12-24 — Batch 1 application hardening and acceptance review
+
+- Rechecked the authoritative six-batch execution guide and confirmed the development branch head was the documented handoff commit before starting this batch.
+- Confirmed GitHub Actions run #200 on handoff commit 8ca975b2b8b9ff864b7c45df7865d84ada84b604 passed all job steps: checkout, Node setup, dependency installation, TypeScript typecheck, automated tests and production build.
+- Reviewed the candidate-facing implementation paths for Admission Finder, Aggregate Calculator, Requirements Checker and Admission Updates; reviewed the admin dashboard/editor, Worker route boundaries, candidate in-memory state, navigation history and the WhatsApp one-visit gate.
+- Confirmed no candidate score, UTME subject, O'Level grade or Post-UTME score is written to local/session storage or placed in the URL by the application code reviewed. The site uses in-memory React state and section-only URL parameters.
+- Confirmed the public API routes fail closed when current published verified records/formulas are absent; the empty catalogue is presented as no verified match/records rather than as candidate ineligibility.
+- Confirmed the updates gate is limited to Admission Updates; the three core tools remain ungated. The interface explicitly states that joining is honour-system confirmation because WhatsApp does not provide reliable membership verification to this site.
+- Found two small usability/accessibility improvements during the review and applied them on development: UTME subject-choice buttons now expose their selected state through aria-pressed in both Finder and Requirements Checker; the O'Level two-sitting grade grid now uses narrower columns below 390px to avoid a small-screen horizontal overflow at 320px.
+- Code commits for those fixes: 0fea953d235a858baac2f8095530160688664d2a, 59a147a7b373f8149fa3e3f66517b74372c65758, 88020459558c7936a19ed6d8b8dccacc7efcb0a8.
+- GitHub Actions run #203 for 88020459558c7936a19ed6d8b8dccacc7efcb0a8 was queued at the time of this log entry. Do not treat the changes as CI-validated until the run completes successfully.
+- Static code review is not a substitute for browser/device acceptance. The Worker is not deployed and D1 contains no catalogue records, so end-to-end live data flows, admin Access sign-in, and real 320px/Android visual checks cannot yet be honestly certified in Batch 1. These remain explicit release acceptance gates; do not deploy or fabricate records merely to force a green checklist.
+- Next action: confirm Actions run #203; if successful, complete the remaining code-level review and test coverage. Keep live end-to-end acceptance for the proper deployed acceptance stage once verified starter records and Cloudflare Access are ready.
