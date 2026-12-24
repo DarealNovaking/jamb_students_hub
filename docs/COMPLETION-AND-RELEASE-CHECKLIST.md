@@ -146,3 +146,11 @@ undefined
 - [ ] Obtain official UNILORIN O'Level grade-to-point conversion and scoring transformation; until then do not present its 50/30/20 weights as a complete calculator.
 - [ ] Obtain official KWASU O'Level grade conversion/transformation and exact programme-specific scored subjects; until then do not calculate the 30% O'Level component.
 - [ ] Obtain UNIJOS clarification/corrected cut-off schedule resolving the “UTME 2025/2026 admission” heading in its 2026/2027 screening notice.
+
+
+## Batch 2 — FUNAAB and FUOYE source follow-up
+
+- [ ] Obtain a current official FUNAAB confirmation that its legacy Help Desk 50:50 formula and grade conversion still apply to the relevant admission cycle; do not infer continuity from the old article.
+- [ ] Verify selected FUNAAB programmes in current IBASS and reconcile the official 2026 programme-requirements PDF.
+- [ ] Verify selected FUOYE programmes in current IBASS and resolve the official portal's O'Level core/optional-subject logic.
+- [ ] Obtain official FUOYE screening score mechanics and grade/sitting conversion; do not use secondary 60/30/10 formula claims.
