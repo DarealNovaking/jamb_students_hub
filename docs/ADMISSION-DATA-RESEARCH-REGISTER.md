@@ -364,3 +364,39 @@ The manual's general entry requirements for 100-level degree admission state a m
 
 **Data decision:** This source may support a clearly separated “general JAMB baseline” explanation in the Requirements Checker. It must not be used to infer the other four subjects for a particular course, override a one-sitting rule, waive a higher grade requirement, or replace current course-level IBASS verification. The 2027/2028 IBASS checker remains the authoritative place to test a selected institution/programme, but its interactive result must be captured and reviewed rather than inferred from the static form.
 
+
+
+## 12. Additional formula completeness checks — UNILORIN and KWASU — 24 December 2026
+
+### University of Ilorin — 2026/2027 hybrid formula is only partially calculable
+
+Official 2026/2027 pre-admission screening instructions: https://www.unilorin.edu.ng/wp-content/uploads/2026/06/Pre-admission-screening-2026.pdf
+
+The official notice explicitly gives the aggregate weights: UTME/A'Level 50%, Post-UTME screening 30%, and five relevant O'Level grades 20%. The notice does not specify how the five O'Level grades are converted into the 20-point component, nor does it give a complete grade-to-point mapping or a reproducible O'Level scoring rule.
+
+The 2025/2026 official notice also uses the same 50/30/20 weight split, which shows recurrence across two cycles but does not establish that the missing O'Level mechanics can be inferred. A secondary calculator likewise reports that only the first 80% can be worked out and that the university handles the O'Level component; this is discovery/context only, not authority for the institution's internal scoring method.
+
+**Decision:** UNILORIN may be listed as a formula-research lead, but do not present a complete aggregate calculator. Do not calculate a misleading “aggregate” out of 80 as though it were the final score. If the product later supports an explicitly named partial-component estimator, it must say that 20% is excluded and the result is not the institution's final aggregate; this requires a deliberate product decision and should not be introduced silently.
+
+Sources:
+- Official 2026/2027 notice: https://www.unilorin.edu.ng/wp-content/uploads/2026/06/Pre-admission-screening-2026.pdf
+- Official 2025/2026 notice: https://www.unilorin.edu.ng/events/2025-2026-pre-admission-screening-registration-2/
+- Secondary discovery/context only: https://skolra.ng/jamb-aggregate-calculator
+
+### Kwara State University (KWASU) — weight split confirmed, O'Level conversion missing
+
+Official 2026/2027 screening procedure: https://kwasu.edu.ng/wp-content/uploads/2026/06/20262027-KWASU-POST-UTME-REGISTRATION-AND-SCREENING.pdf
+
+The Registrar's 2026/2027 notice states an aggregate of UTME/DE score 70% and five relevant O'Level grades 30%. It also states five relevant O'Level credits at no more than two sittings, except MBBS, which requires one sitting. The notice does not give the grade conversion or a reproducible transformation for the five O'Level grades. The university's undergraduate studies page repeats the weights and sitting rule but does not add the missing scoring mechanics.
+
+**Decision:** Do not enable a full KWASU aggregate calculator until the official O'Level point mapping/transformation and exact programme-specific scored subjects are obtained. The 2026/2027 notice is previous-cycle provisional evidence only, not a confirmed 2027/2028 formula. Do not fabricate the missing 30% component.
+
+Sources:
+- Official 2026/2027 screening procedure: https://kwasu.edu.ng/wp-content/uploads/2026/06/20262027-KWASU-POST-UTME-REGISTRATION-AND-SCREENING.pdf
+- Official undergraduate studies page: https://kwasu.edu.ng/undergraduates-studies/
+
+### UNIJOS — source-label discrepancy reconfirmed
+
+The official 2026/2027 screening page is dated 10 July 2026 and invites 2026 UTME/DE candidates, but its linked departmental cut-off table is headed “UTME 2025/2026 admission”. The PDF itself repeats that heading. The official notice gives screening eligibility and cut-offs but no full aggregate formula or programme-level subject-combination dataset.
+
+**Decision unchanged:** keep UNIJOS out of the candidate-facing catalogue until the cycle-label discrepancy is clarified and complete course-level requirements/formula evidence is obtained.
