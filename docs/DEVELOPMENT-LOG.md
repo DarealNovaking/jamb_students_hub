@@ -166,3 +166,12 @@
 - The channel opens in a new tab; the visitor can confirm “I've joined — continue” to view updates. Unlock state is held only in React memory and resets on reload/closing the tab.
 - The gate clearly discloses that membership cannot be automatically verified through the ordinary channel link. It is an honour-system engagement gate, not a security boundary. No candidate accounts, phone numbers, persistent storage, paid services or unofficial verification are involved.
 - The decision and rationale are recorded in docs/PRODUCT-DECISIONS.md. Requires CI validation.
+
+
+## 2026-12-24 — Consolidated release preparation
+
+- Applied migration `0002_case_insensitive_catalogue_uniqueness.sql` to Cloudflare D1 database `jamb-match-hub-db`. Cloudflare returned success for both unique-index statements. The database contained no catalogue records, so no existing data needed reconciliation.
+- Added `docs/COMPLETION-AND-RELEASE-CHECKLIST.md`, consolidating the complete remaining work into ordered application verification, source/data verification, Cloudflare release configuration, live security/acceptance testing and handoff gates.
+- Verified GitHub Actions run #191 against development commit `e12b53cc508d672c164131e3ac50cfc3f8d97c28`: dependency installation, TypeScript typecheck, automated tests and production build all passed.
+- The current branch remains undeployed and the catalogue remains empty. The FUHSI Biochemistry 2026/2027 formula fixture is not a live programme; its application portal has closed that cycle and the IBASS course-specific cross-check is still outstanding.
+- No Cloudflare Access applications or Worker secrets were created because the Worker has no deployed hostname. No paid services, subscriptions, domains or upgrades were used.
