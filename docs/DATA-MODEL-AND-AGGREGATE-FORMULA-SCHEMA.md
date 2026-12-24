@@ -179,7 +179,7 @@ For a selected institution and programme:
 
 1. Resolve the latest applicable formula version for the current cycle and exact programme scope.
 2. Resolve mandatory eligibility rules separately.
-3. If no current formula exists, show “Current aggregate formula not verified” and do not calculate.
+3. If no formula exists for the expected cycle, use the latest complete verified official previous-cycle formula as a provisional estimate, showing its original cycle and warning. If no complete previous formula exists, show that the aggregate is unavailable and do not calculate.
 4. If the formula exists but is incomplete, identify the missing verified component/rule and do not present a final aggregate.
 5. Request only the candidate inputs used by the formula. Do not ask for Post-UTME score if there is no Post-UTME component.
 6. Validate each input against its published scale and accepted form.
