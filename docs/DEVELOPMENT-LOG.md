@@ -556,3 +556,12 @@ undefined
 - Decision: no complete KWASU aggregate calculator until official grade mapping and programme-specific scored subjects are verified. Both institutions remain previous-cycle research leads; no rule rows or catalogue migration created.
 - Reconfirmed UNIJOS's 2026/2027 notice versus its “UTME 2025/2026 admission” cut-off table heading discrepancy. It remains excluded pending official clarification.
 - Research register updated with source links, evidence gaps and explicit non-publication decisions. No application code or database changes.
+
+
+## 2026-12-24 — FUNAAB and FUOYE prospect assessment
+
+- FUNAAB's official 2026/2027 admission portal and 2026 programme-requirements PDF provide useful programme-level eligibility/subject evidence. Its official Help Desk still hosts a detailed 50:50 UTME/O'Level composite formula, including grade points and transformations, but the article is approximately nine years old and the current 2026/2027 admission portal does not confirm that it remains in force.
+- Decision: retain FUNAAB as a strong requirements-data prospect; do not reuse the legacy formula as a 2026/2027 provisional aggregate without current-cycle institutional confirmation.
+- FUOYE's official 2026/2027 portal publishes programme-level UTME/O'Level core and optional subject pools and programme minimum scores. The retrieved official material does not establish the widely circulated 60/30/10 scoring method or grade conversion; those details were found only in secondary guides.
+- Decision: retain FUOYE as a requirements-data prospect, not an aggregate-calculator candidate. Do not import secondary formula claims. Resolve O'Level optional-subject logic and complete course-level IBASS checks before publication.
+- Research register updated with official URLs, cycle caveats and explicit decisions. No catalogue migration or application/database change made.
