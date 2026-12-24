@@ -375,3 +375,13 @@ The assistant handles engineering, automated tests, technical review, source res
 - Do not create or publish a D1 programme record until this course-level IBASS evidence and a current 2027/2028 institutional notice are available and approved.
 - GitHub Actions run #225 on the latest documentation commit 5faba71fd6eefc7b73017ab39933e34b76e2478f was still in progress when this checkpoint was written; check its final status before the next release checkpoint.
 - Next assistant action after the owner evidence arrives: reconcile IBASS against the institution's 2027/2028 programme/admission notice, verify the supported data shape, and prepare the smallest candidate record for owner approval.
+
+
+## 2026-12-24 — Further JAMB 2027/2028 source check
+
+- Rechecked the current JAMB homepage and the official 2027 UTME application notice. JAMB's official notice explicitly identifies the 2027/2028 academic session and includes a 2027 IBASS QR-code reference. The homepage confirms the 2027 UTME registration window and the planned March 2027 examination window.
+- Rechecked the official IBASS Brochure by Institution listing. The listing is accessible and exposes institution names with “View Courses” actions, but a listing alone does not establish the detailed requirements for any selected programme. No new course-level IBASS result was obtained in this check.
+- The search for newly published 2027/2028 institutional rules did not surface a sufficiently complete official university notice containing a programme's current requirements and a reproducible aggregate formula. Secondary pages and generic institutional pages are not accepted as substitutes.
+- GitHub Actions Build check run #226 for commit 979f35547effd9030d1bde5e310a2b292ed1afc2 completed successfully. Install, TypeScript typecheck, automated tests and production build are therefore green for that documentation checkpoint.
+- Batch 2 remains IN PROGRESS. No 2027/2028 programme or formula is approved; D1 remains intentionally empty. No Worker deployment, paid browser automation, paid service or domain purchase occurred.
+- Next: continue monitoring official institutional publications and complete course-level IBASS checks as evidence becomes available. The earlier FUHSI manual IBASS request remains the only owner-only action; do not repeatedly ask for it while continuing other independent research.
