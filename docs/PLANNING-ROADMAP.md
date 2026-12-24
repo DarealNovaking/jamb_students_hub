@@ -232,3 +232,13 @@ No Worker has been deployed. No candidate or admission records have been inserte
 
 
 - JAMB's 2026 Policy Meeting guidelines also specify end-of-2026 admission exercise deadlines (public universities 31 October; private universities 30 November; other institutions 31 December). The first two deadlines have passed as of 24 December 2026. A generic homepage “2026/2027 admissions open” banner is not proof of a live institution application; verify any extension on the institution's own dated notice. This is recorded in the admission-data research register.
+
+
+## 2026-12-24 — Admission-cycle fallback implementation
+
+- Updated public rule resolution to select the newest cycle containing verified and published rules, rather than allowing a newer unpublished draft to suppress the previous published cycle.
+- Kept programme rule resolution cycle-consistent: UTME, O'Level and aggregate rules are not independently mixed across cycles. If a newer cycle is only partially published, missing rule types remain unavailable.
+- Added a shared expected-cycle helper and automated tests. December UTME registration maps to the following academic session; the older official cycle is identified as provisional.
+- Added explicit provisional labelling to the Requirements Checker, Aggregate Calculator and Admission Finder response/UI. Aggregate outputs based on a previous cycle are labelled provisional estimates, not confirmed current-session aggregates.
+- Owner will update the catalogue via the admin dashboard when current-cycle institutional rules are released. Publishing the new verified cycle automatically supersedes provisional previous-cycle guidance; old records remain retained.
+- No D1 data has been inserted yet. This change enables safe fallback but does not make incomplete or ambiguous old-cycle data publishable. Batch 2 continues with the source-completeness gate.
