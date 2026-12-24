@@ -183,3 +183,15 @@ These checks did not yield a complete official 2027/2028 institution/programme r
 GitHub Actions Build check run #230 passed for the exact development commit `4aa1a04a82d754a1ab9a85815f934c222c0cd81f`. The immediately preceding FUHSI screenshot-evidence commit was also green in run #229. This confirms the current docs-only research checkpoint has not broken the automated project checks; it does not constitute live browser, D1 or Access acceptance.
 
 Run #230: https://github.com/DarealNovaking/jamb_students_hub/actions/runs/51604508518
+
+
+### Prime University — programme-page detail follow-up
+
+A further check of the university's official programme pages found more detail than the general institutional page alone:
+
+- **B.Sc. Biochemistry:** minimum JAMB score 150; five O'Level credits including English Language, Mathematics, Biology, Chemistry and Physics. Source: https://primeuniversity.edu.ng/biochemistry/
+- **B.N.Sc. Nursing Science:** minimum JAMB score 150; five O'Level credits including English Language, Mathematics, Biology, Chemistry and Physics. Direct Entry page also names two A-Level passes in Chemistry and one of Biology, Zoology or Botany. Source: https://primeuniversity.edu.ng/nursing-science/
+- **B.Sc. Computer Science:** minimum JAMB score 150; five O'Level credits including English Language, Mathematics, Physics, Chemistry and one relevant science subject. Source: https://primeuniversity.edu.ng/computer-science-2/
+- **B.Sc. Business Administration:** minimum JAMB score 150; five O'Level credits including English Language, Mathematics, Economics and relevant social-science subjects. Source: https://primeuniversity.edu.ng/business-administration/
+
+These are useful institution-published programme details, but the pages do not identify the 2027/2028 cycle or provide a full UTME subject combination, sitting/examination-body policy for each programme, or aggregate formula. The university's 9 December 2026 overview itself tells candidates to confirm programme requirements and the applicable 2027/2028 cycle. The pages therefore remain **prospects requiring IBASS and current-cycle confirmation**, not approved live rules. No D1 records inserted.
