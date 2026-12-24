@@ -44,3 +44,8 @@ Stop before publishing if:
 - the dashboard asks for a paid service or upgrade.
 
 The project has a permanent **₦0/$0 spend limit**. Do not pay for a service, domain, plan, add-on or browser credits to complete an update.
+
+
+### Preserve source notes and caveats
+
+When creating or editing a programme, use the **Source notes / caveats** field to preserve contradictions, unclear wording, scope limits, and any reason a record must remain unpublished. Do not remove an existing caveat simply to make a form look complete. Recheck the official source before changing a sitting rule, subject alternative, formula or eligibility condition.
