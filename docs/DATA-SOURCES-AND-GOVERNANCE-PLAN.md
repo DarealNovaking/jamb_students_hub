@@ -402,3 +402,12 @@ The new `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` records the current official-
 - No 2027/2028 programme/formula was approved for public publication in this checkpoint. D1 must remain empty until a programme passes current-cycle source checks and the owner approves the evidence.
 
 Official references and per-institution gaps are in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`. The permanent ₦0/$0 rule remains in force; do not pay for metered browser automation or attempt unofficial hidden IBASS endpoints.
+
+
+## 18. JAMB 2026 admission deadline cross-check — 2026-12-24
+
+JAMB's 2026 Bi-Annual Report / 2026 Policy Meeting guidelines state the end-of-2026 admission exercise deadlines: public universities 31 October 2026, private universities 30 November 2026 and other institutions 31 December 2026. As at this check date, public and private university deadlines have passed. A broad homepage banner saying “2026/2027 admissions open” does not prove that a particular institution remains open or supersede the specific policy deadlines. Confirm any extension from the institution's own dated notice before publishing it.
+
+Source: https://jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62db.pdf (section 19, printed page 50).
+
+This reinforces the decision to treat the researched 2026/2027 formulas as historical only for the upcoming 2027/2028 UTME cohort. Do not publish an application as open based only on a general JAMB homepage banner.
