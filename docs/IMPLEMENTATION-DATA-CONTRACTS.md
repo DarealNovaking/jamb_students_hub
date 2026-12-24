@@ -7,7 +7,7 @@ These contracts define the JSON stored in `admission_rules.rule_data` and `aggre
 - A public tool may use only records where both `is_verified = 1` and `is_published = 1`.
 - Each rule must reference a source record with an official source URL and a checked date.
 - Candidate-facing tools resolve one newest cycle across all rule types for a programme. Only verified and published rules in that cycle are visible; a newer draft cycle blocks fallback to older published rules. Candidates never select the cycle.
-- A missing, incomplete, or unsupported rule must produce an unavailable state, never an inferred result.
+- A missing, incomplete, or unsupported rule must produce an unavailable state, never an inferred result. When the expected cycle is unpublished, the latest complete official previous-cycle rule may be used as provisional guidance, with its original cycle shown and no cross-cycle mixing.
 - Store cycle values in a consistent sortable format such as `2026/2027`.
 - Do not store candidate scores or grades in D1.
 
