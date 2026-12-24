@@ -195,3 +195,47 @@ A further check of the university's official programme pages found more detail t
 - **B.Sc. Business Administration:** minimum JAMB score 150; five O'Level credits including English Language, Mathematics, Economics and relevant social-science subjects. Source: https://primeuniversity.edu.ng/business-administration/
 
 These are useful institution-published programme details, but the pages do not identify the 2027/2028 cycle or provide a full UTME subject combination, sitting/examination-body policy for each programme, or aggregate formula. The university's 9 December 2026 overview itself tells candidates to confirm programme requirements and the applicable 2027/2028 cycle. The pages therefore remain **prospects requiring IBASS and current-cycle confirmation**, not approved live rules. No D1 records inserted.
+
+
+## 13. Previous-cycle provisional catalogue candidates — 24 December 2026
+
+The owner has confirmed that they will update the catalogue themselves when each institution publishes its new-cycle rules. Under the new fallback policy, the latest officially published previous-cycle requirements may now be prepared for publication as **provisional previous-cycle guidance**, with the source cycle displayed and an explicit warning. Do not label them as 2027/2028 verified rules.
+
+### Federal University of Science and Technology, Epe (FUSTECH) — strong 2026/2027 provisional candidate
+
+Official screening portal: https://admissions.fustech.edu.ng/ (page labels the 2026/2027 admission screening and 2026/2027 programme subject-requirement table).
+Official guidelines: https://admissions.fustech.edu.ng/applicant/guidelines
+
+The portal lists 34 undergraduate programmes and publishes programme-level UTME combinations and O'Level subject requirements. Examples:
+
+- **B.Sc. Computer Science:** UTME English, Mathematics, Physics and one of Chemistry/Biology/Agriculture. O'Level English, Mathematics, Physics and any two of Chemistry, Biology, Agriculture, Further Mathematics or Computer Studies.
+- **B.Sc. Biotechnology:** UTME English, Biology, Chemistry and Physics or Mathematics. O'Level English, Mathematics, Biology, Chemistry and Physics.
+- **B.NSc. Nursing Science:** UTME English, Physics, Chemistry and Biology. O'Level English, Mathematics, Physics, Chemistry and Biology.
+- **B.Eng. Chemical Engineering:** UTME English, Mathematics, Physics and Chemistry. O'Level English, Mathematics, Physics and any two of Chemistry, Computer Studies or Further Mathematics (the page's wording should be reviewed carefully because Chemistry is also named among the required/optional group).
+
+General eligibility on the portal: UTME minimum 185, first-choice institution, five relevant O'Level credits, one sitting, CAPS upload. The portal explicitly says results from different bodies/sittings cannot be combined. The programme page and guidelines list WAEC, NECO and NABTEB as recognised examination bodies.
+
+**Aggregate formula (fully reproducible):** UTME score / 400 × 70; plus O'Level points across five relevant programme subjects / 30 maximum × 30. Grade points: A1=6, B2=5, B3=4, C4=3, C5=2, C6=1; maximum O'Level points = 30 for five subjects. This is a 70% UTME + 30% O'Level formula. The official guidelines describe the five relevant subjects and explicitly publish the grade mapping. No separate Post-UTME score is used in the stated formula.
+
+**Source-quality note:** The main portal and guidelines currently agree on the one-sitting/no-combination policy; use the live official portal wording, not the earlier conflicting extraction that suggested otherwise. Programme-specific requirements are visible in the portal's course list. Before seeding each record, encode only unambiguous subject groups and run it through the requirements/formula test cases. Do not infer the subject list for all 34 programmes from a sample.
+
+**Decision:** This is a strong previous-cycle provisional starter source. It is eligible for structured record preparation, clearly labelled 2026/2027 provisional. No data is inserted into D1 by this research-register update alone.
+
+### FUHSI Biochemistry — previous-cycle provisional candidate, subject to record-level reconciliation
+
+Official 2026/2027 admission page: https://www.fuhsi.edu.ng/admissions.html
+
+The official page publishes 2026/2027 programme requirements and cut-offs. Its 2026/2027 Biochemistry screening formula is reproducible: UTME / 400 × 70; O'Level points / 40 × 30, with A1=8, B2=7, B3=6, C4=5, C5=4, C6=3 across the five named core subjects (English, Mathematics, Physics, Chemistry, Biology). The official page's worked example gives UTME 273 and O'Level total 24/40, producing 65.78/100. The 2026/2027 programme portal is closed, so this is strictly historical/provisional guidance, not an open application notice.
+
+The owner's 24 December IBASS screenshot showed a blank Biochemistry details panel. This remains an inconclusive IBASS attempt; it does not negate the separate 2026/2027 official FUHSI admission-page evidence. The old-cycle rule can be presented only with the source cycle and provisional warning. Reconcile the precise Biochemistry row in the official institutional page before creating the record; do not assume that the general UTME combination applies to every FUHSI programme.
+
+**Decision:** potential provisional record; not yet inserted. Keep its formula distinct from FUSTECH's grade-point mapping.
+
+### Other institutions retained as research leads only
+
+- FUMMSA 2026/2027 publishes a 50% UTME + 50% O'Level aggregate, but the official notice does not provide the O'Level grade conversion/scoring mechanics. Do not automate its aggregate until the missing transformation is established.
+- KWASU 2026/2027 publishes 70% UTME/DE + 30% O'Level but the screening notice does not provide a complete grade-point mapping and subject selection rule. Do not automate the aggregate yet.
+- UNILORIN 2026/2027 publishes UTME/A'Level 50%, Post-UTME 30%, O'Level 20%, but the complete transformations are not established. Do not automate yet.
+- FUSTECH's previous conflicting sitting wording is superseded for this research by the currently accessible official portal/guideline, which states one sitting and no combination. Recheck at data-entry time and retain the exact source URLs.
+
+**Batch 2 decision:** FUSTECH is the first strong previous-cycle provisional catalogue candidate. FUHSI Biochemistry is a second potential candidate pending precise course-row reconciliation. Batch 2 remains open until the initial programme records are fully structured, tested and owner-reviewed; Batch 3 population/integration must not begin with incomplete formulas or ambiguous requirements.
