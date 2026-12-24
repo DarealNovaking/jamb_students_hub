@@ -614,3 +614,14 @@ undefined
 - The notice does not provide course-specific UTME combinations, the remaining three O'Level subjects for each programme, or a complete aggregate formula. The 180 figure is a screening eligibility floor, not a departmental admission cut-off or admission guarantee.
 - Decision: no FUTA migration or programme rule rows created. Keep as a research lead until current IBASS and course-specific official evidence are obtained. Do not infer programme subjects or aggregate mechanics.
 - Research register updated. No D1 changes, deployment, publication, spend or merge to `main`.
+
+
+### Batch 2 handoff snapshot — 24 December 2026
+
+- Draft migrations prepared: `0005_funaab_utme_drafts.sql` (10 programmes / 10 UTME rules) and `0006_fuoye_utme_drafts.sql` (3 programmes / 3 UTME rules). Integrity tests were added for both.
+- Both migrations deliberately omit unsupported O'Level and aggregate rules. All inserted institution/programme/rule rows are unpublished. Neither migration has been applied to remote D1.
+- FUNAAB and FUOYE findings, exclusions and follow-up requirements are in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`; the consolidated release checklist has matching checkpoints.
+- FUTA's 2026/2027 notice is recorded as a research lead only; no FUTA catalogue records were created from a general screening notice.
+- Latest checklist commit: `babb32d28af7e26c221bac10c07d56adce3a5af5`. No Actions run was returned for that documentation commit at the time of this check. The most recent observed workflow attempts (#337–#340) failed before any workflow steps and have no downloadable logs; cause remains unknown.
+- Earlier confirmed run #311 passed on its exact FUTMINNA test commit only. Do not describe the new FUNAAB/FUOYE migrations or latest branch head as CI-validated.
+- Still on `development`; `main` unchanged. No deployment, Access app/secrets, spend or candidate-facing publication.
