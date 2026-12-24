@@ -385,3 +385,12 @@ The assistant handles engineering, automated tests, technical review, source res
 - GitHub Actions Build check run #226 for commit 979f35547effd9030d1bde5e310a2b292ed1afc2 completed successfully. Install, TypeScript typecheck, automated tests and production build are therefore green for that documentation checkpoint.
 - Batch 2 remains IN PROGRESS. No 2027/2028 programme or formula is approved; D1 remains intentionally empty. No Worker deployment, paid browser automation, paid service or domain purchase occurred.
 - Next: continue monitoring official institutional publications and complete course-level IBASS checks as evidence becomes available. The earlier FUHSI manual IBASS request remains the only owner-only action; do not repeatedly ask for it while continuing other independent research.
+
+
+## 2026-12-24 — Owner's FUHSI Biochemistry IBASS screenshot reviewed
+
+- Owner supplied a screenshot after opening JAMB IBASS → Brochure by Institution → Federal University of Health Sciences, Ila-Orangun → Biochemistry → View Details.
+- The modal displays the Biochemistry heading and tabs/sections for Direct Entry Requirements and O'Level, but the content area is blank. No subject combination, O'Level subjects/grades, sitting rule or Direct Entry requirements are visible.
+- Classified the course-level IBASS attempt as inconclusive/unavailable. A blank panel does not mean the course has no requirements. No empty rule set or guessed requirements will be inserted into D1.
+- Updated the admission data research register with the screenshot finding. FUHSI remains historical formula test fixture only; no 2027/2028 requirements/formula is approved.
+- Next: continue with other official institutional sources; recheck IBASS later or use an independently published current official course-level source if one becomes available. Batch 2 remains in progress.
