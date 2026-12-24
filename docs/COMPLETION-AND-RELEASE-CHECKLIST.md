@@ -154,3 +154,16 @@ undefined
 - [ ] Verify selected FUNAAB programmes in current IBASS and reconcile the official 2026 programme-requirements PDF.
 - [ ] Verify selected FUOYE programmes in current IBASS and resolve the official portal's O'Level core/optional-subject logic.
 - [ ] Obtain official FUOYE screening score mechanics and grade/sitting conversion; do not use secondary 60/30/10 formula claims.
+
+
+## Batch 2 — FUNAAB draft checkpoint — 24 December 2026
+
+- [x] Prepare ten source-linked, unpublished 2026/2027 UTME-only drafts from FUNAAB's official programme-requirements PDF.
+- [x] Add migration integrity tests for programme/rule counts, source/cycle linkage, exact supported subject combinations and unpublished state.
+- [x] Record why no O'Level rules or aggregate formula were added: examination-body/combined-result details are incomplete for the current O'Level schema, and the 50:50 formula is from a legacy Help Desk article not confirmed by the current admission portal.
+- [ ] Complete current-cycle IBASS checks for the ten selected programmes before considering any record for candidate-facing publication.
+- [ ] Owner review the previous-cycle source records and approve any future publication; the 2026/2027 drafts must remain clearly labelled provisional if used while 2027/2028 details are unpublished.
+- [ ] Obtain authoritative current/previous-cycle O'Level exam-body and combined-result details before adding FUNAAB O'Level rules.
+- [ ] Obtain current-cycle official confirmation of the aggregate formula and its scoring mechanics before enabling the FUNAAB Aggregate Calculator.
+- [ ] Confirm a successful GitHub Actions run on the latest development branch head. Runs #327 (including failed-job rerun) and #328 failed before producing workflow steps; no root cause has been established. Do not treat them as code-test failures or passes.
+- [ ] Keep migration 0005 unapplied to remote D1 and all draft records unpublished until the data-readiness gates are met.
