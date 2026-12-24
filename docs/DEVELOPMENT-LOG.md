@@ -482,3 +482,6 @@ undefined
 
 - Added `docs/OWNER-DATA-UPDATE-GUIDE.md` and linked it from README. It explains how to add a new academic cycle through the admin dashboard while preserving historical records, using separate official sources per rule type, keeping partial/incomplete data safe, and publishing only evidence-backed rules.
 - The guide makes the owner's planned maintenance straightforward: when new institution rules are released, create a new cycle record rather than overwriting the previous session. The public tools automatically select the latest verified/published cycle without mixing rule types.
+
+
+- Added a migration-integrity test for FUSTECH seed 0003. It checks the ten programme records, 30 source-linked rule rows, 20 formula components, unpublished status, one-sitting/no-combination values and the retained source caveat. This guards the draft seed structure without applying it to remote D1.
