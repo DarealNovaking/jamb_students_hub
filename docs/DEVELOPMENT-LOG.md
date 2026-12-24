@@ -526,3 +526,6 @@ undefined
 - Migration 0004 and its test are committed on development; not applied to remote D1. Await GitHub Actions validation before treating the draft seed as accepted.
 - Source references: https://eportal.futminna.edu.ng/ePortal_V2/utme/index.php ; https://futminna.edu.ng/2026-2027-pre-admission-screening-exercise-2026-utme-de/ ; https://futminna.edu.ng/apply-to-futminna/.
 - No deployment, candidate-facing publication, spend or merge to main.
+
+
+- GitHub Actions Build check run #311 passed on the commit containing migration 0004 and its integrity test (8690e0a50860d1791e0800a8ea9066da7f22a96e): TypeScript typecheck, complete automated test suite, and production build all succeeded. The draft migration remains unapplied to remote D1.
