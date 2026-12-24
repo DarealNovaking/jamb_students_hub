@@ -529,3 +529,13 @@ undefined
 
 
 - GitHub Actions Build check run #311 passed on the commit containing migration 0004 and its integrity test (8690e0a50860d1791e0800a8ea9066da7f22a96e): TypeScript typecheck, complete automated test suite, and production build all succeeded. The draft migration remains unapplied to remote D1.
+
+
+## 2026-12-24 — UNIJOS source-quality recheck and CI closeout
+
+- Rechecked the official UNIJOS 2026/2027 screening notice dated 10 July 2026 and its linked screening PDF. They state first-choice eligibility, a general UTME minimum of 180 subject to programme thresholds, and a July–September 2026 registration window.
+- The departmental cut-off table contains an internal cycle-label conflict: the 2026/2027 screening notice is dated for the 2026 UTME exercise, but the cut-off table heading says “UTME 2025/2026 admission”. The notice also supplies no reproducible aggregate formula or complete programme-level UTME subject combinations.
+- Decision: UNIJOS remains a research lead only. Do not publish the thresholds as unqualified 2026/2027 rules or create calculator entries until the cycle-label conflict is clarified and course-level IBASS/official formula evidence is complete.
+- Research register now records the discrepancy and corrects the previous-cycle fallback instruction: where the current cycle is unpublished, use the latest officially published previous-cycle guidance provisionally when supported, clearly cycle-labelled and caveated; never fabricate missing mechanics or mix cycles.
+- GitHub Actions documentation runs #315 and #316 both completed successfully on commits `b0673cc58587f81ad6571882b78608f6935b17ca` and `b41f5af65f995a0edf27ae974aea4bd8c8c887e2`.
+- No remote D1 migration, deployment, candidate-facing publication, spend or merge to `main`.
