@@ -85,3 +85,11 @@ Everything else above is engineering, verification, testing or release preparati
 - Latest code checkpoint: 88020459558c7936a19ed6d8b8dccacc7efcb0a8.
 - CI run #203 was queued when this checkpoint was written; confirm its final result before treating these changes as validated.
 - Live browser/device and real-record acceptance remain pending because there is no deployed Worker and the D1 catalogue is intentionally empty. Do not mark those items complete based on static review.
+
+
+## Batch 1 follow-up — Aggregate search feedback
+
+- Aggregate Calculator now displays a clear empty state after a search returns no published programmes.
+- Code commit: a6f22780797c127bfdbc28fc28aa6965901395a3.
+- CI run #206 was queued at the time of this note; verify before marking this fix validated.
+- Browser/device and live API acceptance remain assigned to the deployed acceptance batch, because the Worker is not deployed and D1 has no verified catalogue rows yet.
