@@ -579,3 +579,11 @@ undefined
 - Earlier run #311 remains a confirmed pass on its exact FUTMINNA code/test commit, but the new FUNAAB migration/test and subsequent documentation commits still require a successful CI run on the latest branch head.
 - No migration has been applied to remote D1. No catalogue data has been published. No Worker deployment, Access configuration, spend or merge to `main`.
 - Next: complete the release checklist/handoff update, inspect the latest Actions attempt after the final docs commit, and continue source-backed requirements research without adding unsupported formula/O'Level data.
+
+
+### CI follow-up — latest FUNAAB draft head
+
+- Checked Build check runs #329–#334 for the migration, integrity test and documentation commits. All six completed with failure before any workflow step was reported; job records contain no step list/log URL, and the job-log endpoint has no downloadable log blob.
+- Run #334 is associated with the latest checklist commit `b9f6a5cb174591c737d7c97c4aabcdfa27cf94a1`. Its job record is also a pre-step failure, not a reported TypeScript, test or build error.
+- This repeated pattern suggests a GitHub Actions execution/runner-stage problem, but the available evidence does not identify its cause. No root cause is asserted. Do not repeatedly rerun the same failed attempts.
+- The earlier confirmed run #311 still validates only the exact earlier FUTMINNA commit; it does not validate migration 0005 or the latest branch head.
