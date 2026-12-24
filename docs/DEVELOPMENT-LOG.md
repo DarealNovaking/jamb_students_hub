@@ -124,3 +124,12 @@
 - The new navigation code is on `development`; its GitHub Actions run #128 is in progress. Do not call this change validated until the run completes.
 
 - GitHub Actions Build check run #128 on navigation commit `64d783bcd21dc1c0ad775aab5bc6d87158f561cf` completed successfully: install, TypeScript typecheck, automated tests and production build all passed.
+
+
+## 2026-12-24 — Migration CI and release-gate checkpoint
+
+- GitHub Actions Build check run #173 on migration commit `2c8809229dd6a681ba5af49b88cbee7b453d17c9` completed successfully. Dependency installation, TypeScript typecheck, automated tests and production build all passed.
+- The development branch contains two subsequent documentation-only commits updating the implementation data contract and planning roadmap to record the grade-scale, atomic audit and catalogue uniqueness safeguards.
+- Re-reviewed the Worker route boundaries and shared aggregate validation. Public Finder, Requirements Checker and Aggregate Calculator resolve the newest cycle across the programme's complete rule set and fail closed when a newer cycle is incomplete; direct programme lookups also require a published institution and currently offered, published programme.
+- Confirmed the new case-insensitive catalogue indexes match the admin API's institution/programme/campus identity checks. The migration remains unapplied; D1 still has no pilot records, so it can be applied safely before any import.
+- No live Worker deployment, Access application, candidate data import or paid service was created as part of this checkpoint. Deployment remains blocked on the verified starter dataset and final security/acceptance checks.
