@@ -144,3 +144,42 @@ The owner opened the official JAMB IBASS Brochure by Institution page, selected 
 **Evidence outcome:** The interactive course-detail panel was reached, but it returned no visible requirements in this capture. This is not evidence that Biochemistry has no requirements. Treat the IBASS course-level check as **attempted but inconclusive / unavailable**, not as a verified empty rule set. Do not encode empty requirements or infer missing details from the 2026/2027 institutional page. Recheck the panel later or seek a separate current official JAMB/institution source that independently supplies the same course-level details.
 
 Screenshot supplied by owner: `Screenshot_20261224-152528.jpg` (conversation attachment; 24 December 2026).
+
+
+## 11. Additional official 2027/2028 institution prospect checks — 24 December 2026
+
+### Prime University Abuja — prospect only
+
+Official page (published 9 December 2026): https://primeuniversity.edu.ng/why-choose-prime-university-abuja/
+
+The page lists undergraduate programmes across Science and Computing, Social and Management Sciences, Law and Allied Medical Sciences, including Computer Science, Software Engineering, Cyber Security, Biochemistry, Microbiology, Nursing Science and Public Health. It states a general minimum UTME score of 150 and five relevant O'Level credits, ordinarily within two sittings. The same page explicitly cautions candidates to confirm the requirements applicable to their chosen programme and the 2027/2028 cycle.
+
+**Missing:** course-specific IBASS UTME subject combinations, exact O'Level subjects/grade rules, programme-specific cut-offs and a reproducible aggregate formula. The general entry statement is not enough to configure a Requirements Checker or Aggregate Calculator record.
+
+**Decision:** prospect only. No D1 institution/programme/rule rows approved from this page.
+
+### Ekiti State University (EKSU) — newly approved programme prospect
+
+Official announcement (30 October 2026): https://eksu.edu.ng/eksu-gets-nuc-approval-for-industrial-mathematics-criminology-others/
+
+EKSU reports NUC approval for six new full-time programmes to commence from the 2027/2028 academic session: B.A. Christian Theology; B.Sc. Transport Management; B.Sc. Security and Investment Management; B.Sc. Information and Communication Technology; B.Sc. Industrial Mathematics; and B.Sc. Criminology. The announcement confirms programme approval/commencement but does not state UTME combinations, O'Level requirements, programme cut-offs or aggregate scoring.
+
+**Decision:** useful catalogue-discovery lead only. Verify each programme in current JAMB IBASS and obtain EKSU's official 2027/2028 admission/screening instructions before creating any candidate-facing record.
+
+### UNIZIK — inconsistency rechecked
+
+Official page: https://www.unizik.edu.ng/admissions
+
+The page continues to claim “2027/2028 admissions now open” but its calendar lists UTME in February 2026, Post-UTME in April 2026, application deadline 30 August 2026 and resumption in October 2026. These dates do not align with the 2027 UTME registration window for the 2027/2028 candidate cycle. It also provides only broad requirements and no reproducible aggregate formula.
+
+**Decision:** rejected as current-cycle evidence pending a corrected, properly dated Registrar/admissions notice and course-level IBASS verification.
+
+### Current search outcome
+
+These checks did not yield a complete official 2027/2028 institution/programme record with course-specific requirements and a reproducible aggregate formula. Prime University and EKSU remain prospects; UNIZIK remains rejected pending correction. Do not populate D1 from these discovery pages. Batch 2 remains IN PROGRESS.
+
+## 12. Latest CI verification — 24 December 2026
+
+GitHub Actions Build check run #230 passed for the exact development commit `4aa1a04a82d754a1ab9a85815f934c222c0cd81f`. The immediately preceding FUHSI screenshot-evidence commit was also green in run #229. This confirms the current docs-only research checkpoint has not broken the automated project checks; it does not constitute live browser, D1 or Access acceptance.
+
+Run #230: https://github.com/DarealNovaking/jamb_students_hub/actions/runs/51604508518
