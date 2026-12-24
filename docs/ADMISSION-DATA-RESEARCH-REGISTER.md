@@ -354,3 +354,13 @@ The notice states that candidates must have selected UNIJOS as first choice, giv
 **Source-quality caveat:** although the notice is dated 10 July 2026 and invites 2026 UTME candidates for the 2026/2027 screening exercise, the cut-off table heading in the page/PDF refers to “UTME 2025/2026 admission”. This internal cycle-label inconsistency must be resolved before treating any individual threshold as a verified 2026/2027 rule. The separate 2026/2027 screening PDF establishes screening eligibility and cut-off figures but does not provide a complete aggregate formula or programme-level UTME subject combinations. A search also surfaced individual departmental pages (for example, Accounting) and a Biochemistry handbook, but those pages/documents are not a complete, current-cycle programme dataset and do not establish a 2026/2027 aggregate method.
 
 **Decision:** Do not prepare UNIJOS calculator records or publish the cut-off table as unqualified current guidance. Retain it as a source-backed research lead with an explicit cycle-label discrepancy. Obtain a corrected official cut-off schedule or written clarification, verify programme-level UTME/O'Level requirements in current IBASS, and locate a complete official aggregate formula before creating corresponding rules. The 2026/2027 screening window is historical/closed; it must not be presented as an open 2027/2028 application.
+
+
+### JAMB 2026 Training Manual — general O'Level baseline for provisional guidance
+
+Official 2026 JAMB Training Manual: https://jamb.gov.ng/PDFs/2026/2026%20TRAINING%20MANUAL%20%20final.pdf
+
+The manual's general entry requirements for 100-level degree admission state a minimum of five O'Level credit passes in English and other relevant subjects, obtained in no more than two sittings. It also states that Mathematics is mandatory for Science/Technology and Social Science programmes. This is a general JAMB baseline, not a replacement for programme-specific IBASS requirements or stricter institutional conditions. The manual is for the 2026 cycle and must be labelled as previous-cycle general guidance if used while 2027/2028-specific information is unpublished.
+
+**Data decision:** This source may support a clearly separated “general JAMB baseline” explanation in the Requirements Checker. It must not be used to infer the other four subjects for a particular course, override a one-sitting rule, waive a higher grade requirement, or replace current course-level IBASS verification. The 2027/2028 IBASS checker remains the authoritative place to test a selected institution/programme, but its interactive result must be captured and reviewed rather than inferred from the static form.
+
