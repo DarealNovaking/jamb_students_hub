@@ -158,3 +158,11 @@
 - The public feed explains that passed-deadline notices are hidden pending recheck, and reminds candidates that an official extension may exist and the original source must be checked.
 - This is a conservative visibility safeguard, not an automatic declaration that a notice is expired. The owner must verify any extension or replacement before updating and republishing it.
 - No database records were added or changed. Changes remain on the development branch and require CI validation.
+
+
+## 2026-12-24 — One-visit WhatsApp updates gate
+
+- Added a WhatsApp invitation gate to the Admission Updates section only. Admission Finder, Aggregate Calculator and Requirements Checker remain ungated.
+- The channel opens in a new tab; the visitor can confirm “I've joined — continue” to view updates. Unlock state is held only in React memory and resets on reload/closing the tab.
+- The gate clearly discloses that membership cannot be automatically verified through the ordinary channel link. It is an honour-system engagement gate, not a security boundary. No candidate accounts, phone numbers, persistent storage, paid services or unofficial verification are involved.
+- The decision and rationale are recorded in docs/PRODUCT-DECISIONS.md. Requires CI validation.
