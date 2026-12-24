@@ -33,7 +33,7 @@ function UtmeSubjectCheck({ rule, chosen, onChosenChange }: { rule: PublishedReq
     <div className="subject-grid">{subjectChoices.map(subject => <button type="button" key={subject} className={chosen.includes(subject) ? "subject selected" : "subject"} aria-pressed={chosen.includes(subject)} onClick={() => toggle(subject)}>{chosen.includes(subject) ? "✓ " : "+ "}{subject}{normalize(subject) === "englishlanguage" ? " · compulsory" : ""}</button>)}</div>
     <button className="secondary-action" type="button" disabled={chosen.length !== 4} onClick={() => setChecked(true)}>Check my combination</button>
     {checked && <p className={missing.length === 0 && missingAlternatives.length === 0 ? "check-pass" : "check-warning"}>{missing.length === 0 && missingAlternatives.length === 0 ? "Your selected subjects satisfy the published combination for this programme." : `This combination does not match the published rule. ${missing.length ? `Required subjects missing: ${missing.join(", ")}. ` : ""}${missingAlternatives.length ? "Choose at least one subject from each accepted alternative group." : ""}`}</p>}
-    <small>Based on the institution's published requirement for {rule.applicable_cycle}; not a guarantee of admission.</small>
+    <small>Based on the institution's published requirement for {rule.applicable_cycle}; not a guarantee of admission.</small>{rule.is_provisional && <p className="check-warning">Provisional guidance: this is the latest official previous-cycle rule available. Confirm with the institution when the new session requirements are released.</p>}
   </div>;
 }
 
@@ -131,7 +131,7 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
       <h2>{selected.programme}</h2>
       {loading && <p className="muted">Loading verified requirements…</p>}
       {!loading && rules.length === 0 && !error && <p className="muted">No verified requirements are available yet.</p>}
-      {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A current, verified UTME subject-combination rule is not available for this admission cycle. Older-cycle rules will not be substituted.</p></article>}
+      {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A current, verified UTME subject-combination rule is not available for this admission cycle. Previous-cycle official rules may be shown as provisional guidance when newer-cycle rules have not yet been published.</p></article>}
       {!rules.some(rule => rule.rule_type === "olevel") && <article className="requirement-card"><div className="requirement-heading"><strong>O'Level requirements</strong><span>Not verified</span></div><p>A current, verified O'Level rule is not available for this admission cycle. Older-cycle rules will not be substituted.</p></article>}
       {rules.map(rule => {
         const data = parseRule(rule.rule_data);
