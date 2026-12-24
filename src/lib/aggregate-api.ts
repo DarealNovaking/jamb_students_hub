@@ -4,6 +4,7 @@ export type PublishedAggregateFormula = {
   sourceTitle: string;
   sourceUrl: string;
   sourceCheckedAt: string;
+  isProvisional: boolean;
   components: FormulaComponent[];
 };
 export type AggregateCalculationResponse = {
