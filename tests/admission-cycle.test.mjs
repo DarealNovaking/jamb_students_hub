@@ -13,5 +13,6 @@ test("marks older official cycles provisional, but not the expected cycle", () =
   const now = new Date("2026-12-24T12:00:00Z");
   assert.equal(isProvisionalAdmissionCycle("2026/2027", now), true);
   assert.equal(isProvisionalAdmissionCycle("2027/2028", now), false);
+  assert.equal(isProvisionalAdmissionCycle("2028/2029", now), true);
   assert.equal(isProvisionalAdmissionCycle("bad-cycle", now), true);
 });
