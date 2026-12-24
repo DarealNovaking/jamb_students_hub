@@ -1,0 +1,87 @@
+# Admission Data Research Register
+
+**Research checkpoint:** 24 December 2026  
+**Branch:** `development`  
+**Purpose:** Record the official evidence checked for the first admission-data release. This register is deliberately conservative. A source being official does not automatically make its rules current, complete or supported by the website.
+
+## 1. Current cycle position
+
+JAMB's official 2027 UTME application notice states that the examination is for admission into the **2027/2028 academic session**. It gives the UTME registration period as 7 December 2026–17 January 2027 and e-PIN vending as 3 December 2026–15 January 2027. JAMB's homepage currently presents the 2027/2028 UTME registration alongside a 2026/2027 admissions banner.
+
+Sources:
+- 2027 UTME application notice: https://www.jamb.gov.ng/uploads/news/4e9e0d7e-3c1c-48ad-8c50-36264d9670b0.pdf
+- JAMB current homepage: https://www.jamb.gov.ng/
+- JAMB news page: https://jamb.gov.ng/News
+
+**Data decision:** Treat 2027/2028 as the upcoming/current candidate-preparation cycle for people registering for the 2027 UTME. Do not display a 2026/2027 institution formula or cut-off as a current 2027/2028 rule. Keep older records historical and cycle-labelled unless a new official notice explicitly confirms the same rule for 2027/2028.
+
+## 2. JAMB / IBASS findings
+
+### Eligibility Checker
+
+Official live checker: https://eligibility.jamb.gov.ng/
+
+The current page requires selection of entry mode, institution details and programme, then accepts O'Level credits/passes and UTME subject choices. English Language is selected by default. The page is interactive; its static web view does not expose the selected institution/programme result or the complete rule payload.
+
+### Brochure by Institution
+
+Official page: https://ibass.jamb.gov.ng/brochure-by-institution
+
+The page lists institutions and a “View Courses” action, but it requires JavaScript to render the course details. The page extraction does not expose a reliable full programme/rule dataset. Do not scrape hidden endpoints, assume a bulk export/API exists, or claim a course-specific IBASS check was completed from the listing alone.
+
+### Important JAMB data-quality warning
+
+JAMB's 16 November 2026 Bulletin records the Registrar saying that, at that point, **50% of universities on record had not updated their IBASS requirements**. JAMB had extended the update deadline to 27 November 2026. The bulletin asks institutions to keep programme offerings, admission requirements and subject combinations current.
+
+Source: https://www.jamb.gov.ng/uploads/bulletins/acda093c-80ff-4de6-b5d9-0eb7377325dd.pdf (see the article on regular updating of institutional/programme information, page 5 of the bulletin).
+
+The deadline has passed, but the research did not find an official JAMB statement confirming the percentage of institutions that actually completed updates after 27 November. Therefore:
+- Do not assume every institution's IBASS entry is now current.
+- Check the exact programme in IBASS before approving any programme rule.
+- Record the institution, programme, entry mode, visible requirements, check date and any discrepancy with the institution's current notice.
+- If the interactive check cannot be completed or captured, leave that programme unverified. Do not substitute an old PDF or a search-result snippet.
+
+## 3. Institution evidence register
+
+The sources below were checked as official institutional sources. Most are **2026/2027** documents. They are useful historical evidence and formula-engine test cases, but are not approved as 2027/2028 live data.
+
+| Institution / source | What the official source establishes | Missing, conflicting or stale items | Current decision |
+|---|---|---|---|
+| **FUHSI — B.Sc. Biochemistry**. https://fuhsi.edu.ng/admissions.html and https://fuhsi.edu.ng/academics/programmes/biochemistry/ | 2026/2027 UTME/O'Level requirements and a complete 70/30 aggregate formula; grade points and worked example are recorded in the data governance plan. | 2026/2027 application portal is closed; no completed course-specific IBASS result is recorded; no 2027/2028 formula/notice has been confirmed. | **Historical formula test fixture only. Not live for 2027/2028.** Recheck IBASS and the new cycle's notice before activation. |
+| **FUMMSA**. https://fummsa.edu.ng/federal-university-of-medicine-and-medical-sciences-abeokuta-fummsa-2026-2027-admissions-and-eligibility-criteria/ | 2026/2027 notice gives minimum UTME 200, first-choice requirement, five named O'Level subjects, WAEC/NECO only, one sitting for listed medical programmes and up to two for others; aggregate described as 50% UTME + 50% O'Level. | O'Level scoring scale/grade conversion and exact scoring mechanics are not given in the notice; 2027/2028 rules not confirmed. | **Do not enable aggregate calculator.** Requirements may be considered only after 2027/2028 notice and course-specific IBASS verification. |
+| **FUSTECH, Epe**. https://admissions.fustech.edu.ng/applicant/guidelines | 2026/2027 guideline describes UTME /400 × 70 and five O'Level subject points contributing 30; grade mapping A1=6 through C6=1; minimum score and general eligibility are stated. | The guideline says maximum one sitting, while another passage mentions uploading first and second sitting results; programme-specific scored subjects need confirmation. The 2026/2027 portal/session status and 2027/2028 status need rechecking. | **Historical formula/schema test only.** Do not publish until the sitting-rule ambiguity, exact programme subjects, IBASS and new-cycle formula are confirmed. |
+| **University of Ilorin**. https://www.unilorin.edu.ng/wp-content/uploads/2026/06/Pre-admission-screening-2026.pdf | 2026/2027 notice states 50% UTME/A'Level, 30% Post-UTME and 20% for five relevant O'Level grades. | Component transformations, exact grade conversion and details needed for a reproducible calculation are incomplete in the extracted notice/research. No 2027/2028 confirmation. | **No live calculator.** Keep as hybrid-formula research case only. |
+| **KWASU**. https://kwasu.edu.ng/wp-content/uploads/2026/06/20262027-KWASU-POST-UTME-REGISTRATION-AND-SCREENING.pdf | 2026/2027 notice states 70% UTME/DE + 30% five relevant O'Level grades; five relevant credits at up to two sittings, with MBBS one sitting. | O'Level grade conversion and exact programme-specific scored subjects need confirmation. No 2027/2028 confirmation. | **No live calculator.** Keep as historical formula research case only. |
+| **UNILAG**. https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/ | 2026/2027 notice confirms screening eligibility and registration period. | The located 2026/2027 notice does not establish the aggregate formula. The 50/20/30 formula found elsewhere is 2025/2026 and must not be reused. No 2027/2028 formula confirmed. | **Formula unavailable.** Do not calculate. |
+| **FUTA**. https://futa.edu.ng/news/1399-extension-of-registration-for-screening-exercise-for-utme-and-direct-entry-candidates-for-the-2026-2027-undergraduate-admissions | 2026/2027 notice gives screening eligibility and registration details. | It calls the process “Post-UTME screening” but the located notice does not state scoring components or an aggregate formula. No 2027/2028 formula confirmed. | **Formula unavailable.** Do not infer a test or formula from the exercise label. |
+| **FUOYE**. https://fuoye.edu.ng/programme-minimum-entry-score-for-2026-2027-admission/ | 2026/2027 programme-specific minimum entry scores/cut-offs are published. | A minimum score list is not a complete UTME/O'Level rule set or aggregate formula. No 2027/2028 confirmation. | **Historical cut-off evidence only.** Not a current Finder threshold for 2027/2028. |
+| **UNN**. https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/ | 2026/2027 notice gives first-choice and minimum score eligibility, with screening dates. | No aggregate scoring formula in the located notice; no 2027/2028 confirmation. | **Historical eligibility notice only.** No calculator. |
+| **LASU**. https://www.services.lidc.lasu.edu.ng/admissionscreening/ | Official portal displays 2026/2027 minimum UTME score and first-choice/O'Level upload conditions. | No 2027/2028 rule set or complete aggregate formula confirmed. | **Historical eligibility evidence only.** No calculator. |
+
+## 4. Search-result caution
+
+A UNIZIK page surfaced in search with a “2027/2028 admissions now open” heading, but its displayed calendar includes dates in February–October 2026 and other inconsistencies. It is not accepted as evidence for a 2027/2028 admission rule until the institution's actual current notice/portal and JAMB IBASS entry agree.
+
+Search result checked: https://www.unizik.edu.ng/admissions
+
+This illustrates why search snippets and page headings cannot be imported directly into the catalogue.
+
+## 5. What is safe to build into the catalogue now?
+
+At this checkpoint, **no 2027/2028 institution/programme record is approved for public publication**. This is not a failure of the project; it is the correct result of the source gate. The JAMB 2027/2028 UTME registration is underway, but the institution-specific 2027/2028 requirements and formulas needed for a reliable Finder/Calculator have not yet been verified through the official sources checked here.
+
+The existing FUHSI formula remains a regression fixture for arithmetic only. The other 2026/2027 cases remain historical research examples. D1 should remain empty until a programme passes all required checks.
+
+## 6. Batch 2 completion work still required
+
+1. Complete a real course-specific IBASS eligibility check for each proposed programme. The page listing or a search result is not enough.
+2. Recheck each institution's 2027/2028 official admissions notice/portal as it is published.
+3. Compare IBASS and institution-specific current requirements, resolving any discrepancy before encoding.
+4. Verify every O'Level condition against the website's currently supported rule model. Keep unsupported alternatives, passes, subject-specific thresholds and complex sitting policies unpublished.
+5. Verify the full aggregate formula, exact scored subjects, grade map, input scales, transformations, course variations and rounding rules before enabling a calculator.
+6. Prepare a small starter set only from programmes that pass the above. If the new cycle's rules are not yet published, leave the catalogue empty rather than reusing 2026/2027 rules.
+7. Owner reviews the evidence register and approves the official source evidence before any candidate-facing publication.
+
+## 7. Zero-cost constraint
+
+The official interactive IBASS result could not be fully extracted through static page access. A paid/credit-metered browser automation route is not authorised under the project's permanent ₦0/$0 ceiling. Do not purchase credits, subscribe, activate a trial or use an unofficial hidden endpoint. If a specific interactive check needs the account owner's browser, ask only for that one necessary action and provide the exact steps; otherwise continue with other independently verifiable research.
