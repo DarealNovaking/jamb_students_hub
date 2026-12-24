@@ -363,3 +363,6 @@ The assistant handles engineering, automated tests, technical review, source res
 - Prime University Abuja's official 9 December 2026 page lists programmes and a general minimum UTME score of 150 plus five relevant O'Level credits, but it does not supply course-specific IBASS combinations or an aggregate formula. Added it to the prospect list only; no rule was approved for publication.
 - UNIZIK's official admissions page labels itself 2027/2028 but lists UTME/screening/deadline/resumption dates in February–October 2026, which conflict with the current 2027 UTME timeline. Rejected it as current-cycle evidence pending a properly dated official notice and IBASS confirmation.
 - Updated `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with both decisions. No D1 records inserted.
+
+
+- Additional official JAMB policy check: the 2026 Bi-Annual Report's 2026 Policy Meeting guidelines state admission-exercise deadlines of 31 October 2026 for public universities, 30 November 2026 for private universities and 31 December 2026 for other institutions. As at 24 December, the public/private deadlines have passed. The generic homepage “2026/2027 admissions open” banner is not enough to mark any institution's application open. Added this distinction to the admission-data research register.
