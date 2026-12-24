@@ -318,3 +318,12 @@ The official B.Sc. Biochemistry programme page independently confirms UTME subje
 **Pilot status:** FUHSI B.Sc. Biochemistry is the first strong complete-formula pilot candidate. Final activation remains subject to a current JAMB IBASS cross-check and owner verification. The 2026/2027 application portal is closed to new applications, so display the formula and departmental cut-off only with the 2026/2027 cycle label; do not imply applications are open. The published 2026/2027 Biochemistry cut-off is 50.3% for merit and the listed catchment columns. It is a cycle-specific reference, not a prediction or admission guarantee.
 
 **Acceptance test:** Reproduce FUHSI's published example exactly to two displayed decimal places: (273/400 × 70) + (24/40 × 30) = 65.78/100. Keep internal precision until display rounding.
+
+
+## Previous-cycle fallback and owner maintenance
+
+When the expected admission cycle's official rules have not yet been published, candidate tools may use the latest officially published previous-cycle rules as provisional guidance. Every display must show the original applicable cycle and an explicit warning; aggregate results must be called estimates based on that previous session. The candidate does not choose a session.
+
+The catalogue resolves one newest verified-and-published cycle per programme across the shared rules. A newer draft must not suppress the previous published cycle. Partial new-cycle publication must not cause rule types to be mixed across sessions; a missing rule type remains unavailable until the new cycle's rule is published.
+
+The owner will maintain the catalogue through the admin dashboard when current-cycle institutional information is released. Publishing the complete new-cycle rules makes them take precedence automatically while preserving the previous cycle as history.
