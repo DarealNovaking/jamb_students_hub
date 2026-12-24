@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const sql = readFileSync(new URL("../migrations/0003_fustech_provisional_drafts.sql", import.meta.url), "utf8");
 
 test("FUSTECH starter migration contains ten programme drafts", () => {
-  assert.equal((sql.match(/\('fustech-[^']+','fustech-epe'/g) ?? []).length, 10);
+  assert.equal((sql.match(/\('fustech-[^']+'\\s*,\\s*'fustech-epe'/g) ?? []).length, 10);
 });
 
 test("every FUSTECH draft has UTME, O'Level and aggregate rules for 2026/2027", () => {
@@ -20,9 +20,9 @@ test("all draft programme and rule records remain unpublished", () => {
 });
 
 test("each draft aggregate formula has two supported components", () => {
-  assert.equal((sql.match(/'fustech-[^']+-(?:utme|olevel)-component','fustech-[^']+-aggregate'/g) ?? []).length, 20);
-  assert.equal((sql.match(/'kind":"utme_normalized'/g) ?? []).length, 10);
-  assert.equal((sql.match(/'kind":"olevel_grade_points'/g) ?? []).length, 10);
+  assert.equal((sql.match(/'fustech-[^']+-(?:utme|olevel)-component'\\s*,\\s*'fustech-[^']+-aggregate'/g) ?? []).length, 20);
+  assert.equal((sql.match(/\"kind\":\"utme_normalized\"/g) ?? []).length, 10);
+  assert.equal((sql.match(/\"kind\":\"olevel_grade_points\"/g) ?? []).length, 10);
 });
 
 test("every FUSTECH O'Level rule preserves the one-sitting restriction", () => {
