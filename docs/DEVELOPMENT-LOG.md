@@ -394,3 +394,13 @@ The assistant handles engineering, automated tests, technical review, source res
 - Classified the course-level IBASS attempt as inconclusive/unavailable. A blank panel does not mean the course has no requirements. No empty rule set or guessed requirements will be inserted into D1.
 - Updated the admission data research register with the screenshot finding. FUHSI remains historical formula test fixture only; no 2027/2028 requirements/formula is approved.
 - Next: continue with other official institutional sources; recheck IBASS later or use an independently published current official course-level source if one becomes available. Batch 2 remains in progress.
+
+
+## 2026-12-24 — Latest documentation CI and additional institution checks
+
+- Verified the latest branch head is `4aa1a04a82d754a1ab9a85815f934c222c0cd81f`. GitHub Actions Build check run #230 completed successfully for this exact commit; run #229 for the immediately preceding FUHSI screenshot evidence commit also passed. The CI workflow covers dependency installation, TypeScript typecheck, automated tests and production build.
+- Rechecked current official university pages surfaced by the 2027/2028 search. Prime University Abuja's 9 December 2026 page confirms a programme list and general minimum UTME 150 / five relevant O'Level credits, but explicitly tells candidates to confirm programme-specific requirements and the 2027/2028 cycle. It does not publish programme-specific IBASS combinations or an aggregate formula. Retain as a prospect only.
+- EKSU's 30 October 2026 official announcement confirms NUC approval for six new programmes (Christian Theology, Transport Management, Security and Investment Management, Information and Communication Technology, Industrial Mathematics and Criminology) for commencement from 2027/2028. It does not provide their UTME/O'Level combinations, cut-offs or aggregate formula. Add as a prospect for future programme checks only, not as admission-rule data.
+- Re-fetched UNIZIK's official admissions page. It still labels itself 2027/2028 while showing a calendar of February–October 2026 dates. This remains internally inconsistent with JAMB's 2027 UTME registration cycle and is rejected as current-cycle evidence until corrected by a properly dated official notice.
+- No newly checked institution supplied the complete evidence required for a 2027/2028 candidate record and reproducible aggregate formula. No D1 records were inserted. Batch 2 remains IN PROGRESS; no deployment or spending occurred.
+- Next: continue institution-by-institution official notice and course-level IBASS checks; retain the small starter-catalogue standard and do not seed incomplete prospects.
