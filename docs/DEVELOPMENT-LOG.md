@@ -417,3 +417,11 @@ undefined
 - FUHSI Biochemistry remains a potential 2026/2027 provisional record based on the university's official admission page and reproducible 70/30 formula with its separate A1=8 through C6=3 grade mapping. The owner-captured IBASS panel remains blank/inconclusive, so reconcile the exact Biochemistry row against the institutional source before preparing the record.
 - FUMMSA, KWASU and UNILORIN remain unable to support automated aggregate calculations because their previous-cycle source material does not fully specify O'Level scoring transformations. Do not guess missing grade mappings.
 - Updated the admission research register. No D1 records inserted. The provisional fallback code path and visible warnings are being tested in CI; deployment and live acceptance remain later batch work.
+
+
+## 2026-12-24 — FUSTECH draft seed and admin condition support
+
+- Prepared migration `0003_fustech_provisional_drafts.sql` with two 2026/2027 FUSTECH draft programme records: Biotechnology and Nursing Science. Each has source-linked UTME, O'Level and aggregate rules, using the official 70/30 formula and 6-to-1 grade mapping.
+- Draft migration leaves institution, programmes and rules unpublished (`is_published=0`). It has been committed to the development branch but not applied to remote D1; candidates cannot see these records. Owner source review and explicit publication remain required.
+- Added support in the admin editor and Requirements Checker for additional institution eligibility conditions (e.g. first-choice and CAPS upload), so these requirements are not lost when a draft is edited.
+- Added a FUSTECH aggregate regression test using the official grade-point scale. Current CI is validating the latest fixes; do not mark this implementation green until the newest run passes.
