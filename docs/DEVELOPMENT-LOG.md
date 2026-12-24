@@ -587,3 +587,14 @@ undefined
 - Run #334 is associated with the latest checklist commit `b9f6a5cb174591c737d7c97c4aabcdfa27cf94a1`. Its job record is also a pre-step failure, not a reported TypeScript, test or build error.
 - This repeated pattern suggests a GitHub Actions execution/runner-stage problem, but the available evidence does not identify its cause. No root cause is asserted. Do not repeatedly rerun the same failed attempts.
 - The earlier confirmed run #311 still validates only the exact earlier FUTMINNA commit; it does not validate migration 0005 or the latest branch head.
+
+
+## 2026-12-24 — FUOYE official portal review and conservative draft preparation
+
+- Rechecked FUOYE's official 2026/2027 screening portal. It explicitly marks the UTME application portal closed and provides programme-level cut-offs plus UTME/O'Level core and option pools.
+- The portal does not consistently state how many subjects must be selected from broad option pools. The O'Level option-count logic is similarly ambiguous for the current checker; no fixed five-credit interpretation was invented from the table.
+- Prepared migration `0006_fuoye_utme_drafts.sql` with only three programmes whose UTME table has three explicit core subjects and no options: Geophysics, Mathematics and Physics. Each has the published 2026/2027 cut-off of 150, a source-linked UTME rule, compulsory Use of English, and unpublished status.
+- No FUOYE O'Level or aggregate rules were created. The official portal does not establish the full optional-credit logic or a complete aggregate formula/grade conversion. The portal's 2026/2027 UTME exercise is closed; these are previous-cycle provisional drafts, not a current open application.
+- Added `tests/fuoye-draft-migration.test.mjs` for the three records, source/cycle linkage, cut-offs, subject combinations, unpublished status and explicit absence of unsupported rules.
+- Updated `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with the official portal findings and exclusions.
+- Migration 0006 is draft-only and has not been applied to remote D1. No candidate-facing publication, Worker deployment, spend or merge to `main`.
