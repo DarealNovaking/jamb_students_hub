@@ -454,3 +454,9 @@ undefined
 - Selected only programmes with explicit UTME subject combinations and an exact five-subject O'Level credit list compatible with the current checker. Forensic Science and Marine Science use a supported one-from-Physics/Mathematics UTME alternative group. Programmes requiring O'Level subject alternatives were deliberately excluded rather than flattened into inaccurate fixed lists.
 - Every draft uses its own course-specific O'Level subject set and UTME rule, plus the institution's published 70/30 aggregate formula and A1=6 to C6=1 scale. All records remain unpublished and are not yet inserted into remote D1.
 - Current FUSTECH 2026/2027 application is closed/previous-cycle only. Draft records must show 2026/2027 provisional guidance, not open application status or 2027/2028 confirmation.
+
+
+## 2026-12-24 — FUHSI source recheck
+
+- Re-fetched the official FUHSI 2026/2027 admissions page previously used for the Biochemistry aggregate formula; the URL now returns HTTP 404. The current official Biochemistry programme page states a two-sitting O'Level rule and the UTME/O'Level subject requirements, but has no admission-cycle label and no aggregate formula.
+- Reclassified FUHSI Biochemistry from a potential provisional starter record to research lead only. Do not seed or calculate from the old search-indexed formula until a reliable official source for that exact session/formula is recovered.
