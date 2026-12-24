@@ -473,3 +473,6 @@ undefined
 - Tightened cycle labelling so any cycle other than the expected admission cycle is labelled provisional, including an unexpectedly future-dated cycle. Added a regression test for future-cycle labelling.
 - Clarified the aggregate API's unavailable-formula message: it now refers to the programme's latest published admission cycle, rather than implying only a current-cycle formula can be used.
 - FUSTECH aggregate regression test now uses exact production subject identifiers, including "English Language".
+
+
+- Refined the Requirements Checker empty states to explain that missing rule types are not borrowed from another cycle. This avoids implying that a previous-cycle O'Level rule will be mixed into a programme where a newer cycle has only partially published rules.
