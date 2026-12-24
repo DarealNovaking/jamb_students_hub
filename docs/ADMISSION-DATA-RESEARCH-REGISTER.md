@@ -338,3 +338,6 @@ The official portal publishes programme-level UTME core subjects, options and de
 The portal's O'Level table is not sufficiently explicit for this checker: its Core/Options presentation lists subject pools but does not clearly state the number of required credits and compulsory versus alternative-credit logic for every selected programme. Do not convert these pools into a fixed five-credit rule. The portal also does not provide an aggregate formula or O'Level grade conversion.
 
 **Decision:** Prepare ten unpublished, source-linked UTME-only drafts for owner review. Do not create O'Level or aggregate rules until authoritative subject-credit logic and formula mechanics are established. The records are 2026/2027 previous-cycle provisional guidance only; the screening exercise is historical/closed, not an open 2027/2028 admission notice. Migration 0004 is draft-only and has not been applied to remote D1.
+
+
+**Validation:** GitHub Actions run #311 passed TypeScript typecheck, all automated tests (including the FUTMINNA migration integrity test), and production build on 24 December 2026. Migration 0004 remains unapplied to remote D1 and all ten programmes/rules remain unpublished.
