@@ -426,3 +426,44 @@ Official 2026/2027 candidate guide: https://fuoye.edu.ng/wp-content/uploads/2026
 The official portal publishes programme-level UTME core and optional subjects, O'Level core and optional subject pools, and programme minimum scores. The guide also documents portal workflow and result handling. However, the exact number/logic of O'Level optional subjects and the full screening scoring method must be confirmed from the actual official screening result/portal instructions before encoding a calculator. The retrieved official materials do not establish a complete aggregate formula. The often-circulated 60% UTME + 30% O'Level + 10% sitting split and A1–C6 point mapping were found only in secondary admission guides during this check, not in the official source set.
 
 **Decision:** FUOYE is a strong requirements-data prospect, but not yet an aggregate-calculator candidate. Do not import secondary formula claims. Verify selected programmes in current IBASS, reconcile the portal's core/optional O'Level logic, and obtain an official formula before creating candidate-facing rules. 2026/2027 records would be previous-cycle provisional guidance only, not confirmed 2027/2028 rules.
+
+
+## 14. FUNAAB 2026/2027 UTME-only starter drafts — 24 December 2026
+
+### Fresh official source set
+
+- 2026/2027 admission landing page: https://admission.funaab.edu.ng/2026/
+- 2026/2027 UTME candidate information: https://admission.funaab.edu.ng/2026/utme-information.php
+- 2026/2027 programme requirements PDF: https://admission.funaab.edu.ng/2026/files/FUNAABAdmissionRequirements.pdf
+- Legacy Help Desk formula article: https://helpdesk.funaab.edu.ng/knowledgebase.php?article=30
+
+The current 2026/2027 admission pages state that admission is through JAMB CAPS and depends on programme carrying capacity, programme minimum UTME score, and course-specific O'Level/UTME/DE requirements. The UTME information page states five SSC credits in English, Mathematics, Chemistry, Physics and Biology at no more than two sittings for Agriculture, Engineering, Biosciences, Physical Sciences, Computing Sciences and Veterinary Medicine programmes. The programme PDF supplies explicit UTME subject combinations, including merged rows that apply the same combination to multiple named courses.
+
+### Ten unpublished UTME-only programme drafts prepared
+
+Migration `0005_funaab_utme_drafts.sql` prepares these ten previous-cycle programme entries, each with one source-linked 2026/2027 UTME rule:
+
+- Biochemistry — Chemistry, Biology, Mathematics.
+- Microbiology — Chemistry, Biology, Mathematics.
+- Computer Science — Chemistry, Mathematics, Physics.
+- Cyber Security — Chemistry, Mathematics, Physics.
+- Data Science — Chemistry, Mathematics, Physics.
+- Civil Engineering — Chemistry, Mathematics, Physics.
+- Mechanical Engineering — Chemistry, Mathematics, Physics.
+- Veterinary Medicine — Chemistry, Biology, Physics.
+- Public Health — Chemistry, Biology, Physics.
+- Chemistry — Chemistry, Mathematics, Physics.
+
+Use of English is recorded as compulsory for each rule, consistent with the application's existing subject-selector convention. The official PDF does not supply a programme minimum UTME score in the extracted rows, so no minimum score has been invented. Programme faculty labels are left blank rather than guessed from potentially inconsistent college naming.
+
+### Explicit exclusions
+
+The 2026/2027 UTME information page gives a general five-credit O'Level baseline and a maximum of two sittings for the listed programme groups. However, it does not establish all examination-body acceptance and combined-result details required by the current O'Level rule schema. Therefore migration 0005 deliberately contains no O'Level rules. The current 2026/2027 admission portal also does not confirm an aggregate scoring method.
+
+The Help Desk 50:50 formula remains an approximately nine-year-old article. It describes A1=6 through C6=1, O'Level composite = points × 5/3, and UTME composite = score ÷ 8, but no current-cycle Registrar notice or current admission portal confirmation was found. It is not accepted as a 2026/2027 provisional formula merely because the article remains online.
+
+**Decision:** prepare only the ten UTME subject-combination drafts. All programme and rule rows are marked unpublished. Do not create O'Level or aggregate entries until the missing details are officially confirmed and representable. Treat the records as 2026/2027 previous-cycle provisional guidance only; they do not establish an open 2027/2028 admission exercise. Migration 0005 has not been applied to remote D1.
+
+### Automated integrity test
+
+Added `tests/funaab-draft-migration.test.mjs` to check the ten programme/rule counts, source/cycle linkage, unpublished status, expected subject combinations, compulsory English condition, and deliberate absence of unsupported O'Level/aggregate rules. CI must pass on the final documentation/code branch head before treating the migration as validated.
