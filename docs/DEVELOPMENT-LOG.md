@@ -133,3 +133,11 @@
 - Re-reviewed the Worker route boundaries and shared aggregate validation. Public Finder, Requirements Checker and Aggregate Calculator resolve the newest cycle across the programme's complete rule set and fail closed when a newer cycle is incomplete; direct programme lookups also require a published institution and currently offered, published programme.
 - Confirmed the new case-insensitive catalogue indexes match the admin API's institution/programme/campus identity checks. The migration remains unapplied; D1 still has no pilot records, so it can be applied safely before any import.
 - No live Worker deployment, Access application, candidate data import or paid service was created as part of this checkpoint. Deployment remains blocked on the verified starter dataset and final security/acceptance checks.
+
+
+## 2026-12-24 — O'Level sitting attribution correction
+
+- Candidate-workflow review found that the O'Level checker could use a shared best-grade value as though it came from sitting 1 when the grade had actually been entered for sitting 2. This could misattribute the examination body and produce an incorrect combined-body eligibility result.
+- Added a sitting-aware grade-selection helper. Two-sitting checks now read each sitting's grade independently, select the best qualifying grade together with its actual examination body, and use the legacy shared grade only in single-sitting checks.
+- Added four regression tests covering second-sitting attribution, best-grade selection, single-sitting fallback and below-credit grades. All four passed locally; GitHub Actions run #181 also passed dependency installation, TypeScript typecheck, all automated tests and production build.
+- No candidate data, institution rules or live catalogue records were changed. The correction is on the development branch only.
