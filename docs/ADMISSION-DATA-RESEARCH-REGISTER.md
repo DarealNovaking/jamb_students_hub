@@ -292,3 +292,10 @@ The draft-only migration now prepares ten programme records, all for 2026/2027 p
 Together with Biotechnology and Nursing Science, this makes ten prepared FUSTECH programme drafts. Each draft has the same institution-wide 185 minimum UTME, first-choice/CAPS conditions, one-sitting O'Level policy and official 70/30 scoring scale, while the programme-specific UTME and five O'Level subjects are encoded separately. The 70/30 aggregate components use the official A1=6, B2=5, B3=4, C4=3, C5=2, C6=1 scale.
 
 **Important scope limit:** these are only the programmes whose subject requirements fit the current data model without inventing O'Level subject alternatives. Other FUSTECH programmes require O'Level subject groups/alternatives not currently supported by the checker, so they are intentionally excluded until the data model supports them or exact fixed requirements are published. All ten records remain unpublished in the draft migration; none has been applied to remote D1.
+
+
+### FUHSI Biochemistry source recheck — 24 December 2026
+
+A fresh direct fetch of the previously cited 2026/2027 admissions URL https://fuhsi.edu.ng/admissions.html now returns HTTP 404. The official Biochemistry programme page https://fuhsi.edu.ng/academics/programmes/biochemistry/ remains accessible and states UTME English, Physics, Chemistry and Biology; five O'Level credits in English, Mathematics, Physics, Chemistry and Biology; and a maximum of two sittings. However, that programme page does not identify the admission session and does not publish the 2026/2027 aggregate formula. The earlier search-indexed 2026/2027 formula page is not sufficient while the direct admission source is unavailable and the current programme page has no cycle label.
+
+**Decision:** Do not seed FUHSI Biochemistry at this time. Retain it as a research lead only. The historical formula may be revisited if a reliable official archived/current-cycle source is recovered, but do not assume the indexed page remains authoritative or that its formula applies to the currently described programme cycle.
