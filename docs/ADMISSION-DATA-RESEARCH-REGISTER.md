@@ -325,3 +325,16 @@ The 2026/2027 official criteria state UTME minimum 200, first-choice status, age
 FUMMSA's official news page includes an August 2026 Post-UTME deadline and a 2026/2027 approved cut-off table, so the 2026/2027 exercise is historical. The page also contains an earlier general statement saying the exercise had not commenced; later dated notices/cut-offs supersede that earlier status. Do not label the 2026/2027 application as currently open.
 
 **Decision:** Do not seed an automated FUMMSA aggregate. The weight split alone is insufficient to calculate the O'Level component. Course-specific UTME subject combinations are also not fully established by these sources. Keep FUMMSA as a research lead until official scoring mechanics and course-level requirements are available.
+
+
+### FUTMINNA 2026/2027 portal review — 24 December 2026
+
+Official programme requirements and cut-offs: https://eportal.futminna.edu.ng/ePortal_V2/utme/index.php
+Official screening notice: https://futminna.edu.ng/2026-2027-pre-admission-screening-exercise-2026-utme-de/
+General undergraduate requirements: https://futminna.edu.ng/apply-to-futminna/
+
+The official portal publishes programme-level UTME core subjects, options and departmental cut-offs for 2026/2027. A first set of ten programmes was selected for draft preparation: Nursing Science (220), Medicine and Surgery (250), Computer Science (200), Microbiology (180), Biochemistry (180), Doctor of Pharmacy (230), Computer Engineering (200), Civil Engineering (200), Architecture (200), and Software Engineering (200). UTME core subjects and option groups are represented separately, with Use of English compulsory. The separate official screening notice confirms first-choice status and a general UTME minimum of 150 subject to higher programme-specific cut-offs.
+
+The portal's O'Level table is not sufficiently explicit for this checker: its Core/Options presentation lists subject pools but does not clearly state the number of required credits and compulsory versus alternative-credit logic for every selected programme. Do not convert these pools into a fixed five-credit rule. The portal also does not provide an aggregate formula or O'Level grade conversion.
+
+**Decision:** Prepare ten unpublished, source-linked UTME-only drafts for owner review. Do not create O'Level or aggregate rules until authoritative subject-credit logic and formula mechanics are established. The records are 2026/2027 previous-cycle provisional guidance only; the screening exercise is historical/closed, not an open 2027/2028 admission notice. Migration 0004 is draft-only and has not been applied to remote D1.
