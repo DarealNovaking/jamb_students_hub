@@ -437,3 +437,12 @@ undefined
 
 
 - Additional prospect check: TASUED's 2026/2027 official screening notice publishes a 160 UTME minimum, first-choice condition, O'Level sitting requirements and point-grading approach, but does not provide complete aggregate weights/grade conversion. Result-slip examples are not sufficient to reverse-engineer the formula. Added TASUED as a requirements research lead only; no automated aggregate record prepared.
+
+
+## 2026-12-24 — FUSTECH source reconciliation and admin-draft editability fix
+
+- Cross-checked the 2026/2027 FUSTECH source against the university's main domain. The official screening notice dated 7 November 2026 confirms the 185 UTME minimum, first-choice condition, five relevant O'Level credits including English and Mathematics, and a maximum of one sitting: https://fustech.edu.ng/news/20262027-academic-session-online-undergraduate-admission-screening-exercise.
+- The official university admissions page currently says admission for the current academic session has not yet commenced: https://fustech.edu.ng/admissions/undergraduate. The previous 2026/2027 merit list was published on 28 November 2026: https://www.fustech.edu.ng/news/fustech-epe-releases-20262027-undergraduate-admission-list. Thus 2026/2027 FUSTECH rules are historical/provisional only; no 2027/2028 opening is asserted.
+- The 2026/2027 portal guidelines state the 70% UTME + 30% O'Level scoring method and A1=6, B2=5, B3=4, C4=3, C5=2, C6=1 point scale. A later line says to upload both first and second sitting results, which conflicts with the same page's one-sitting policy and FAQ prohibition on combining results. The university's dated main-site notice and portal's eligibility section both state one sitting. Draft records remain unpublished pending owner review; preserve this source wording caveat in the record notes.
+- Found and fixed an admin workflow defect: programme-record GET previously returned only verified-and-published rules, so the newly prepared unpublished starter drafts could not be loaded back into the editor for owner review. Admin retrieval now loads the newest cycle's draft/published rules, while public endpoints continue to require verified and published rules. This is necessary for the owner's planned self-service updates.
+- No D1 migration was applied, no Worker deployed, no candidate-facing records published, and no spend occurred.
