@@ -404,3 +404,6 @@ The assistant handles engineering, automated tests, technical review, source res
 - Re-fetched UNIZIK's official admissions page. It still labels itself 2027/2028 while showing a calendar of February–October 2026 dates. This remains internally inconsistent with JAMB's 2027 UTME registration cycle and is rejected as current-cycle evidence until corrected by a properly dated official notice.
 - No newly checked institution supplied the complete evidence required for a 2027/2028 candidate record and reproducible aggregate formula. No D1 records were inserted. Batch 2 remains IN PROGRESS; no deployment or spending occurred.
 - Next: continue institution-by-institution official notice and course-level IBASS checks; retain the small starter-catalogue standard and do not seed incomplete prospects.
+
+
+- Follow-up source refinement: Prime University's official programme pages expose programme-specific O'Level subjects and a stated 150 UTME minimum for several offerings (including Biochemistry, Nursing Science, Computer Science and Business Administration). This improves the discovery evidence beyond the general page, but still does not establish course-level IBASS subject combinations, a 2027/2028-specific confirmation, or any aggregate formula. Updated the research register to preserve this distinction; no programme is approved for D1.
