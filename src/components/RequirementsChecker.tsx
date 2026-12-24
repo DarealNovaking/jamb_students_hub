@@ -54,8 +54,11 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const runCheck = () => setChecked(true);
   const updateGrade = (key: string, value: string) => { const next = { ...grades, [key]: value }; for (const subject of required) { const candidates = [next[`1|${subject}`], next[`2|${subject}`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]); if (candidates[0]) next[subject] = candidates[0]; else delete next[subject]; } onGradesChange(next); setChecked(false); };
   const selectedResults = required.map(subject => {
-    const options = [{ grade: grades[`1|${subject}`] ?? grades[subject], body: bodyOne }, ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])]
-      .filter(item => item.grade && gradeRank[item.grade] && gradeRank[item.grade] <= minimumRank);
+    const options = [
+      { grade: grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined), body: bodyOne },
+      ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])
+    ].filter(item => item.grade && gradeRank[item.grade] && gradeRank[item.grade] <= minimumRank)
+      .sort((a, b) => gradeRank[a.grade] - gradeRank[b.grade]);
     return { subject, passed: options.length > 0, body: options[0]?.body ?? "" };
   });
   const missing = selectedResults.filter(item => !item.passed).map(item => item.subject);
