@@ -605,3 +605,12 @@ undefined
 - Build check runs #337–#340 were triggered by the FUOYE migration, its test and follow-on documentation commits. Runs #337–#339 failed immediately; run #340 briefly queued and then also completed as failure.
 - The latest inspected job for run #340 again reported no steps and no downloadable logs. This continues the same pre-step execution/runner-stage failure pattern; no code-level failure or root cause can be established from the available evidence.
 - The FUNAAB and FUOYE migrations/tests therefore remain unvalidated by CI on their own commits. Do not apply either migration to remote D1 or publish any of their rows.
+
+
+## 2026-12-24 — FUTA official screening notice review
+
+- Reviewed FUTA's official Registrar's 2026/2027 screening extension notice: https://portal.futa.edu.ng/home/news/1399.
+- It confirms first-choice status, a university-wide UTME screening eligibility minimum of 180, five O'Level credits including English and Mathematics at no more than two sittings, WAEC/NECO/NABTEB or equivalent, and an expired registration deadline of 31 July 2026. The notice says MBBS admission was reinstated for that cycle.
+- The notice does not provide course-specific UTME combinations, the remaining three O'Level subjects for each programme, or a complete aggregate formula. The 180 figure is a screening eligibility floor, not a departmental admission cut-off or admission guarantee.
+- Decision: no FUTA migration or programme rule rows created. Keep as a research lead until current IBASS and course-specific official evidence are obtained. Do not infer programme subjects or aggregate mechanics.
+- Research register updated. No D1 changes, deployment, publication, spend or merge to `main`.
