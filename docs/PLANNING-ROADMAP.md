@@ -29,7 +29,7 @@ Source hierarchy:
 Data rules:
 - No uniform national institutional cut-off or aggregate formula is assumed.
 - Minimum UTME scores, O'Level requirements and other eligibility conditions are separate from aggregate scoring components.
-- Never carry a formula into a new cycle without current confirmation.
+- Never present an old-cycle formula as current-cycle confirmed. If the new cycle is unpublished, use the latest complete official previous-cycle formula only as explicitly labelled provisional guidance.
 - If a required component, scoring scale, subject, grade mapping or transformation is missing, do not calculate a guessed aggregate.
 - Every published rule needs its source, applicable cycle and checked date. Owner verifies the source before publication.
 - Begin with a small, reliable programme set and expand gradually.
