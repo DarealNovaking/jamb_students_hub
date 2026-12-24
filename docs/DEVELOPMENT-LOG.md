@@ -514,3 +514,15 @@ undefined
 - Rechecked FUMMSA's official 2026/2027 criteria, screening notice and approved cut-off table. The institution states a 200 UTME minimum, first-choice status, age condition, five core O'Level subjects, WAEC/NECO only, programme-group sitting limits, and a 50/50 UTME/O'Level aggregate. It does not publish the O'Level grade conversion/scoring transformation or full programme-level UTME combinations in the retrieved criteria. FUMMSA therefore remains a research lead; no aggregate calculator record is prepared.
 - Confirmed GitHub Actions runs #306 and #307 passed, including the admin source-caveat editor change and subsequent documentation commits. Latest checked development HEAD before this update: b6fc4cfcc81bfa13f0c6280d64daf3e96594feb6.
 - No D1 migration applied, no deployment, no candidate-facing data published, no spend, and no merge to main.
+
+
+## 2026-12-24 — FUTMINNA UTME-only starter drafts
+
+- Reviewed the official FUTMINNA 2026/2027 admissions portal and separate screening notice. The portal provides programme-specific UTME core subjects, option subjects and departmental cut-offs; the notice confirms first-choice eligibility and a general minimum of 150 subject to higher course cut-offs.
+- Prepared migration 0004 with ten unpublished 2026/2027 UTME-only programme drafts: Nursing Science, Medicine and Surgery, Computer Science, Microbiology, Biochemistry, Doctor of Pharmacy, Computer Engineering, Civil Engineering, Architecture and Software Engineering.
+- UTME core subjects and option groups are stored separately in the supported rule format. Course-specific minimum scores are included from the portal's cut-off table.
+- Deliberately omitted O'Level rules: the portal's Core/Options subject-pool presentation does not clearly establish the number of required credits and compulsory/alternative logic for every selected programme. Also omitted aggregate rules because no formula or grade conversion is published in the reviewed sources.
+- Added migration integrity tests covering programme/rule counts, unpublished state, source caveats, exact cut-off values, and the absence of fabricated O'Level/aggregate rules.
+- Migration 0004 and its test are committed on development; not applied to remote D1. Await GitHub Actions validation before treating the draft seed as accepted.
+- Source references: https://eportal.futminna.edu.ng/ePortal_V2/utme/index.php ; https://futminna.edu.ng/2026-2027-pre-admission-screening-exercise-2026-utme-de/ ; https://futminna.edu.ng/apply-to-futminna/.
+- No deployment, candidate-facing publication, spend or merge to main.
