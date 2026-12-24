@@ -492,3 +492,10 @@ undefined
 - The first iterations of the new migration-integrity test exposed mismatched test patterns and a missing source-note caveat; these were corrected. No application-code regression was involved.
 - GitHub Actions Build check run #301 passed on commit `3a10e950532d6b782274ef2435fc3159d644ec6f`: TypeScript typecheck, all automated tests (including the six FUSTECH migration integrity assertions), and production build succeeded.
 - The draft migration now explicitly preserves the one-sitting wording conflict in its source note. Ten FUSTECH programme records, 30 rule rows and 20 formula components remain unpublished and unapplied to remote D1.
+
+
+## 2026-12-24 — Admin source-caveat preservation
+
+- Added a dedicated optional “Source notes / caveats” field to the programme data editor. When editing a programme, existing source notes are loaded into the field and saved again through both the create and update API payloads.
+- This protects important evidence context such as conflicting sitting-policy wording, source scope limits and unresolved interpretation details from being lost during routine owner edits. The Worker admin create/update handlers already persist the source `notes` field.
+- This supports the owner's plan to maintain the catalogue through the admin dashboard when new admission-cycle information is released. It does not change public publication rules or automatically publish drafts.
