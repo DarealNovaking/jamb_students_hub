@@ -345,3 +345,15 @@ The assistant handles engineering, automated tests, technical review, source res
 - Batch 1 engineering/code-hardening is complete. To keep the six batches realistically executable and avoid falsely claiming tests that cannot yet be run, live browser/device acceptance, real D1 record journeys and Cloudflare Access sign-in are reserved for Batch 5 after Batches 2–4 have supplied verified data and a deployed protected environment.
 - No Worker deployment, D1 catalogue population, Access application, secret, paid service, domain purchase or merge to main was performed.
 - Next executable action: begin Batch 2 source and data verification. FUHSI Biochemistry 2026/2027 remains an arithmetic regression fixture only; it is not a live programme candidate because that application cycle is closed and the course-specific IBASS result/owner evidence approval is still outstanding.
+
+
+## 2026-12-24 — Batch 2 official admission data research
+
+- Started Batch 2 after Batch 1 engineering closeout.
+- Rechecked JAMB's official 2027 UTME application notice: it explicitly covers admission into the 2027/2028 academic session. The notice lists UTME registration 7 December 2026–17 January 2027 and e-PIN vending 3 December 2026–15 January 2027.
+- Rechecked the live JAMB IBASS Eligibility Checker and brochure-by-institution page. The Eligibility Checker is interactive; the institution brochure page requires JavaScript. Static retrieval does not show a selected programme's eligibility result or a dependable full dataset. No claim of course-specific IBASS verification is made.
+- Found JAMB's 16 November 2026 Bulletin statement that 50% of universities had not updated IBASS as of that date, with the extended deadline 27 November 2026. No official follow-up completion percentage was found. Continue to verify each course individually.
+- Reassessed the earlier 2026/2027 institutional formula examples. They remain useful historical/test cases but are not approved as 2027/2028 rules. Current 2027/2028 formula details and programme requirements have not yet been verified for the proposed pilots.
+- Created `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with the official-source inventory, per-institution status, formula gaps, cycle decisions and zero-cost limitation.
+- D1 remains intentionally empty. No candidate-facing record has been imported or published. No Worker deployment, paid browser credits, paid services or domain purchase occurred.
+- Next action: continue targeted 2027/2028 institution notice checks and complete genuine course-specific IBASS checks where a free interactive route is available. The owner must review/approve the evidence before any starter data is inserted into D1.
