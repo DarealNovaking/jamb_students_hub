@@ -229,3 +229,6 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Prime University Abuja is a possible future pilot, but its official page contains only general entry guidance; course-level IBASS rules and a current aggregate method are missing.
 - UNIZIK's page labelled 2027/2028 contains calendar dates from 2026 and is not accepted as current-cycle evidence without a corrected official notice.
 - Both decisions are documented in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`. No institution record has passed the complete current-cycle source gate yet.
+
+
+- JAMB's 2026 Policy Meeting guidelines also specify end-of-2026 admission exercise deadlines (public universities 31 October; private universities 30 November; other institutions 31 December). The first two deadlines have passed as of 24 December 2026. A generic homepage “2026/2027 admissions open” banner is not proof of a live institution application; verify any extension on the institution's own dated notice. This is recorded in the admission-data research register.
