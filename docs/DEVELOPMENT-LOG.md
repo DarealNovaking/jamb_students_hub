@@ -539,3 +539,10 @@ undefined
 - Research register now records the discrepancy and corrects the previous-cycle fallback instruction: where the current cycle is unpublished, use the latest officially published previous-cycle guidance provisionally when supported, clearly cycle-labelled and caveated; never fabricate missing mechanics or mix cycles.
 - GitHub Actions documentation runs #315 and #316 both completed successfully on commits `b0673cc58587f81ad6571882b78608f6935b17ca` and `b41f5af65f995a0edf27ae974aea4bd8c8c887e2`.
 - No remote D1 migration, deployment, candidate-facing publication, spend or merge to `main`.
+
+
+## 2026-12-24 — JAMB general O'Level baseline identified
+
+- Reviewed JAMB's official 2026 Training Manual. Its general 100-level degree baseline is five O'Level credits in English and other relevant subjects within no more than two sittings; Mathematics is mandatory for Science/Technology and Social Science programmes.
+- Recorded this only as a possible general-guidance baseline for the Requirements Checker, not as a substitute for course-level IBASS or institution-specific requirements. It cannot supply missing programme subjects, override stricter sitting/grade conditions, or be presented as a 2027/2028 institution rule.
+- Research register updated with the source and restrictions. No application code or catalogue records changed.
