@@ -205,7 +205,7 @@
 - Check mobile, accessibility and low-end Android usability.
 - Fix defects and run the complete automated test suite.
 
-**Exit condition:** All four candidate-facing sections and admin workflows pass acceptance tests; CI and production build pass.
+**Exit condition:** Static review of all four candidate-facing sections, admin workflows and Worker route boundaries is complete; automated tests, TypeScript typecheck and production build pass. Live browser/device, real-record and Access sign-in acceptance is explicitly performed in Batch 5 after the verified catalogue and deployment gates are met.
 
 ## Batch 2 — Admission data and formula verification
 
@@ -334,3 +334,14 @@ The assistant handles engineering, automated tests, technical review, source res
 - Code commit: a6f22780797c127bfdbc28fc28aa6965901395a3.
 - GitHub Actions run #206 was queued at the time of this entry; verify the run before treating this final code fix as validated.
 - The remaining live/browser acceptance items are intentionally not claimed complete: no Worker is deployed and the D1 catalogue is empty. The live acceptance batch will test actual public/admin journeys after the verified data and Access gates are satisfied.
+
+
+## 2026-12-24 — Batch 1 engineering closeout
+
+- Completed the Batch 1 static engineering review across Admission Finder, Aggregate Calculator, Requirements Checker, Admission Updates, shared candidate state, navigation, WhatsApp gate, admin dashboard/editor and Worker route structure.
+- Completed three targeted hardening improvements: aria-pressed selected-state support for UTME subject selectors; narrow-screen O'Level grid sizing; and an explicit Aggregate Calculator no-results message.
+- Final code commit for Batch 1: a6f22780797c127bfdbc28fc28aa6965901395a3.
+- GitHub Actions run #206 completed successfully on that exact code commit. The install, TypeScript typecheck, automated test and production build steps all passed.
+- Batch 1 engineering/code-hardening is complete. To keep the six batches realistically executable and avoid falsely claiming tests that cannot yet be run, live browser/device acceptance, real D1 record journeys and Cloudflare Access sign-in are reserved for Batch 5 after Batches 2–4 have supplied verified data and a deployed protected environment.
+- No Worker deployment, D1 catalogue population, Access application, secret, paid service, domain purchase or merge to main was performed.
+- Next executable action: begin Batch 2 source and data verification. FUHSI Biochemistry 2026/2027 remains an arithmetic regression fixture only; it is not a live programme candidate because that application cycle is closed and the course-specific IBASS result/owner evidence approval is still outstanding.
