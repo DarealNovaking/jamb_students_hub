@@ -299,3 +299,12 @@ Together with Biotechnology and Nursing Science, this makes ten prepared FUSTECH
 A fresh direct fetch of the previously cited 2026/2027 admissions URL https://fuhsi.edu.ng/admissions.html now returns HTTP 404. The official Biochemistry programme page https://fuhsi.edu.ng/academics/programmes/biochemistry/ remains accessible and states UTME English, Physics, Chemistry and Biology; five O'Level credits in English, Mathematics, Physics, Chemistry and Biology; and a maximum of two sittings. However, that programme page does not identify the admission session and does not publish the 2026/2027 aggregate formula. The earlier search-indexed 2026/2027 formula page is not sufficient while the direct admission source is unavailable and the current programme page has no cycle label.
 
 **Decision:** Do not seed FUHSI Biochemistry at this time. Retain it as a research lead only. The historical formula may be revisited if a reliable official archived/current-cycle source is recovered, but do not assume the indexed page remains authoritative or that its formula applies to the currently described programme cycle.
+
+
+### FUHSI official-page index recheck — 24 December 2026
+
+A fresh web index lookup returns the official Biochemistry programme page with a **Last Reviewed: 14 December 2026** marker. It specifies UTME English, Physics, Chemistry and Biology; O'Level credits in English, Mathematics, Physics, Chemistry and Biology; and a maximum of two sittings. Source: https://fuhsi.edu.ng/academics/programmes/biochemistry/.
+
+The official admissions page is also present in search index results with a detailed 2026/2027 formula (70% UTME + 30% O'Level; A1=8, B2=7, B3=6, C4=5, C5=4, C6=3; maximum 40 points across the five core subjects) and a 2026/2027 Biochemistry cut-off of 50.3%. However, a direct fetch of the admissions URL returned 404 during the earlier recheck. The programme page itself has no explicit admission-cycle label and does not state that the formula remains in force for 2027/2028.
+
+**Decision remains unchanged:** do not seed FUHSI Biochemistry aggregate yet. The search-indexed official formula is a useful lead but requires a stable, directly accessible official source or archived official document before the record is promoted. The programme requirements may be retained as an undated recently reviewed official reference, but must not be represented as a confirmed 2027/2028 admission notice.
