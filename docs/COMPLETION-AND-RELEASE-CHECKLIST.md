@@ -186,3 +186,9 @@ undefined
 - [ ] Keep the 2026/2027 drafts labelled provisional previous-cycle guidance; the official portal says the 2026/2027 UTME portal is closed.
 - [ ] Obtain explicit official O'Level option-count/credit rules and full aggregate scoring mechanics before adding those rule types.
 - [ ] Keep migration 0006 unapplied to remote D1 and all rows unpublished until the source/data readiness gates are met.
+
+
+### Latest CI observation — FUOYE commits
+
+- Runs #337–#340 also failed before reporting any workflow steps; run #340 briefly queued before the same result. No job logs are available, so the cause remains unknown.
+- Both new migrations and their tests remain unvalidated on their own commits. [ ] Obtain a successful CI run on the latest branch head before applying migrations or considering the drafts accepted.
