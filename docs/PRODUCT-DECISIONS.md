@@ -169,3 +169,12 @@ These are not decisions yet and must not be treated as settled:
 - The private `development` branch contains the implementation. Continue development and security testing there; do not merge to `main` without explicit owner authorisation.
 - Admin access is limited to the sole authorised email recorded in `docs/ADMIN-ACCESS-SETUP.md`. Only `/admin*` and `/api/admin/*` should be protected; public candidate routes remain public.
 - Current implementation and deployment status are maintained in `docs/PLANNING-ROADMAP.md`, `docs/TECHNOLOGY-AND-OPERATIONS-PLAN.md` and `docs/DEVELOPMENT-LOG.md`.
+
+
+## WhatsApp gate decision — 2026-12-24
+
+- The **Admission Updates** feed is the only candidate-facing section gated by the WhatsApp channel invitation. Admission Finder, Aggregate Calculator and Requirements Checker remain available without joining.
+- The gate opens the official channel in a new tab and then offers an explicit “I've joined — continue” action. Unlock state exists only in application memory for the current visit; reload/closing the tab resets it. No account, phone number, candidate identity or persistent browser storage is used.
+- This is an **honour-system, one-visit gate**, not verified membership. The website must say so plainly. Do not claim that a visitor's follow status has been checked or use unofficial scraping, device fingerprinting, WhatsApp login collection or paid third-party verification.
+- Rationale: WhatsApp Channels are a public broadcast surface and the ordinary channel link does not return a trustworthy membership confirmation to this website. The owner prioritises zero spend and no candidate accounts, so a genuine automatic verification integration is not assumed. Official WhatsApp channel information: https://faq.whatsapp.com/1170535238421230/?helpref=hc_fnav.
+- This gate is a gentle channel-growth step, not a security boundary. Public notice data must not be treated as confidential or protected by the gate.
