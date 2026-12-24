@@ -22,7 +22,7 @@ export function selectSittingGrade(
     { grade: grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined), body: bodyOne },
     ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])
   ].filter((item): item is { grade: string; body: string } =>
-    Boolean(item.grade) && Boolean(gradeRank[item.grade]) && gradeRank[item.grade] <= minimumRank
+    typeof item.grade === "string" && Boolean(gradeRank[item.grade]) && gradeRank[item.grade] <= minimumRank
   ).sort((a, b) => gradeRank[a.grade] - gradeRank[b.grade]);
   return options.length
     ? { passed: true, grade: options[0].grade, body: options[0].body }
