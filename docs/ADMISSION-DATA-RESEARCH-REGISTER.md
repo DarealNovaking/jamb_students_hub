@@ -105,3 +105,17 @@ It labels its page 2027/2028 admissions but lists a calendar with UTME in Februa
 
 **Decision:** Do not import this page as 2027/2028 evidence. Seek a dated Registrar/admissions notice and confirm each programme in IBASS before using any detail.
 
+
+
+## 9. JAMB 2026 admission-exercise deadlines — important cycle clarification
+
+The JAMB 2026 Bi-Annual Report's section covering the 2026 Policy Meeting guidelines states the end-of-2026 admission-exercise deadlines as:
+- Public universities: 31 October 2026.
+- Private universities: 30 November 2026.
+- Other institutions: 31 December 2026.
+
+Source: https://jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62db.pdf (section 19, “End of 2026 Admission Exercise”, printed page 50 / extracted lines 3132–3139).
+
+As at 24 December 2026, the stated public- and private-university deadlines have passed. JAMB's homepage still shows a broad “2026/2027 admissions open” banner alongside 2027/2028 UTME registration, but that banner alone does not override the more specific policy-meeting deadlines or establish that a particular institution has an open application window. Individual institutional extensions or special admission notices must be checked directly before any live deadline claim.
+
+**Data decision:** Do not use a generic homepage banner to mark a programme's application window open. The 2026/2027 formula and cut-off research remains historical/cycle-specific; it must not power the 2027/2028 candidate tools. For degree programmes, prioritise new 2027/2028 rules as institutions publish them.
