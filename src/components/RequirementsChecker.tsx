@@ -79,7 +79,7 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
       <button className="secondary-action" type="button" onClick={runCheck}>Check my O'Level results</button>
       {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, sitting and examination-body rules." : `${sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${missing.length ? `Required credits not met in: ${missing.join(", ")}.` : ""}`}</p>}
     </>}
-    <small>Grade comparison uses the published minimum of {minimumGrade || "not specified"}. Results are checked in your browser and are not saved.</small>
+    <small>Grade comparison uses the published minimum of {minimumGrade || "not specified"} for {rule.applicable_cycle}. Results are checked in your browser and are not saved.</small>{rule.is_provisional && <p className="check-warning">Provisional guidance: these are the latest official previous-cycle requirements available. Confirm with the institution when the new session requirements are released.</p>}
   </div>;
 }
 
@@ -132,7 +132,7 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
       {loading && <p className="muted">Loading verified requirements…</p>}
       {!loading && rules.length === 0 && !error && <p className="muted">No verified requirements are available yet.</p>}
       {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A current, verified UTME subject-combination rule is not available for this admission cycle. Previous-cycle official rules may be shown as provisional guidance when newer-cycle rules have not yet been published.</p></article>}
-      {!rules.some(rule => rule.rule_type === "olevel") && <article className="requirement-card"><div className="requirement-heading"><strong>O'Level requirements</strong><span>Not verified</span></div><p>A current, verified O'Level rule is not available for this admission cycle. Older-cycle rules will not be substituted.</p></article>}
+      {!rules.some(rule => rule.rule_type === "olevel") && <article className="requirement-card"><div className="requirement-heading"><strong>O'Level requirements</strong><span>Not verified</span></div><p>A verified O'Level rule is not available for the latest published cycle. If an older official cycle exists, it will be shown as provisional guidance.</p></article>}
       {rules.map(rule => {
         const data = parseRule(rule.rule_data);
         return <article className="requirement-card" key={rule.rule_type}>
