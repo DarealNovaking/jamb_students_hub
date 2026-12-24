@@ -425,3 +425,12 @@ undefined
 - Draft migration leaves institution, programmes and rules unpublished (`is_published=0`). It has been committed to the development branch but not applied to remote D1; candidates cannot see these records. Owner source review and explicit publication remain required.
 - Added support in the admin editor and Requirements Checker for additional institution eligibility conditions (e.g. first-choice and CAPS upload), so these requirements are not lost when a draft is edited.
 - Added a FUSTECH aggregate regression test using the official grade-point scale. Current CI is validating the latest fixes; do not mark this implementation green until the newest run passes.
+
+
+## 2026-12-24 — Provisional fallback and FUSTECH draft CI acceptance
+
+- Resolved the temporary Requirements Checker JSX/typecheck regression introduced while adding additional eligibility conditions. The failing intermediate commits were not accepted as complete.
+- GitHub Actions Build check run #267 passed on commit `b809fbeed711657e7cb8956804cacd65a66e0a25`: dependency installation, TypeScript typecheck, automated tests and production build all succeeded. The FUSTECH formula regression test and admission-cycle provisional tests are included in the passing suite.
+- Documentation CI runs #268 and #269 also passed. Run #270 for the latest implementation-data contract documentation was still in progress at this checkpoint.
+- Draft migration `0003_fustech_provisional_drafts.sql` remains committed but unapplied to remote D1. It creates two unpublished 2026/2027 draft programme records only; no candidate-facing records are live. Owner review and explicit publication are still required.
+- Branch remains `development`; `main` untouched. No Worker deployment, Access app/secrets, paid service, custom domain or spend occurred.
