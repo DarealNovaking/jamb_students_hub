@@ -400,3 +400,29 @@ Sources:
 The official 2026/2027 screening page is dated 10 July 2026 and invites 2026 UTME/DE candidates, but its linked departmental cut-off table is headed “UTME 2025/2026 admission”. The PDF itself repeats that heading. The official notice gives screening eligibility and cut-offs but no full aggregate formula or programme-level subject-combination dataset.
 
 **Decision unchanged:** keep UNIJOS out of the candidate-facing catalogue until the cycle-label discrepancy is clarified and complete course-level requirements/formula evidence is obtained.
+
+
+## 13. FUNAAB and FUOYE prospect review — 24 December 2026
+
+### Federal University of Agriculture, Abeokuta (FUNAAB)
+
+Official 2026/2027 admission portal: https://mail.admission.funaab.edu.ng/2026/index.php  
+Official 2026 programme requirements PDF: https://www.admission.funaab.edu.ng/2026/files/FUNAABAdmissionRequirements.pdf  
+Official FUNAAB Help Desk composite-score article: https://helpdesk.funaab.edu.ng/knowledgebase.php?article=30
+
+The 2026/2027 admission portal describes admission through JAMB CAPS based on carrying capacity, programme minimum UTME score, and O'Level/UTME/DE subject requirements; it does not state a numerical aggregate weighting in the retrieved page. The official 2026 programme-requirements PDF provides course-level UTME subjects and O'Level requirements for multiple programmes.
+
+The official Help Desk article describes a 50:50 UTME/O'Level composite, a six-grade points scale (A1=6, B2=5, B3=4, C4=3, C5=2, C6=1), five core O'Level subjects, a special rule for Agriculture in lieu of Biology, a one-point deduction when combining two O'Level results, O'Level composite = total points × 5/3, and UTME composite = UTME score ÷ 8. However, the article is approximately nine years old and is not tied to the 2026/2027 or 2027/2028 admission cycle. The current 2026/2027 portal does not confirm that this legacy formula remains in force.
+
+**Decision:** FUNAAB is a strong requirements-data research prospect because its official 2026 PDF provides programme-level details. Do not use the legacy Help Desk formula for the 2026/2027 provisional aggregate unless a current-cycle Registrar/admission notice or portal confirms it. Do not infer that the old formula remains current simply because the article remains online. Obtain current-cycle formula confirmation and course-specific IBASS checks before publishing. No FUNAAB calculator migration prepared.
+
+### Federal University Oye-Ekiti (FUOYE)
+
+Official 2026/2027 screening portal: https://www.putme.fuoye.edu.ng/utme/index.php  
+Official 2026/2027 programme requirements page: https://www.putme.fuoye.edu.ng/utme/index.php  
+Official 2026/2027 minimum-score notice: https://fuoye.edu.ng/programme-minimum-entry-score-for-2026-2027-admission/  
+Official 2026/2027 candidate guide: https://fuoye.edu.ng/wp-content/uploads/2026/02/FOUYE-Post-UTME-Admission-Screening-Registration-GUIDE.pdf
+
+The official portal publishes programme-level UTME core and optional subjects, O'Level core and optional subject pools, and programme minimum scores. The guide also documents portal workflow and result handling. However, the exact number/logic of O'Level optional subjects and the full screening scoring method must be confirmed from the actual official screening result/portal instructions before encoding a calculator. The retrieved official materials do not establish a complete aggregate formula. The often-circulated 60% UTME + 30% O'Level + 10% sitting split and A1–C6 point mapping were found only in secondary admission guides during this check, not in the official source set.
+
+**Decision:** FUOYE is a strong requirements-data prospect, but not yet an aggregate-calculator candidate. Do not import secondary formula claims. Verify selected programmes in current IBASS, reconcile the portal's core/optional O'Level logic, and obtain an official formula before creating candidate-facing rules. 2026/2027 records would be previous-cycle provisional guidance only, not confirmed 2027/2028 rules.
