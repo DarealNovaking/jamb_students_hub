@@ -15,7 +15,7 @@ const initial = () => ({
   utmeSourceTitle: "", utmeSourceUrl: "", utmeSourceType: "jamb_ibass", utmeSourcePublicationDate: "",
   olevelSourceTitle: "", olevelSourceUrl: "", olevelSourceType: "jamb_ibass", olevelSourcePublicationDate: "",
   aggregateSourceTitle: "", aggregateSourceUrl: "", aggregateSourceType: "official_admission_notice", aggregateSourcePublicationDate: "",
-  minScore: "", utmeSubjects: "", alternativeGroups: "", olevelSubjects: "", minimumGrade: "C6",
+  minScore: "", utmeSubjects: "", alternativeGroups: "", otherConditions: "", olevelSubjects: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
 });
@@ -81,6 +81,7 @@ export default function ProgrammeDataEditor() {
           const option = group as { subjects?: string[]; minimum?: number };
           return `${option.minimum ?? 1} | ${(option.subjects ?? []).join(", ")}`;
         }).join("\n") : "",
+        otherConditions: utme && Array.isArray(utme.other_conditions) ? (utme.other_conditions as string[]).join("\n") : "",
         olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
         minimumGrade: String(olevel?.minimum_grade ?? "C6"),
         maxSittings: String(olevel?.max_sittings ?? "2"),
@@ -124,7 +125,7 @@ export default function ProgrammeDataEditor() {
           return { subjects, minimum };
         });
         const source = ruleSourceOverride(form.utmeSourceTitle, form.utmeSourceUrl, form.utmeSourcePublicationDate, form.utmeSourceType);
-        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups }, ...(source ? { source } : {}) });
+        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups, other_conditions: form.otherConditions.split(/\r?\n/).map(item => item.trim()).filter(Boolean) }, ...(source ? { source } : {}) });
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
@@ -195,6 +196,7 @@ export default function ProgrammeDataEditor() {
         <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
         <label>Alternative subject groups <span className="muted">Optional — one group per line</span><textarea rows={3} value={form.alternativeGroups} onChange={e => change("alternativeGroups",e.target.value)} placeholder={"1 | Government, History, Economics\n2 | Biology, Chemistry, Physics"} /></label>
+        <label>Other eligibility conditions <span className="muted">Optional — one condition per line</span><textarea rows={3} value={form.otherConditions} onChange={e => change("otherConditions",e.target.value)} placeholder={"Institution must be first choice\nOLevel results must be uploaded to JAMB CAPS"} /></label>
         <p className="muted">Use of English is compulsory in every UTME combination. Include English Language in the required subjects. Format: minimum number to choose, then a vertical bar, then the accepted subjects. Use a separate line for each independent group.</p>
       <div className="admin-fields-two">
         <label>UTME source title <span className="muted">Optional override</span><input value={form.utmeSourceTitle} onChange={e => change("utmeSourceTitle",e.target.value)} /></label>
