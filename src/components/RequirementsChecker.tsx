@@ -131,8 +131,8 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
       <h2>{selected.programme}</h2>
       {loading && <p className="muted">Loading verified requirements…</p>}
       {!loading && rules.length === 0 && !error && <p className="muted">No verified requirements are available yet.</p>}
-      {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A current, verified UTME subject-combination rule is not available for this admission cycle. Previous-cycle official rules may be shown as provisional guidance when newer-cycle rules have not yet been published.</p></article>}
-      {!rules.some(rule => rule.rule_type === "olevel") && <article className="requirement-card"><div className="requirement-heading"><strong>O'Level requirements</strong><span>Not verified</span></div><p>A verified O'Level rule is not available for the latest published cycle. If an older official cycle exists, it will be shown as provisional guidance.</p></article>}
+      {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A verified UTME subject-combination rule is not available for the latest published programme cycle. We do not mix UTME and O'Level requirements from different admission cycles.</p></article>}
+      {!rules.some(rule => rule.rule_type === "olevel") && <article className="requirement-card"><div className="requirement-heading"><strong>O'Level requirements</strong><span>Not verified</span></div><p>A verified O'Level rule is not available for the latest published programme cycle. We do not mix UTME and O'Level requirements from different admission cycles.</p></article>}
       {rules.map(rule => {
         const data = parseRule(rule.rule_data);
         return <article className="requirement-card" key={rule.rule_type}>
