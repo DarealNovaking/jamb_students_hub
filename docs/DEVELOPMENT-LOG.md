@@ -466,3 +466,10 @@ undefined
 
 - Updated the FUSTECH aggregate regression test to use the exact O'Level subject keys stored in the draft migration (including the full key "English Language"), rather than shortened test-only labels. This checks the same subject identifiers the candidate-facing calculator will use.
 - Migration 0003 currently contains ten unpublished programme drafts, 30 source-linked rule records and 20 aggregate component records. It has not been applied to remote D1.
+
+
+## 2026-12-24 — Admission-cycle and aggregate empty-state refinements
+
+- Tightened cycle labelling so any cycle other than the expected admission cycle is labelled provisional, including an unexpectedly future-dated cycle. Added a regression test for future-cycle labelling.
+- Clarified the aggregate API's unavailable-formula message: it now refers to the programme's latest published admission cycle, rather than implying only a current-cycle formula can be used.
+- FUSTECH aggregate regression test now uses exact production subject identifiers, including "English Language".
