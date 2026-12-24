@@ -34,9 +34,9 @@ Data rules:
 - Every published rule needs its source, applicable cycle and checked date. Owner verifies the source before publication.
 - Begin with a small, reliable programme set and expand gradually.
 
-**Pilot candidate:** FUHSI B.Sc. Biochemistry, 2026/2027. The official FUHSI admissions page publishes a reproducible 70/30 UTME/O'Level formula, grade points, five scored O'Level subjects and a worked example. The formula engine has a regression fixture for the published example. This is an arithmetic test only: the programme is not in D1 and is not live for candidates.
+**Provisional draft candidate:** FUSTECH, Epe, 2026/2027. Ten programmes have been prepared in a draft-only migration using the official portal's programme requirements and published 70/30 UTME/O'Level formula. The records remain unpublished and have not been applied to remote D1. A sitting-policy wording conflict in the guidelines is documented for owner review.
 
-**Still outstanding:** complete the actual JAMB IBASS selection/check for FUHSI Biochemistry and owner review of the source evidence. Do not mark the pilot verified or publish it until both are resolved. Recheck the live application portal before making any time-sensitive claim about registration status.
+**FUHSI status:** Biochemistry is research lead only. Its previously cited 2026/2027 admissions page now returns 404; the current programme page does not state an admission cycle or aggregate formula. Do not seed FUHSI or use its search-indexed historical formula until a reliable official source is recovered.
 
 The current O'Level checker deliberately supports a narrower, explicit rule shape: required credits with a single minimum credit grade (C6 or better), accepted examination bodies, maximum one or two sittings, and an explicit yes/no rule for combining bodies. Pass-only requirements, subject alternatives, subject-specific grade thresholds and more complex body/sitting combinations are not yet supported. Do not publish rules that need those unsupported structures as if they were fully checked.
 
@@ -93,7 +93,7 @@ GitHub Actions validates dependency installation, TypeScript type-checking, auto
 
 No Worker has been deployed. No candidate or admission records have been inserted into D1. No paid service or domain has been purchased.
 
-**Next:** continue code/data-safety review; complete the FUHSI IBASS cross-check and owner source review; deploy only when the application is ready; then create path-scoped Access applications on the actual Worker hostname, configure secrets and run security/mobile smoke tests. Keep all work on `development`; do not merge to `main` without explicit authorisation.
+**Next:** continue code/data-safety review; complete owner review of the ten FUSTECH provisional drafts and continue source research for additional institutions; deploy only when the application is ready; then create path-scoped Access applications on the actual Worker hostname, configure secrets and run security/mobile smoke tests. Keep all work on `development`; do not merge to `main` without explicit authorisation.
 
 
 ## Current checkpoint — 2026-12-20 (continued)
@@ -104,7 +104,7 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The D1 database remains empty by design; no unverified admission data has been imported.
 - The old Supabase/Netlify recommendation has been marked historical. Cloudflare Workers + D1 + Access is the active architecture.
 - The official JAMB IBASS page was rechecked. It is an interactive eligibility checker requiring entry mode, institution type/category, institution, programme, O'Level credits/passes and UTME subjects. The page's readable public content does not expose the selected FUHSI Biochemistry result. No paid browser automation will be used because it would violate the owner's zero-spend rule.
-- FUHSI Biochemistry remains a formula-complete pilot candidate, not an IBASS-confirmed or live programme. The dynamic IBASS selection/result and owner source review remain outstanding.
+- FUSTECH has ten unpublished 2026/2027 provisional draft programmes in migration 0003; owner review and later remote D1 import/publication remain outstanding. FUHSI Biochemistry is research lead only because its prior official admissions URL now returns 404.
 - The Worker remains undeployed. Live Access tests, production smoke tests and initial dataset publication remain blocked until release readiness is met.
 
 
