@@ -407,3 +407,4 @@ The assistant handles engineering, automated tests, technical review, source res
 
 
 - Follow-up source refinement: Prime University's official programme pages expose programme-specific O'Level subjects and a stated 150 UTME minimum for several offerings (including Biochemistry, Nursing Science, Computer Science and Business Administration). This improves the discovery evidence beyond the general page, but still does not establish course-level IBASS subject combinations, a 2027/2028-specific confirmation, or any aggregate formula. Updated the research register to preserve this distinction; no programme is approved for D1.
+undefined
