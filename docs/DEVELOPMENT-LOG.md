@@ -485,3 +485,10 @@ undefined
 
 
 - Added a migration-integrity test for FUSTECH seed 0003. It checks the ten programme records, 30 source-linked rule rows, 20 formula components, unpublished status, one-sitting/no-combination values and the retained source caveat. This guards the draft seed structure without applying it to remote D1.
+
+
+## 2026-12-24 — FUSTECH draft migration integrity test accepted
+
+- The first iterations of the new migration-integrity test exposed mismatched test patterns and a missing source-note caveat; these were corrected. No application-code regression was involved.
+- GitHub Actions Build check run #301 passed on commit `3a10e950532d6b782274ef2435fc3159d644ec6f`: TypeScript typecheck, all automated tests (including the six FUSTECH migration integrity assertions), and production build succeeded.
+- The draft migration now explicitly preserves the one-sitting wording conflict in its source note. Ten FUSTECH programme records, 30 rule rows and 20 formula components remain unpublished and unapplied to remote D1.
