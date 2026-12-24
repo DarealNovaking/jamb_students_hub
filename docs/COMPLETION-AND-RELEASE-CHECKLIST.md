@@ -1,0 +1,77 @@
+# Completion and Release Checklist
+
+This is the single consolidated remaining-work register for JAMB Match Hub. It supersedes scattered short-term task lists but does not change the approved product scope or the permanent ₦0/$0 spending limit.
+
+## Current truth
+
+- The application and all four candidate-facing sections are implemented on the private `development` branch.
+- GitHub Actions run #191 passed dependency installation, TypeScript type-checking, automated tests and the production build on commit `e12b53cc508d672c164131e3ac50cfc3f8d97c28`.
+- D1 database `jamb-match-hub-db` exists, its initial schema is applied, and migration `0002_case_insensitive_catalogue_uniqueness.sql` was applied successfully on 2026-12-24.
+- The D1 catalogue intentionally remains empty. No unverified admission data has been inserted.
+- The Worker is not deployed. No path-scoped Access application or Worker secrets have been created.
+- No paid service, domain, upgrade or trial is permitted.
+- `main` is not to be merged or changed without the owner's explicit instruction.
+
+## Remaining work — execution order
+
+### A. Final application and API verification
+- [ ] Run the complete current test suite and production build again after any further code changes; require all GitHub Actions checks to pass on the final release candidate commit.
+- [ ] Review every public API response and error state: empty catalogue, no match, missing rules, unsupported formula, invalid input, malformed database data, unavailable API and rate/quota failure.
+- [ ] Review all admin create/edit/archive flows end-to-end, including validation messages, source attribution, cycle consistency, preview, confirmation and audit records.
+- [ ] Verify the WhatsApp updates gate opens the intended channel, discloses its honour-system nature, unlocks only for the current in-memory visit and does not block the three core tools.
+- [ ] Verify candidate inputs never enter D1, URLs, analytics, persistent browser storage or application logs.
+- [ ] Verify reload/exit clears candidate inputs and the WhatsApp unlock; verify direct section links and browser Back/Forward.
+- [ ] Review keyboard navigation, labels, focus visibility, screen-reader announcements, contrast, mobile layout, small-screen overflow and low-end Android performance.
+- [ ] Check that all external official-source links open safely and that notices with past deadlines remain hidden pending owner recheck.
+
+### B. Data model and source verification
+- [ ] Complete a real course-specific JAMB IBASS check for any proposed pilot programme; the static page extraction is not evidence of a completed result.
+- [ ] Complete owner review of every official source, applicable cycle, programme name/campus, UTME subjects, O'Level requirements and aggregate component.
+- [ ] Select a small initial set of programmes only where the current cycle's official rules are fully evidenced and supported by the current data model.
+- [ ] Do not use FUHSI Biochemistry 2026/2027 as a live current programme: its application portal says that cycle is no longer receiving applications. Its worked example remains an arithmetic regression fixture only.
+- [ ] Do not carry old-cycle formulas forward. If a new-cycle formula is unavailable, leave the aggregate unavailable.
+- [ ] Keep unsupported O'Level cases unpublished: pass-only requirements, subject alternatives, subject-specific grade thresholds and complex sitting/exam-body structures are outside the present checker.
+- [ ] Confirm every formula's weights, raw maximums, transformations, exact scored subjects, grade mappings, rounding and worked example before publication.
+- [ ] Populate a small verified starter catalogue and test it against the Finder, Requirements Checker and Aggregate Calculator before publishing.
+- [ ] Add only genuinely current, source-backed Admission Updates notices; check issuer, publication date, cycle, key date/deadline, source URL and last-checked date.
+
+### C. Cloudflare release configuration
+- [ ] Reconfirm the Worker configuration, D1 binding and static asset build output.
+- [ ] Build a release candidate from `development`; do not merge to `main` without explicit owner permission.
+- [ ] Deploy the Worker to its free `workers.dev` hostname only after A and B are complete.
+- [ ] On that exact hostname, create Access protection only for `/admin*` and `/api/admin/*`; allow only the exact authorised administrator email.
+- [ ] Configure Worker secrets `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS` using the documented values. Never commit secrets.
+- [ ] Keep public candidate routes unprotected. Do not apply an account-wide or all-Workers Access rule.
+- [ ] If any required step asks for payment details, paid upgrade, subscription or domain purchase, stop. Simplify or defer instead.
+- [ ] Check the deployed Worker architecture/bindings and confirm D1 is the intended database.
+
+### D. Live acceptance and security tests
+- [ ] Confirm the homepage and all public sections load over the deployed `workers.dev` hostname.
+- [ ] Confirm Finder, Requirements Checker and Aggregate Calculator work with the verified pilot records.
+- [ ] Confirm the Admission Updates feed displays only owner-published notices and hides past-deadline notices pending recheck.
+- [ ] Confirm the authorised administrator can authenticate and use the admin dashboard.
+- [ ] Confirm unauthorised email, missing JWT, invalid signature, wrong audience, expired token and non-allowlisted valid Access identity are denied.
+- [ ] Confirm direct requests to every admin API route are denied without valid Access identity.
+- [ ] Confirm cross-origin admin writes are rejected.
+- [ ] Confirm public candidate routes remain accessible without login.
+- [ ] Confirm no secrets or candidate data are exposed in source, responses, URLs or logs.
+- [ ] Test on an Android phone and at least one desktop browser; record any acceptable limitations.
+- [ ] Check Cloudflare free-tier limits and ensure no paid usage/upgrade is enabled.
+
+### E. Launch and handoff
+- [ ] Confirm the public catalogue is not empty and every published record has current official evidence.
+- [ ] Confirm privacy wording, no-admission-guarantee disclaimer, formula explanation, source links and WhatsApp gate disclosure.
+- [ ] Confirm no placeholder, test fixture or expired-cycle record appears as current candidate guidance.
+- [ ] Publish the final release notes and update README, roadmap and development log with the actual deployment URL and test evidence.
+- [ ] Keep the private repository and `development`/release history intact; merge to `main` only with explicit permission.
+- [ ] Hand over the admin URL, Access sign-in instructions, editing workflow and safe data-update rules.
+- [ ] After launch, no recurring owner maintenance is assumed. The site must fail closed when current verified data is absent; owner can return only when they choose to edit admin records.
+
+## Owner attention required
+
+The only non-technical gates that cannot be responsibly invented or delegated are:
+1. Complete/confirm the course-specific IBASS result for any pilot record.
+2. Review and approve the official evidence for the starter catalogue and current-cycle formulas.
+3. Complete the Cloudflare Access sign-in/configuration step if Cloudflare presents an interactive identity or policy confirmation that only the account owner can perform.
+
+Everything else above is engineering, verification, testing or release preparation. No candidate-facing launch should happen until the relevant gates pass.
