@@ -79,7 +79,7 @@ The existing FUHSI formula remains a regression fixture for arithmetic only. The
 3. Compare IBASS and institution-specific current requirements, resolving any discrepancy before encoding.
 4. Verify every O'Level condition against the website's currently supported rule model. Keep unsupported alternatives, passes, subject-specific thresholds and complex sitting policies unpublished.
 5. Verify the full aggregate formula, exact scored subjects, grade map, input scales, transformations, course variations and rounding rules before enabling a calculator.
-6. Prepare a small starter set only from programmes that pass the above. If the new cycle's rules are not yet published, leave the catalogue empty rather than reusing 2026/2027 rules.
+6. Prepare a small starter set only from programmes with sufficient official evidence. If the new cycle's rules are not yet published, use the latest officially published previous-cycle guidance provisionally where available, clearly label its original cycle and publication/check date, warn that the institution may change it, and replace it when current-cycle rules are published. Do not invent missing details or mix rule types from different cycles.
 7. Owner reviews the evidence register and approves the official source evidence before any candidate-facing publication.
 
 ## 7. Zero-cost constraint
@@ -341,3 +341,16 @@ The portal's O'Level table is not sufficiently explicit for this checker: its Co
 
 
 **Validation:** GitHub Actions run #311 passed TypeScript typecheck, all automated tests (including the FUTMINNA migration integrity test), and production build on 24 December 2026. Migration 0004 remains unapplied to remote D1 and all ten programmes/rules remain unpublished.
+
+
+### University of Jos (UNIJOS) — 2026/2027 screening and cut-off evidence recheck — 24 December 2026
+
+Official notice (published 10 July 2026): https://www.unijos.edu.ng/registration-procedures-and-cut-marks-unijos-20262027-post-utmede-screening-exercise/
+
+Official screening PDF: https://unijos.edu.ng/sites/default/files/2026-07/2026%20UTME%20AND%20DE%20SCREENING%20PROCEDURE.pdf
+
+The notice states that candidates must have selected UNIJOS as first choice, gives a general UTME minimum of 180 subject to higher programme cut-offs, and records the 2026 screening registration window as 13 July–12 September 2026. The published table lists differentiated thresholds for programmes including Medicine and Surgery (250), Law (240), Nursing Sciences (220), Medical Laboratory Science (220), Doctor of Pharmacy (230), Computer Science (220), Biochemistry (200), Architecture (200), and several other programmes.
+
+**Source-quality caveat:** although the notice is dated 10 July 2026 and invites 2026 UTME candidates for the 2026/2027 screening exercise, the cut-off table heading in the page/PDF refers to “UTME 2025/2026 admission”. This internal cycle-label inconsistency must be resolved before treating any individual threshold as a verified 2026/2027 rule. The separate 2026/2027 screening PDF establishes screening eligibility and cut-off figures but does not provide a complete aggregate formula or programme-level UTME subject combinations. A search also surfaced individual departmental pages (for example, Accounting) and a Biochemistry handbook, but those pages/documents are not a complete, current-cycle programme dataset and do not establish a 2026/2027 aggregate method.
+
+**Decision:** Do not prepare UNIJOS calculator records or publish the cut-off table as unqualified current guidance. Retain it as a source-backed research lead with an explicit cycle-label discrepancy. Obtain a corrected official cut-off schedule or written clarification, verify programme-level UTME/O'Level requirements in current IBASS, and locate a complete official aggregate formula before creating corresponding rules. The 2026/2027 screening window is historical/closed; it must not be presented as an open 2027/2028 application.
