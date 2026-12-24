@@ -175,3 +175,13 @@
 - Verified GitHub Actions run #191 against development commit `e12b53cc508d672c164131e3ac50cfc3f8d97c28`: dependency installation, TypeScript typecheck, automated tests and production build all passed.
 - The current branch remains undeployed and the catalogue remains empty. The FUHSI Biochemistry 2026/2027 formula fixture is not a live programme; its application portal has closed that cycle and the IBASS course-specific cross-check is still outstanding.
 - No Cloudflare Access applications or Worker secrets were created because the Worker has no deployed hostname. No paid services, subscriptions, domains or upgrades were used.
+
+
+## 2026-12-24 — Batched release-readiness checkpoint
+
+- Confirmed the latest development head is e12b53cc508d672c164131e3ac50cfc3f8d97c28; the preceding GitHub Actions run #191 completed successfully for dependency installation, TypeScript typecheck, automated tests and production build.
+- Inspected the live D1 database jamb-match-hub-db. The initial schema is present; the institution and programme catalogue uniqueness indexes from migration 0002 were already present in the live schema. The migration ledger, however, contained only migration 0001.
+- Re-applied both migration 0002 index statements idempotently and inserted the missing 0002_case_insensitive_catalogue_uniqueness.sql ledger entry. D1 now records both migrations. The catalogue remains intentionally empty: institutions 0, programmes 0, admission rules 0, admission updates 0 and admin audit rows 0.
+- This resolves the database migration prerequisite before starter-data import. It does not publish any candidate-facing records or deploy the Worker.
+- Added a consolidated release checklist documenting the remaining verification, data, security, deployment and live-acceptance gates. The FUHSI Biochemistry pilot remains blocked from publication pending the actual IBASS course-specific cross-check and owner review of the source evidence; its old 2026/27 application window is closed, so its formula must not be presented as a current live-cycle formula.
+- The Worker remains undeployed. Cloudflare Access applications and secrets remain correctly deferred until the real Worker hostname exists. No workers.dev deployment, Access policy, secret, merge to main, paid service or domain purchase was made in this batch.
