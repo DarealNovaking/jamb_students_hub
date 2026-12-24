@@ -137,7 +137,7 @@ export default function App() {
             <div className="results-heading"><span className="section-kicker">YOUR SEARCH</span><strong>{finderResult.count} matching {finderResult.count === 1 ? "option" : "options"}</strong></div>
             <p className="results-message">{finderResult.message}</p>
             {finderResult.data.map(match => <article className="match-result" key={match.programmeId}>
-              <span className="result-cycle">{match.applicableCycle} verified rules</span>
+              <span className="result-cycle">{match.isProvisional ? `${match.applicableCycle} · provisional previous-cycle rules` : `${match.applicableCycle} verified rules`}</span>
               <h3>{match.programme}</h3><p>{match.institution}{match.state ? `, ${match.state}` : ""}</p>
               <small>Published minimum UTME score: {match.minimumUtmeScore}</small>
               <div className="match-actions"><button type="button" onClick={() => { setSelectedProgramme({id:match.programmeId,programme:match.programme,institution:match.institution,state:match.state}); go("requirements"); }}>Check requirements</button><button type="button" onClick={() => { setSelectedProgramme({id:match.programmeId,programme:match.programme,institution:match.institution,state:match.state}); go("aggregate"); }}>Calculate aggregate</button></div>
