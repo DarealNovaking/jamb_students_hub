@@ -222,3 +222,10 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Added `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with official sources, per-institution evidence, conflicts and activation decisions.
 - No 2027/2028 institution/programme aggregate formula has yet passed the full source gate. 2026/2027 examples (FUHSI, FUMMSA, FUSTECH, UNILORIN, KWASU, UNILAG, FUTA, FUOYE, UNN and LASU) are historical evidence only and are not being loaded as current candidate rules.
 - Batch 2 remains in progress. Next: check for new 2027/2028 institutional notices as they appear, perform actual course-specific IBASS checks for any proposed pilot, and prepare the smallest complete source-backed catalogue. Owner review is required before D1 publication.
+
+
+## 2026-12-24 — Additional 2027/2028 institution checks
+
+- Prime University Abuja is a possible future pilot, but its official page contains only general entry guidance; course-level IBASS rules and a current aggregate method are missing.
+- UNIZIK's page labelled 2027/2028 contains calendar dates from 2026 and is not accepted as current-cycle evidence without a corrected official notice.
+- Both decisions are documented in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`. No institution record has passed the complete current-cycle source gate yet.
