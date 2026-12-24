@@ -33,7 +33,7 @@ export default function AdmissionUpdates() {
   }, []);
 
   return <div className="updates-feed">
-    <div className="updates-intro"><span className="section-kicker">OFFICIAL ADMISSION NOTICES</span><p>Updates are curated from official sources. Check the source notice for full details before taking action.</p></div>
+    <div className="updates-intro"><span className="section-kicker">OFFICIAL ADMISSION NOTICES</span><p>Updates are curated from official sources. Notices with passed deadlines are automatically hidden until they are rechecked and updated. A deadline may have been extended, so always confirm details on the original source.</p></div>
     {loading && <p className="muted">Loading latest notices…</p>}
     {error && <p className="error-message" role="alert">{error}</p>}
     {!loading && !error && items.length === 0 && <div className="empty-results"><strong>No current notices have been published yet.</strong><p>When an official announcement is checked and published, it will appear here with its source and relevant dates.</p></div>}
