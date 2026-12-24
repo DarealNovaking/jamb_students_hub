@@ -46,7 +46,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
 
   return <div className="aggregate-layout">
     <div className="form-panel">
-      <p className="panel-lead">Select an institution and programme. The calculator uses only the latest published, verified formula available for that programme.</p>
+      <p className="panel-lead">Select an institution and programme. The calculator uses the latest published, verified formula available for that programme. If the new session formula is not yet published, the previous official formula is shown as provisional.</p>
       <label>Course or institution<input value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") void search(); }} placeholder="e.g. Biochemistry or FUHSI" maxLength={100} /></label>
       <button className="primary-btn" onClick={() => void search()} disabled={loading}>{loading ? "Loading…" : "Find programmes"} <span>→</span></button>
       {programmes.map(item => <button key={item.id} className={selected?.id === item.id ? "programme-option active" : "programme-option"} onClick={() => void choose(item)}><strong>{item.programme}</strong><span>{item.institution}{item.state ? `, ${item.state}` : ""}</span></button>)}
@@ -55,7 +55,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
       {error && <p className="error-message" role="alert">{error}</p>}
     </div>
     {formula && <div className="form-panel aggregate-inputs">
-      <span className="section-kicker">VERIFIED FORMULA / {formula.applicableCycle}</span>
+      <span className="section-kicker">{formula.isProvisional ? "PROVISIONAL PREVIOUS-CYCLE FORMULA" : "VERIFIED FORMULA"} / {formula.applicableCycle}</span>{formula.isProvisional && <p className="check-warning">This formula belongs to an earlier admission session. Your result is an estimate based on that session and may change when the institution publishes its new formula.</p>}
       <h2>Enter your scores</h2>
       <p className="muted">Only the inputs required by this institution's formula are requested.</p>
       {formula.components.map(component => <div className="formula-input-group" key={component.key}>
@@ -68,7 +68,7 @@ export default function AggregateCalculator({ initialProgramme, onProgrammeChang
       <p className="source-note">Source: <a href={formula.sourceUrl} target="_blank" rel="noreferrer">{formula.sourceTitle} ↗</a><br/>Last checked: {formula.sourceCheckedAt}</p>
     </div>}
     {result && <div className="aggregate-result">
-      <span className="section-kicker">YOUR SCREENING AGGREGATE</span>
+      <span className="section-kicker">{result.formula.isProvisional ? "PROVISIONAL SCREENING ESTIMATE" : "YOUR SCREENING AGGREGATE"}</span>
       <strong className="aggregate-total">{result.data.displayTotal}<small> / 100</small></strong>
       {result.data.breakdown.map(item => <div className="breakdown-row" key={item.key}><span>{item.label} ({item.weight}%)</span><b>{item.weightedScore.toFixed(2)}</b></div>)}
       <div className="breakdown-row total-row"><span>Total aggregate</span><b>{result.data.displayTotal}</b></div>
