@@ -113,3 +113,13 @@ Everything else above is engineering, verification, testing or release preparati
 
 - Additional 2027/2028 prospect checks: Prime University Abuja retained for follow-up only (course-level IBASS and formula missing); UNIZIK page rejected pending correction because its displayed 2027/2028 calendar uses 2026 dates. Details are in `docs/ADMISSION-DATA-RESEARCH-REGISTER.md`.
 undefined
+
+## Provisional starter-data checkpoint — 24 December 2026
+
+- [x] Prepare a source-backed, previous-cycle provisional starter migration for FUSTECH Biotechnology and Nursing Science.
+- [x] Keep all draft institution/programme/rule rows unpublished in the migration.
+- [x] Add the published 70/30 formula and FUSTECH grade-point mapping regression test.
+- [x] Display provisional previous-cycle status in Admission Finder, Requirements Checker and Aggregate Calculator.
+- [ ] Owner review the FUSTECH source interpretation and draft records before publishing.
+- [ ] Apply the draft seed migration to remote D1 only after the database/data checkpoint is ready; keep records unpublished until owner approval.
+- [ ] Confirm the latest documentation CI run and continue with the next verified institution prospects.
