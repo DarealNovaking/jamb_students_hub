@@ -18,7 +18,7 @@ VALUES
   ('fustech-2026-27-guidelines', '2026/2027 FUSTECH Admission Screening Guidelines',
    'https://admissions.fustech.edu.ng/applicant/guidelines', 'Federal University of Science and Technology, Epe',
    '2026/2027', NULL, '2026-12-24', 'official_admission_notice',
-   'Official guidelines state the 70% UTME + 30% O''Level formula, A1-C6 point scale, 185 minimum UTME score, one sitting and no combination of examination bodies. Provisional previous-cycle guidance only.');
+   'Official guidelines state the 70% UTME + 30% O''Level formula and A1-C6 point scale. They state 185 minimum UTME and one sitting/no combination, but a later reminder asks candidates to upload both first and second sitting results, which conflicts with the one-sitting rule. The university's dated 7 November 2026 main-site notice and the portal's eligibility section also state one sitting. Keep this draft unpublished pending owner review. Provisional previous-cycle guidance only.');
 
 INSERT OR IGNORE INTO programmes
   (id, institution_id, name, aliases, faculty, department, campus_variant, entry_mode, is_currently_offered, is_published)
