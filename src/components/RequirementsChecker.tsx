@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { findProgrammes, getProgrammeRequirements, type ProgrammeOption, type PublishedRequirement } from "../lib/requirements";
 import { normalizeUtmeSubject } from "../lib/utme-subjects";
+import { selectSittingGrade } from "../lib/olevel-sitting";
 
 function parseRule(value: string): Record<string, unknown> {
   try {
@@ -53,14 +54,10 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const unsupported = !required.length || !bodies.length || !["A1","B2","B3","C4","C5","C6"].includes(minimumGrade) || !Number.isFinite(minimumRank) || maxSittings < 1;
   const runCheck = () => setChecked(true);
   const updateGrade = (key: string, value: string) => { const next = { ...grades, [key]: value }; for (const subject of required) { const candidates = [next[`1|${subject}`], next[`2|${subject}`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]); if (candidates[0]) next[subject] = candidates[0]; else delete next[subject]; } onGradesChange(next); setChecked(false); };
-  const selectedResults = required.map(subject => {
-    const options = [
-      { grade: grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined), body: bodyOne },
-      ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])
-    ].filter(item => item.grade && gradeRank[item.grade] && gradeRank[item.grade] <= minimumRank)
-      .sort((a, b) => gradeRank[a.grade] - gradeRank[b.grade]);
-    return { subject, passed: options.length > 0, body: options[0]?.body ?? "" };
-  });
+  const selectedResults = required.map(subject => ({
+    subject,
+    ...selectSittingGrade(grades, subject, sittings, bodyOne, bodyTwo, minimumGrade)
+  }));
   const missing = selectedResults.filter(item => !item.passed).map(item => item.subject);
   const usedBodies = [...new Set(selectedResults.filter(item => item.passed).map(item => item.body))];
   const sittingIssue = sittings > maxSittings;
