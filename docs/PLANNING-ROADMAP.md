@@ -170,3 +170,10 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Added migration `0002_case_insensitive_catalogue_uniqueness.sql` to enforce case-insensitive, whitespace-normalized uniqueness for institution names and institution/programme/campus-variant identities.
 - This complements the API pre-checks and closes the concurrent-write race that could otherwise create duplicate catalogue records.
 - The migration is committed but has not been applied to the D1 database. Apply it before importing any starter records. D1 remains empty.
+
+
+## Admission Updates release safeguard — 2026-12-24
+
+- Publicly published notices with a stated deadline are automatically hidden once that deadline is earlier than the current Nigeria calendar date (UTC+1), unless the owner has rechecked and updated the record.
+- A passed deadline is not treated as proof that the notice is expired; an extension or replacement may exist. The feed tells candidates to check the original official source.
+- Notices without a stated deadline continue to rely on the owner's explicit status and last-checked date. They must not be treated as indefinitely current when the information is no longer reliable.
