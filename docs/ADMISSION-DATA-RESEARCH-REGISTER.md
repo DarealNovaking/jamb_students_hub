@@ -492,3 +492,14 @@ No O'Level rules were added because the portal's option pools do not establish a
 **Decision:** retain only the three fully explicit UTME subject/cut-off drafts. Do not present the 2026/2027 application as open or these records as confirmed 2027/2028 rules. Complete individual IBASS checks and owner review before any candidate-facing publication. Migration 0006 has not been applied to remote D1.
 
 Added `tests/fuoye-draft-migration.test.mjs` to check the three source-linked unpublished records, cut-offs, exact core subjects and deliberate absence of unsupported O'Level/aggregate rules.
+
+
+## 16. Federal University of Technology, Akure (FUTA) — 2026/2027 screening notice review — 24 December 2026
+
+Official Registrar's notice: https://portal.futa.edu.ng/home/news/1399
+
+The official extension notice confirms that the 2026/2027 screening exercise was for candidates who selected FUTA as first choice. It sets a general UTME eligibility minimum of 180 for all courses/programmes and requires at least five O'Level credits including English Language and Mathematics, at no more than two sittings, from WAEC, NECO, NABTEB or equivalent. It also states that the O'Level result must be uploaded to JAMB CAPS and that the screening registration deadline was extended to 31 July 2026. The notice says the previously suspended MBBS programme had been reinstated for that cycle.
+
+**Important distinction:** the 180 score is the university-wide screening eligibility floor in this notice, not a programme-specific departmental admission cut-off or a guarantee of admission. The notice does not publish each programme's exact UTME subject combination, the remaining three course-specific O'Level subjects, or an aggregate formula/scoring method.
+
+**Decision:** FUTA is a relevant local research lead, but do not create course-level UTME/O'Level or aggregate rules from this notice alone. Do not encode the general five-credit baseline as if it supplied the missing course-specific subjects. Obtain current IBASS results and authoritative programme requirements, plus a complete official scoring method, before creating candidate-facing rules. The 2026/2027 screening deadline is historical; do not describe the exercise as open.
