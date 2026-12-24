@@ -185,3 +185,129 @@
 - This resolves the database migration prerequisite before starter-data import. It does not publish any candidate-facing records or deploy the Worker.
 - Added a consolidated release checklist documenting the remaining verification, data, security, deployment and live-acceptance gates. The FUHSI Biochemistry pilot remains blocked from publication pending the actual IBASS course-specific cross-check and owner review of the source evidence; its old 2026/27 application window is closed, so its formula must not be presented as a current live-cycle formula.
 - The Worker remains undeployed. Cloudflare Access applications and secrets remain correctly deferred until the real Worker hostname exists. No workers.dev deployment, Access policy, secret, merge to main, paid service or domain purchase was made in this batch.
+
+
+# Authoritative execution guide — six completion batches (2026-12-24)
+
+**Owner instruction:** This six-batch plan is the execution guide for completing JAMB Match Hub. It replaces fragmented task-by-task planning. Work through the batches in order, complete independent tasks together, and do not move to the next batch until the current batch's exit condition is met. This is an execution guide, not permission to bypass verification, security, zero-spend or branch-protection rules.
+
+## Batch 1 — Application completion and hardening
+
+**Objective:** Make the whole application technically reliable before deployment.
+
+- Review Admission Finder from input through results.
+- Review Aggregate Calculator and every supported formula type.
+- Review Requirements Checker, including O'Level sittings and exam-body combinations.
+- Review Admission Updates and deadline handling.
+- Review admin create, edit, archive and audit workflows.
+- Review API validation, error handling and empty-database behaviour.
+- Verify shared candidate data, navigation, refresh and privacy.
+- Check mobile, accessibility and low-end Android usability.
+- Fix defects and run the complete automated test suite.
+
+**Exit condition:** All four candidate-facing sections and admin workflows pass acceptance tests; CI and production build pass.
+
+## Batch 2 — Admission data and formula verification
+
+**Objective:** Prepare the first genuinely useful, verified admission database.
+
+- Complete course-specific JAMB IBASS checks for proposed pilot programmes.
+- Review current official institutional admission requirements.
+- Verify UTME combinations and O'Level requirements.
+- Verify current-cycle aggregate formulas and every scoring component.
+- Check formula calculations against official worked examples or independently calculated tests.
+- Exclude institutions/programmes whose rules exceed the currently supported data model.
+- Select a small starter group of fully supported programmes.
+- Record official source references, applicable cycles and checked dates.
+
+**Exit condition:** A small, defensible starter catalogue exists with no guessed requirements or formulas. Owner reviews/approves the official evidence before publication. A static page or secondary source is not proof of a completed IBASS result.
+
+## Batch 3 — Database population and integration
+
+**Objective:** Put approved information into D1 and connect every tool to it.
+
+- Prepare institution and programme records.
+- Import verified UTME and O'Level rules.
+- Import only fully verified aggregate formulas.
+- Preserve source provenance, cycle and checked dates.
+- Test Admission Finder against real records.
+- Test Requirements Checker against real records.
+- Test Aggregate Calculator against real records.
+- Test Admission Updates against real notices.
+- Verify duplicate prevention and database consistency.
+
+**Exit condition:** All four sections work against real, owner-approved, verified database records.
+
+## Batch 4 — Security and Cloudflare preparation
+
+**Objective:** Prepare for safe public deployment without spending.
+
+- Review Worker configuration, D1 binding and static asset deployment/routing.
+- Confirm admin endpoints fail closed.
+- Prepare a release candidate on `development`.
+- Deploy to the free `workers.dev` hostname only after Batches 1–3 pass.
+- Create Cloudflare Access protection only for `/admin*` and `/api/admin/*` on the actual deployed hostname.
+- Allow only the exact authorised administrator email.
+- Configure `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS` as Worker secrets, never committed values.
+- Ensure public candidate routes remain accessible without authentication.
+- Do not alter other Workers or apply account-wide protection.
+
+**Exit condition:** Public routes are accessible and the admin area is protected by the exact intended policy. If Cloudflare requires payment, a paid upgrade or a domain purchase, stop; do not spend.
+
+## Batch 5 — Live testing and security acceptance
+
+**Objective:** Validate the deployed site, not merely the local code.
+
+- Test all candidate-facing features and the full Finder → Requirements → Aggregate journey.
+- Test the WhatsApp gate and its one-visit, in-memory behaviour.
+- Test administrator login/logout.
+- Test unauthorised identities, missing/invalid/expired Access tokens and non-allowlisted users.
+- Test direct admin API requests and cross-origin write rejection.
+- Test database errors and Cloudflare quota-related failures.
+- Test Android and desktop layouts and interactions.
+- Confirm candidate data and administrator secrets are not exposed.
+- Fix release-blocking defects and repeat failed tests.
+
+**Exit condition:** No unresolved critical security, privacy or functional defects.
+
+## Batch 6 — Final launch and handover
+
+**Objective:** Launch publicly and leave a simple, documented system.
+
+- Finalise homepage and public-facing wording.
+- Verify privacy explanations, source links, last-checked dates and admission disclaimers.
+- Remove test records and placeholders from public output.
+- Confirm the public starter catalogue is not empty and every record has current official evidence.
+- Update README and project documentation.
+- Record the live website address, admin sign-in instructions and safe data-editing workflow.
+- Record any accepted limitations.
+- Run final CI and release checks.
+- Publish the final release only after all exit conditions pass.
+
+**Exit condition:** JAMB Match Hub is publicly usable, documented and handed over.
+
+## Ownership and escalation
+
+The assistant handles engineering, automated tests, technical review, source research/evidence collection, database preparation, integration, deployment preparation, security tests, documentation and handover. The owner is involved only for genuine owner-only decisions: approving official admission evidence, completing any interactive Cloudflare account confirmation, and authorising any action that explicitly requires owner permission.
+
+## Rules for every batch
+
+1. A batch must produce a working result, not merely a progress report.
+2. Test every code change before moving forward; fix failed checks within the current batch.
+3. Never publish unverified admission information or guessed formulas.
+4. Never deploy before the data, application and security gates pass.
+5. Permanent total-spend ceiling is ₦0/$0: no paid plans, upgrades, subscriptions, trials, custom domains or paid integrations.
+6. Keep development on the `development` branch. Never merge to `main` without explicit owner authorisation.
+7. Record meaningful work, decisions, test evidence, blockers and the next executable action in this handoff.
+8. Do not ask the owner to repeat decisions already recorded or seek approval for routine engineering choices. Ask only when a genuine owner decision/action is necessary.
+
+## Starting position when this guide was recorded
+
+- Batch 1: partially completed; latest known code checkpoint passed CI, but the complete final acceptance review remains to be done.
+- Batch 2: outstanding; the FUHSI Biochemistry 2026/2027 formula remains a regression fixture, not a live programme. Its application cycle is closed and the course-specific IBASS result/owner evidence review remains outstanding.
+- Batch 3: outstanding; D1 schema and uniqueness migration are applied, but catalogue tables remain empty.
+- Batch 4: outstanding; Worker is not deployed, no path-scoped Access applications or Worker secrets exist.
+- Batch 5: outstanding; no live site to accept.
+- Batch 6: outstanding; no public launch.
+
+**Immediate next action:** Continue Batch 1 as one consolidated engineering/acceptance pass. Once its exit condition is met, proceed to Batch 2 without reopening settled product-scope decisions.
