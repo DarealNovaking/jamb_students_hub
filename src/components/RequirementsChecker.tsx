@@ -61,8 +61,10 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const missing = selectedResults.filter(item => !item.passed).map(item => item.subject);
   const usedBodies = [...new Set(selectedResults.filter(item => item.passed).map(item => item.body))];
   const sittingIssue = sittings > maxSittings;
-  const bodyIssue = !bodyOne || (sittings === 2 && !bodyTwo) ||
-    (sittings === 2 && bodyTwo && !Boolean(data.allow_combined_bodies) && bodyOne !== bodyTwo && usedBodies.length > 1);
+  const hasSittingOneGrades = required.some(subject => Boolean(grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined)));
+  const hasSittingTwoGrades = sittings === 2 && required.some(subject => Boolean(grades[`2|${subject}`]));
+  const bodyIssue = (hasSittingOneGrades && !bodyOne) || (hasSittingTwoGrades && !bodyTwo) ||
+    (sittings === 2 && !Boolean(data.allow_combined_bodies) && bodyOne !== bodyTwo && usedBodies.length > 1);
   const passed = !unsupported && !sittingIssue && !bodyIssue && missing.length === 0;
   return <div className="rule-checker olevel-checker">
     <strong>Check your O'Level results</strong>
