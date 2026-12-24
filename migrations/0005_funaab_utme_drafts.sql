@@ -32,16 +32,16 @@ VALUES
 INSERT OR IGNORE INTO programmes
   (id, institution_id, name, aliases, faculty, department, campus_variant, entry_mode, is_currently_offered, is_published)
 VALUES
-  ('funaab-biochemistry','funaab','Biochemistry','["B.Sc. Biochemistry"]','College of Biosciences','Biochemistry',NULL,'UTME',1,0),
-  ('funaab-microbiology','funaab','Microbiology','["B.Sc. Microbiology"]','College of Biosciences','Microbiology',NULL,'UTME',1,0),
-  ('funaab-computer-science','funaab','Computer Science','["B.Sc. Computer Science"]','College of Physical Sciences','Computer Science',NULL,'UTME',1,0),
-  ('funaab-cyber-security','funaab','Cyber Security','["B.Sc. Cyber Security"]','College of Computing Sciences','Cyber Security',NULL,'UTME',1,0),
-  ('funaab-data-science','funaab','Data Science','["B.Sc. Data Science"]','College of Computing Sciences','Data Science',NULL,'UTME',1,0),
-  ('funaab-civil-engineering','funaab','Civil Engineering','["B.Eng. Civil Engineering"]','College of Engineering','Civil Engineering',NULL,'UTME',1,0),
-  ('funaab-mechanical-engineering','funaab','Mechanical Engineering','["B.Eng. Mechanical Engineering"]','College of Engineering','Mechanical Engineering',NULL,'UTME',1,0),
-  ('funaab-veterinary-medicine','funaab','Veterinary Medicine','["DVM Veterinary Medicine"]','College of Veterinary Medicine','Veterinary Medicine',NULL,'UTME',1,0),
-  ('funaab-public-health','funaab','Public Health','["B.Sc. Public Health"]','College of Biosciences','Public Health',NULL,'UTME',1,0),
-  ('funaab-chemistry','funaab','Chemistry','["B.Sc. Chemistry"]','College of Physical Sciences','Chemistry',NULL,'UTME',1,0);
+  ('funaab-biochemistry','funaab','Biochemistry','["B.Sc. Biochemistry"]',NULL,'Biochemistry',NULL,'UTME',1,0),
+  ('funaab-microbiology','funaab','Microbiology','["B.Sc. Microbiology"]',NULL,'Microbiology',NULL,'UTME',1,0),
+  ('funaab-computer-science','funaab','Computer Science','["B.Sc. Computer Science"]',NULL,'Computer Science',NULL,'UTME',1,0),
+  ('funaab-cyber-security','funaab','Cyber Security','["B.Sc. Cyber Security"]',NULL,'Cyber Security',NULL,'UTME',1,0),
+  ('funaab-data-science','funaab','Data Science','["B.Sc. Data Science"]',NULL,'Data Science',NULL,'UTME',1,0),
+  ('funaab-civil-engineering','funaab','Civil Engineering','["B.Eng. Civil Engineering"]',NULL,'Civil Engineering',NULL,'UTME',1,0),
+  ('funaab-mechanical-engineering','funaab','Mechanical Engineering','["B.Eng. Mechanical Engineering"]',NULL,'Mechanical Engineering',NULL,'UTME',1,0),
+  ('funaab-veterinary-medicine','funaab','Veterinary Medicine','["DVM Veterinary Medicine"]',NULL,'Veterinary Medicine',NULL,'UTME',1,0),
+  ('funaab-public-health','funaab','Public Health','["B.Sc. Public Health"]',NULL,'Public Health',NULL,'UTME',1,0),
+  ('funaab-chemistry','funaab','Chemistry','["B.Sc. Chemistry"]',NULL,'Chemistry',NULL,'UTME',1,0);
 
 INSERT OR IGNORE INTO admission_rules
   (id, programme_id, source_id, applicable_cycle, rule_type, rule_data, is_verified, is_published, checked_at)
