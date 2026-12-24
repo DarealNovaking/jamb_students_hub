@@ -357,3 +357,9 @@ The assistant handles engineering, automated tests, technical review, source res
 - Created `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with the official-source inventory, per-institution status, formula gaps, cycle decisions and zero-cost limitation.
 - D1 remains intentionally empty. No candidate-facing record has been imported or published. No Worker deployment, paid browser credits, paid services or domain purchase occurred.
 - Next action: continue targeted 2027/2028 institution notice checks and complete genuine course-specific IBASS checks where a free interactive route is available. The owner must review/approve the evidence before any starter data is inserted into D1.
+## 2026-12-24 — Additional 2027/2028 institution prospect checks
+
+- Continued targeted search for institution-level rules for the 2027/2028 candidate cycle.
+- Prime University Abuja's official 9 December 2026 page lists programmes and a general minimum UTME score of 150 plus five relevant O'Level credits, but it does not supply course-specific IBASS combinations or an aggregate formula. Added it to the prospect list only; no rule was approved for publication.
+- UNIZIK's official admissions page labels itself 2027/2028 but lists UTME/screening/deadline/resumption dates in February–October 2026, which conflict with the current 2027 UTME timeline. Rejected it as current-cycle evidence pending a properly dated official notice and IBASS confirmation.
+- Updated `docs/ADMISSION-DATA-RESEARCH-REGISTER.md` with both decisions. No D1 records inserted.
