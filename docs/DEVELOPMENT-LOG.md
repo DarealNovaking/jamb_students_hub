@@ -141,3 +141,11 @@
 - Added a sitting-aware grade-selection helper. Two-sitting checks now read each sitting's grade independently, select the best qualifying grade together with its actual examination body, and use the legacy shared grade only in single-sitting checks.
 - Added four regression tests covering second-sitting attribution, best-grade selection, single-sitting fallback and below-credit grades. All four passed locally; GitHub Actions run #181 also passed dependency installation, TypeScript typecheck, all automated tests and production build.
 - No candidate data, institution rules or live catalogue records were changed. The correction is on the development branch only.
+
+
+## 2026-12-24 — O'Level sitting and exam-body workflow
+
+- Extended the O'Level checker correction so grades entered for sitting 2 are never attributed to sitting 1. The checker selects the best qualifying grade with its actual sitting and examination body; the shared aggregate-grade convenience value is used only for single-sitting checks.
+- The checker now requests an examination-body selection only for a sitting that actually contains entered grades. This avoids blocking a candidate who selects the two-sitting option but has only entered results from one sitting. Combined-body restrictions are evaluated against the examination bodies that supplied the qualifying grades.
+- Added four focused regression tests for sitting attribution, best-grade selection, single-sitting fallback and below-credit grades. GitHub Actions run #183 passed dependency installation, TypeScript typecheck, all automated tests and production build.
+- No catalogue records or D1 data were changed. All changes remain on the development branch.
