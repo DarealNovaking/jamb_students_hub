@@ -142,3 +142,12 @@ Admission notice create, edit and archive operations, and programme archive oper
 ## Catalogue identity constraints
 
 Migration `0002_case_insensitive_catalogue_uniqueness.sql` adds database-level unique indexes for normalized institution names and institution + programme + campus-variant identities. API duplicate checks remain for clear user feedback; the database indexes enforce the same identity rules under concurrent writes.
+
+
+## Previous-cycle provisional fallback
+
+- Public tools resolve the newest admission cycle that has at least one rule which is both verified and published. A newer draft/unpublished cycle does not hide the latest published official cycle.
+- If the newest available published cycle is older than the expected UTME admission cycle, its official rules may be shown as **provisional previous-cycle guidance**. The applicable cycle and source remain visible; the Requirements Checker and Aggregate Calculator display an explicit provisional warning. Admission Finder labels matches as previous-cycle provisional rules.
+- All rule types for a programme still resolve to one shared cycle. Never combine a newer UTME rule with older O'Level or aggregate rules. If a newer cycle has only some published rule types, missing types remain unavailable rather than silently falling back individually.
+- The expected cycle is derived from the UTME year: December registration maps to the following year's academic session. Revisit this mapping if JAMB changes its annual registration schedule.
+- The owner will manually update the catalogue through the admin dashboard when new official requirements/formulas are released. Add the new cycle's official sources and rules, verify them, then publish; the new cycle supersedes the provisional fallback automatically. Do not delete the historical record.
