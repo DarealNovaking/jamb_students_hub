@@ -261,3 +261,16 @@ The 2026/2027 notice states a 160 minimum UTME score, first-choice requirement, 
 The official notice does **not** specify the exact UTME/O'Level weights, the full grade-to-point mapping, or the scoring transformation. Individual result slips surfaced by search show computed values, but isolated result examples are not accepted as a complete authoritative formula specification.
 
 **Decision:** useful previous-cycle requirements lead; not eligible for an automated Aggregate Calculator record until TASUED publishes the complete formula mechanics. Do not reverse-engineer weights from sample result slips.
+
+
+### FUSTECH source reconciliation — 24 December 2026
+
+Additional official main-site sources:
+
+- 7 November 2026 2026/2027 screening notice: https://fustech.edu.ng/news/20262027-academic-session-online-undergraduate-admission-screening-exercise — confirms 185 minimum UTME, first-choice condition, five relevant O'Level credits including English and Mathematics, and one sitting. It lists the 34 accredited programmes but does not itself give every programme's exact subject combination.
+- Current undergraduate admissions page: https://fustech.edu.ng/admissions/undergraduate — currently states that admission into undergraduate programmes has not yet commenced for the current academic session. Do not claim 2027/2028 admission is open based on the previous-cycle portal.
+- 2026/2027 merit-list notice: https://www.fustech.edu.ng/news/fustech-epe-releases-20262027-undergraduate-admission-list — dated 28 November 2026, confirming the 2026/2027 admission process had progressed to the merit-list stage.
+
+The 2026/2027 screening guidelines contain an internal wording conflict: the sitting-policy section (lines 54–56) and FAQ (lines 215–216) say one sitting and prohibit combining WAEC/NECO etc., while a later reminder (line 75) tells candidates to upload both first and second sitting results. The dated university admission notice and the portal's main eligibility policy independently state one sitting. Draft data currently encodes one sitting/no combination based on the repeated explicit eligibility policy, but remains unpublished pending owner review. Keep the conflicting instruction in the source notes; do not hide the discrepancy.
+
+The latest FUSTECH 2026/2027 merit-list publication means its screening is historical, not open. These records may only appear as 2026/2027 provisional guidance until a new official session's rules are published and entered by the owner.
