@@ -506,3 +506,11 @@ undefined
 - A fresh search-index lookup surfaced the official FUHSI Biochemistry programme page with a 14 December 2026 last-reviewed marker. It specifies UTME English, Physics, Chemistry and Biology; five O'Level credits in English, Mathematics, Physics, Chemistry and Biology; and up to two sittings.
 - The official 2026/2027 admissions page remains present in search index with the 70/30 UTME/O'Level formula and A1=8 through C6=3 mapping, but the earlier direct fetch of that admission URL returned 404. The programme page does not itself state an admission cycle or confirm that the formula carries into 2027/2028.
 - Kept FUHSI out of the draft migration. The research register records this evidence distinction; no formula or cycle is inferred from an indexed result alone.
+
+ 
+## 2026-12-24 — FUSTECH live-state and FUMMSA source recheck
+
+- Rechecked the FUSTECH undergraduate portal. It now explicitly reports applications closed for new applicants and no active 2026/2027 session; the 2026/2027 programme requirements page remains available. This reinforces that the ten FUSTECH records are historical/provisional guidance only and must not imply an open application or active 2027/2028 session.
+- Rechecked FUMMSA's official 2026/2027 criteria, screening notice and approved cut-off table. The institution states a 200 UTME minimum, first-choice status, age condition, five core O'Level subjects, WAEC/NECO only, programme-group sitting limits, and a 50/50 UTME/O'Level aggregate. It does not publish the O'Level grade conversion/scoring transformation or full programme-level UTME combinations in the retrieved criteria. FUMMSA therefore remains a research lead; no aggregate calculator record is prepared.
+- Confirmed GitHub Actions runs #306 and #307 passed, including the admin source-caveat editor change and subsequent documentation commits. Latest checked development HEAD before this update: b6fc4cfcc81bfa13f0c6280d64daf3e96594feb6.
+- No D1 migration applied, no deployment, no candidate-facing data published, no spend, and no merge to main.
