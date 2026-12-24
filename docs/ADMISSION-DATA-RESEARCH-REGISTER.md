@@ -308,3 +308,20 @@ A fresh web index lookup returns the official Biochemistry programme page with a
 The official admissions page is also present in search index results with a detailed 2026/2027 formula (70% UTME + 30% O'Level; A1=8, B2=7, B3=6, C4=5, C5=4, C6=3; maximum 40 points across the five core subjects) and a 2026/2027 Biochemistry cut-off of 50.3%. However, a direct fetch of the admissions URL returned 404 during the earlier recheck. The programme page itself has no explicit admission-cycle label and does not state that the formula remains in force for 2027/2028.
 
 **Decision remains unchanged:** do not seed FUHSI Biochemistry aggregate yet. The search-indexed official formula is a useful lead but requires a stable, directly accessible official source or archived official document before the record is promoted. The programme requirements may be retained as an undated recently reviewed official reference, but must not be represented as a confirmed 2027/2028 admission notice.
+
+ 
+### FUSTECH portal live-state recheck — 24 December 2026
+
+The official undergraduate screening portal now explicitly shows **Applications Closed for new applicants**, **No Active Session 2026/2027 Academic Session**, and session opening/deadline as TBA: https://admissions.fustech.edu.ng/undergraduate. The programme requirements page remains available and exposes the 2026/2027 programme-specific UTME/O'Level combinations: https://admissions.fustech.edu.ng/programme-requirements. This confirms that the ten 2026/2027 programme drafts must be treated as historical/provisional guidance, not as an open application or active 2027/2028 session. Do not add an application-open update based on the older 2026/2027 notice.
+
+### FUMMSA 2026/2027 source recheck — requirement guidance only; aggregate not calculable
+
+Official admission criteria: https://fummsa.edu.ng/federal-university-of-medicine-and-medical-sciences-abeokuta-fummsa-2026-2027-admissions-and-eligibility-criteria/
+Official screening notice: https://fummsa.edu.ng/official-notice-post-utme-screening-exercise/
+Official cut-off table: https://fummsa.edu.ng/2026-2027-approved-cut-off-points-of-programmes/
+
+The 2026/2027 official criteria state UTME minimum 200, first-choice status, age 16 by 30 September 2026, five O'Level credits in Biology, Chemistry, English, Mathematics and Physics, and WAEC/NECO only. Medicine, Nursing, Pharmacy, Dental Surgery, Optometry and Physiotherapy require the five credits in one sitting; other programmes may use up to two sittings. The notice states a 50% UTME + 50% O'Level aggregate. The official criteria do not specify the grade-to-point conversion or the exact O'Level scoring transformation, and the broad notice does not establish the full course-specific UTME subject combinations.
+
+FUMMSA's official news page includes an August 2026 Post-UTME deadline and a 2026/2027 approved cut-off table, so the 2026/2027 exercise is historical. The page also contains an earlier general statement saying the exercise had not commenced; later dated notices/cut-offs supersede that earlier status. Do not label the 2026/2027 application as currently open.
+
+**Decision:** Do not seed an automated FUMMSA aggregate. The weight split alone is insufficient to calculate the O'Level component. Course-specific UTME subject combinations are also not fully established by these sources. Keep FUMMSA as a research lead until official scoring mechanics and course-level requirements are available.
