@@ -177,3 +177,12 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Publicly published notices with a stated deadline are automatically hidden once that deadline is earlier than the current Nigeria calendar date (UTC+1), unless the owner has rechecked and updated the record.
 - A passed deadline is not treated as proof that the notice is expired; an extension or replacement may exist. The feed tells candidates to check the original official source.
 - Notices without a stated deadline continue to rely on the owner's explicit status and last-checked date. They must not be treated as indefinitely current when the information is no longer reliable.
+
+
+## 2026-12-24 — Consolidated release checkpoint
+
+- Created `docs/COMPLETION-AND-RELEASE-CHECKLIST.md` as the single ordered register of every remaining engineering, data, security, acceptance and launch task.
+- Applied migration `0002_case_insensitive_catalogue_uniqueness.sql` successfully to the live `jamb-match-hub-db` D1 database. Both normalized unique indexes are now active. The database remains free of candidate and admission catalogue records.
+- Verified GitHub Actions run #191 for development commit `e12b53cc508d672c164131e3ac50cfc3f8d97c28`: install, TypeScript typecheck, automated tests and production build all completed successfully.
+- The application is still not launch-ready: current-cycle pilot verification and owner source review, verified starter data, final live acceptance, path-scoped Cloudflare Access configuration, Worker secrets and deployment remain outstanding.
+- No Worker deployment, Access application, paid service or domain was created. Keep work on `development`; do not merge to `main` without explicit owner authorisation.
