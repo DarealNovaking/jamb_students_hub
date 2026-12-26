@@ -644,3 +644,14 @@ undefined
 - Rechecked run #346's job steps: GitHub returned an empty step list. Downloading the job log returned BlobNotFound. Therefore the failure remains upstream of the first workflow step, and the available repository workflow file does not expose a cause.
 - The documentation commit that updated the research register, development log and release checklist did not have an associated push workflow run when checked. No claim of fresh CI validation is made.
 - Next diagnostic: inspect repository Actions settings/hosted-runner availability and workflow run metadata through the GitHub account UI/API; if the linked integration cannot expose those settings or diagnostics, owner attention may be required. Do not change build commands or downgrade Node without evidence.
+
+
+## 2026-12-26 — CI failure root cause isolated and test expectations corrected
+
+- Corrected the earlier runner-stage diagnosis after retrieving the complete details for Build check run #351 (job 160369456220). The runner, checkout, Node setup, npm install and TypeScript typecheck all succeeded. The failure occurred in `npm test`; the production build was skipped because the test step failed.
+- The test summary was 47 tests total, 45 passed and 2 failed. Both failures were stale textual assertions in the FUNAAB and FUOYE draft-migration tests: they expected older caveat wording, while the migrations already contain updated and more specific source caveats. No runtime logic or data rule failure was reported by those two tests.
+- Updated only `tests/funaab-draft-migration.test.mjs` and `tests/fuoye-draft-migration.test.mjs` so assertions match the exact caveats already present in migrations 0005 and 0006. The tests continue to assert that no unsupported O'Level or aggregate rules are encoded; this is not a weakening of validation.
+- GitHub Actions runs #352 and #353 were queued for the two sequential test-file commits at the time of this log update. Await their completion before claiming the fix is green; inspect the latest run and full job logs.
+- Independently rechecked repository metadata: GitHub currently reports `private: false` / visibility `public`. The original project setup intended a private repository. This is an owner-controlled security setting; no visibility change was made through this session. The repository owner should change it back to private in GitHub Settings → General → Danger Zone → Change repository visibility. Recheck visibility after the owner action.
+- The `development` branch head is `13ea38d477f6f3dfc7ab81c8e265509020db5e37`. No deployment, remote D1 migration, publication of draft rows, or changes to `main` were made.
+- Next: confirm the latest Actions run after both test edits; if green, inspect and run the full build step. Then resume course-by-course 2027/2028 IBASS verification. Treat all prior-cycle institution drafts as unpublished provisional guidance until current-cycle evidence is verified.
