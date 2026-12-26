@@ -294,3 +294,10 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - Confirmed English Language and Mathematics as universal O'Level requirements; programme-specific tables distinguish core subjects from optional subject pools.
 - Clarified that an optional pool is not an instruction to require every listed subject. Since the static evidence does not consistently state the number of optional credits required, the current O'Level schema must not encode a guessed count.
 - Retained the 13 unpublished 2026/2027 UTME drafts only. No O'Level/aggregate rules or 2027/2028 thresholds were added. Batch 2 remains IN PROGRESS.
+
+
+### UTME rule validation alignment — 26 December 2026
+
+- Corrected the server-side rule validator to match the candidate form: Use of English is a globally enforced compulsory subject, while institution rules specify up to three additional subjects and/or alternative groups.
+- The validator now accepts rules with three additional programme subjects without duplicating English and rejects rules that require four additional subjects. This resolves a mismatch that would otherwise block the existing FUOYE draft rules from future admin verification.
+- Regression tests added. Await exact-head CI result; no catalogue records were published.
