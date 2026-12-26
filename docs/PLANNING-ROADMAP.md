@@ -344,3 +344,5 @@ JAMB IBASS is an internal official source used during admission-data research. I
 
  
 - **O'Level choice-group validation:** complete on code commit `4070fe5b2e6f5ac117142b10038b8b0742576320`; GitHub Actions run #478 passed install, typecheck, all tests and production build.
+
+- **Migration regression:** all ten existing FUSTECH O'Level drafts pass the expanded validator while retaining unverified/unpublished flags. Run #483 passed the full build check on code commit `0175fca8399706c38d2f4991e06ebe9d309255f7`.
