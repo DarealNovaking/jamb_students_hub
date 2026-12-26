@@ -733,3 +733,10 @@ The portal is more explicit than the PDF extraction on the universal O'Level bas
 ### UTME rule schema note — 26 December 2026
 
 The candidate-facing form always includes Use of English and asks candidates to select the remaining three subjects. Institution UTME rule data may therefore encode either the three programme-specific subjects alone or all four subjects including English. The server validator now normalizes both representations while limiting institution-specific requirements and alternative selections to the remaining three slots. This is a schema/validation alignment only; it does not change any institution's source-backed subject combination.
+
+
+### FUSTECH current-session status cross-check — 26 December 2026
+
+The official university undergraduate admissions landing page currently says undergraduate admission has not yet commenced for the current academic session and that screening announcements will be communicated only through the university website: https://www.fustech.edu.ng/admissions/undergraduate. The separate official applicant portal still exposes a 2026/2027 screening-guidelines page: https://admissions.fustech.edu.ng/applicant/guidelines. These official pages do not establish that the 2026/2027 portal rules are the current cycle's operative notice as of this check, and they do not establish 2027/2028 rules.
+
+**Decision:** retain the existing FUSTECH 2026/2027 records strictly as historical, unpublished research drafts. Do not promote them, refresh their cycle, or infer 2027/2028 thresholds/formulas from the applicant portal until the university's main admissions channel publishes a dated matching notice. The applicant portal's own 2026/2027 guideline details (185 minimum, one-sitting policy, 70/30 screening weights) remain source evidence for that prior cycle only.
