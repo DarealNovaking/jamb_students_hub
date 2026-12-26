@@ -523,3 +523,28 @@ The official extension notice confirms that the 2026/2027 screening exercise was
 - No new institution/programme records or migration were created from these JAMB-wide sources. They establish the target cycle and verification process, not institution-specific requirements or aggregate formulas.
 
 **Next research action:** perform course-specific 2027/2028 IBASS checks for a small shortlist of institutions/programmes and capture the exact result, date checked, programme identity/campus, UTME subjects and O'Level rules. If IBASS cannot be reliably inspected for a course, mark that course blocked rather than infer its requirements.
+
+
+## 18. 2027/2028 IBASS live-checker access and verification limitation — 26 December 2026
+
+### Official sources inspected
+
+- JAMB's live eligibility checker / IBASS: https://eligibility.jamb.gov.ng/
+- JAMB's IBASS brochure-by-institution catalogue: https://ibass.jamb.gov.ng/
+- JAMB's current News page: https://jamb.gov.ng/News
+- JAMB's 2026 Training Manual points candidates to IBASS for the e-Brochure/e-Syllabus: https://jamb.gov.ng/PDFs/2026/2026%20TRAINING%20MANUAL%20%20final.pdf
+
+### What is observable
+
+The live checker exposes fields for mode of entry, institution type/category, institution, programme, O'Level credits, O'Level passes and UTME subject combination (English is selected by default). The checker is therefore the correct official workflow for testing a candidate/programme combination. JAMB's News page confirms the 2027 UTME is for the 2027/2028 academic session and the application notice is live.
+
+The indexed/static rendering of the live checker does not expose the dynamic institution/programme option lists or the final eligibility result. The institution brochure catalogue has programme pages, but the pages surfaced in this check are not evidence that every listed requirement is the final 2027/2028 version. No course-specific 2027/2028 IBASS output was captured in this pass.
+
+### Data decision
+
+- Do not describe any 2027/2028 course requirement as IBASS-verified based only on the checker's visible form or a static page listing.
+- A course may be marked verified only after the actual institution and programme are selected in the live checker and the result/details are captured, with check date and exact campus/programme identity, then cross-checked against the institution's current official material.
+- If the dynamic checker cannot be reliably operated or the 2027/2028 result is not yet available, keep the course blocked for current-cycle verification. Use the latest complete official previous-cycle evidence only as clearly labelled provisional guidance under the existing fallback policy.
+- Prioritise the already researched starter institutions (FUSTECH, FUTMINNA, FUNAAB, FUOYE and FUTA) for a small, manageable course shortlist; do not expand the catalogue just to increase record counts.
+
+**Next action:** obtain actual live-checker outputs for a deliberately small set of high-demand programmes and capture the complete O'Level/UTME requirements. Do not create new rule rows from incomplete or search-snippet-only evidence.
