@@ -736,3 +736,12 @@ undefined
 - Added branch-level concurrency to cancel stale branch validation runs when a newer commit arrives.
 - Searched the public repository for common private-key, GitHub-token and API-secret patterns; no matches were returned. This is a pattern-based check, not a guarantee that every possible secret is absent. Keep all real credentials in platform environment settings.
 - Verified migration 0007's INSERT against a SQLite table matching the `admission_updates` schema; it inserted one current, published 2027/2028 notice with the expected 17 January 2027 deadline. This was a local in-memory validation only; remote D1 remains untouched.
+
+
+## 2026-12-26 — Requirements Checker product-boundary correction
+
+- Removed the candidate-facing link that sent users from JAMB Match Hub to JAMB's external IBASS eligibility checker. The Requirements Checker must deliver its own subject-combination and O'Level checks; sending candidates elsewhere undermined the purpose of the product.
+- IBASS remains an internal official research/reference source for verifying programme rules. It is not a candidate-facing handoff or a claimed integration.
+- Replaced the previous link-presence test with a regression test that prevents the external IBASS handoff from returning and confirms the in-site checks and unavailable-data state remain present.
+- No admission rules were inferred, no candidate data was transferred, and no D1 records were changed.
+- Full CI on the final commit in this correction batch is required before marking the change validated.
