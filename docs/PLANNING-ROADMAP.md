@@ -286,3 +286,11 @@ JAMB IBASS is an internal official source used during admission-data research. I
 
 - Official 2026/2027 portal confirms English Language and Mathematics are universal O'Level requirements and the application guide exposes first- and second-sitting fields.
 - Programme-specific O'Level option counts remain unresolved, so O'Level checker rules and aggregate rules remain unseeded. Recheck all conditions against 2027/2028 official sources before activation.
+
+
+### FUOYE subject-pool semantics audit — 26 December 2026
+
+- Re-inspected the official 2026/2027 FUOYE portal table alongside its university-hosted requirements PDF and minimum-score announcement.
+- Confirmed English Language and Mathematics as universal O'Level requirements; programme-specific tables distinguish core subjects from optional subject pools.
+- Clarified that an optional pool is not an instruction to require every listed subject. Since the static evidence does not consistently state the number of optional credits required, the current O'Level schema must not encode a guessed count.
+- Retained the 13 unpublished 2026/2027 UTME drafts only. No O'Level/aggregate rules or 2027/2028 thresholds were added. Batch 2 remains IN PROGRESS.
