@@ -780,3 +780,17 @@ The page supplies course-level UTME combinations and O'Level requirements. Examp
 **Engineering response:** the O'Level schema now supports explicit choice groups (for example, three fixed credits plus a minimum of two credits from a named pool), but only when the source enumerates the pool and all other supported conditions. It does not support unspecified subject universes, pass-only subject conditions, or unstated exam-body/combination policies.
 
 **Decision:** Shanahan remains a research prospect, not catalogue data. Its explicit UTME combinations can be mapped for course-by-course IBASS cross-check, but no score thresholds or aggregate formula are published in the reviewed pages. Do not seed or publish any Shanahan programme until the course-specific IBASS result and all O'Level conditions are confirmed, including accepted exam bodies and sitting/combination policy.
+
+ 
+### FUMMSA official formula and scoring-detail recheck — 26 December 2026
+
+Reopened the official FUMMSA news archive and its dedicated 2026/2027 eligibility notice:
+- https://fummsa.edu.ng/fummsa-news/
+- https://fummsa.edu.ng/federal-university-of-medicine-and-medical-sciences-abeokuta-fummsa-2026-2027-admissions-and-eligibility-criteria/
+- https://fummsa.edu.ng/2026-2027-approved-cut-off-points-of-programmes/
+
+The official 2026/2027 notice confirms a 50% UTME + 50% O'Level aggregate, UTME minimum 200, first-choice requirement, five named O'Level subjects (Biology, Chemistry, English Language, Mathematics and Physics), WAEC/NECO only, and programme-specific sitting limits (one sitting for Medicine, Nursing, Pharmacy, Dental Surgery, Optometry and Physiotherapy; up to two for other listed programmes). The official news archive also contains the 2026/2027 approved merit, catchment and ELDS aggregate cut-offs and the August 2026 screening deadline.
+
+A targeted search of FUMMSA's official domain did not surface a published A1-C6 grade-to-point table or an exact O'Level-score transformation. A secondary forum's grade table is not accepted as a substitute for official confirmation. The 50/50 weighting is therefore source-confirmed, but the O'Level half is still not reproducible from official evidence.
+
+**Decision unchanged:** retain FUMMSA as historical research only. Do not seed an aggregate formula or current candidate-facing requirements from the 2026/2027 cycle. Obtain official grade conversion and 2027/2028 programme-level IBASS evidence first.
