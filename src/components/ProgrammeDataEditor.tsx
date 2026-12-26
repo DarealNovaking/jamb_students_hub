@@ -16,7 +16,7 @@ const initial = () => ({
   utmeSourceTitle: "", utmeSourceUrl: "", utmeSourceType: "jamb_ibass", utmeSourcePublicationDate: "",
   olevelSourceTitle: "", olevelSourceUrl: "", olevelSourceType: "jamb_ibass", olevelSourcePublicationDate: "",
   aggregateSourceTitle: "", aggregateSourceUrl: "", aggregateSourceType: "official_admission_notice", aggregateSourcePublicationDate: "",
-  minScore: "", utmeSubjects: "", alternativeGroups: "", otherConditions: "", olevelSubjects: "", minimumGrade: "C6",
+  minScore: "", utmeSubjects: "", alternativeGroups: "", otherConditions: "", olevelSubjects: "", olevelAlternativeGroups: "", minimumGrade: "C6",
   maxSittings: "2", examBodies: "WAEC, NECO, NABTEB", allowCombined: true,
   aggregateComponents: "", publish: false
 });
@@ -85,6 +85,7 @@ export default function ProgrammeDataEditor() {
         }).join("\n") : "",
         otherConditions: utme && Array.isArray(utme.other_conditions) ? (utme.other_conditions as string[]).join("\n") : "",
         olevelSubjects: olevel && Array.isArray(olevel.required_credits) ? (olevel.required_credits as string[]).join(", ") : "",
+        olevelAlternativeGroups: olevel && Array.isArray(olevel.optional_credit_groups) ? olevel.optional_credit_groups.map(group => `${(group as {minimum:number}).minimum} | ${(group as {subjects:string[]}).subjects.join(", ")}`).join("\n") : "",
         minimumGrade: String(olevel?.minimum_grade ?? "C6"),
         maxSittings: String(olevel?.max_sittings ?? "2"),
         examBodies: olevel && Array.isArray(olevel.accepted_exam_bodies) ? (olevel.accepted_exam_bodies as string[]).join(", ") : "WAEC, NECO, NABTEB",
@@ -131,8 +132,15 @@ export default function ProgrammeDataEditor() {
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
+        const optional_credit_groups = form.olevelAlternativeGroups.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+          const parts = line.split("|");
+          const minimum = Number(parts[0]?.trim());
+          const subjects = split(parts.slice(1).join("|"));
+          if (parts.length < 2 || !Number.isInteger(minimum) || minimum < 1 || minimum > subjects.length || !subjects.length) throw new Error("Each O'Level choice group must use: minimum | subject 1, subject 2, with a valid minimum.");
+          return { minimum, subjects };
+        });
         const source = ruleSourceOverride(form.olevelSourceTitle, form.olevelSourceUrl, form.olevelSourcePublicationDate, form.olevelSourceType);
-        rules.push({ rule_type: "olevel", rule_data: { required_credits, minimum_grade: form.minimumGrade, max_sittings: Number(form.maxSittings), accepted_exam_bodies: split(form.examBodies), allow_combined_bodies: form.allowCombined }, ...(source ? { source } : {}) });
+        rules.push({ rule_type: "olevel", rule_data: { required_credits, optional_credit_groups, minimum_grade: form.minimumGrade, max_sittings: Number(form.maxSittings), accepted_exam_bodies: split(form.examBodies), allow_combined_bodies: form.allowCombined }, ...(source ? { source } : {}) });
       }
       if (form.aggregateComponents.trim()) {
         let components: unknown;
@@ -210,8 +218,9 @@ export default function ProgrammeDataEditor() {
       </div>
     </div>
     <div className="data-rule-section">
-      <h4>O'Level requirements <span className="muted">Optional</span></h4><p className="muted">This checker currently supports required credits only (C6 or better). Rules based on passes, subject alternatives or special combinations must stay unpublished until those exact conditions are supported.</p>
-      <label>Required credits <span className="muted">Comma-separated</span><input value={form.olevelSubjects} onChange={e => change("olevelSubjects",e.target.value)} placeholder="English Language, Mathematics, Physics, Chemistry, Biology" /></label>
+      <h4>O'Level requirements <span className="muted">Optional</span></h4><p className="muted">Supports fixed required credits and explicit choice groups (C6 or better). Rules involving passes, special combinations or unclear option counts must stay unpublished.</p>
+      <label>Required credits <span className="muted">Comma-separated</span><input value={form.olevelSubjects} onChange={e => change("olevelSubjects",e.target.value)} placeholder="English Language, Mathematics, Physics" /></label>
+      <label>Optional credit groups <span className="muted">One group per line: minimum | accepted subjects</span><textarea rows={3} value={form.olevelAlternativeGroups} onChange={e => change("olevelAlternativeGroups",e.target.value)} placeholder={"2 | Chemistry, Biology, Agricultural Science, Geography"} /></label>
       <div className="admin-fields-two">
         <label>Minimum grade<select value={form.minimumGrade} onChange={e => change("minimumGrade",e.target.value)}>{["A1","B2","B3","C4","C5","C6"].map(g => <option key={g}>{g}</option>)}</select></label>
         <label>Maximum sittings<select value={form.maxSittings} onChange={e => change("maxSittings",e.target.value)}><option value="1">1</option><option value="2">2</option></select></label>
