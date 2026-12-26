@@ -601,3 +601,86 @@ The screening portal currently labels the 2026/2027 academic session as having *
 - Do not treat the 2026/2027 minimum UTME score, one-sitting condition, subject rules or 70/30 screening formula as verified 2027/2028 rules.
 - Do not infer that the university has opened or closed its 2027/2028 admission exercise from a page that still labels 2026/2027 or says “current academic session” without naming the cycle.
 - Recheck after JAMB UTME and the university publishes a clearly identified 2027/2028 screening notice. Until then, no 2027/2028 FUSTECH aggregate formula should be enabled.
+
+
+
+## 22. Additional official source review and FUSTECH rule-scope correction — 26 December 2026
+
+### FUSTECH — 2026/2027 official portal recheck
+
+Official pages inspected:
+- Screening guidelines: https://admissions.fustech.edu.ng/applicant/guidelines
+- Programme requirements checker: https://admissions.fustech.edu.ng/programme-requirements
+
+The screening guideline explicitly labels the exercise 2026/2027 and states:
+- Minimum UTME score: 185.
+- FUSTECH must be first choice on JAMB CAPS before the application is processed.
+- Five relevant O'Level credits, including English Language and Mathematics.
+- Accepted examination bodies: WAEC, NECO and NABTEB.
+- Maximum one sitting; its FAQ explicitly says candidates cannot combine two O'Level results.
+- Screening formula: UTME contributes 70%; the five relevant O'Level subjects contribute 30%.
+- O'Level grade points: A1=6, B2=5, B3=4, C4=3, C5=2, C6=1.
+
+The guideline also tells candidates to upload both first- and second-sitting result documents to CAPS. This is a document-upload instruction and is not, by itself, permission to combine the results for admission. The same page's explicit one-sitting policy and FAQ prohibit combining results. The previous register/migration wording that called these statements contradictory was inaccurate and has been corrected.
+
+The separate programme checker is interactive. Static page output shows the programme selector and subject-selection workflow, but does not expose the selected programme's complete O'Level subject list or the result returned for each programme. Therefore the general five-credit rule and general 70/30 formula do not establish which five subjects are scored for every programme.
+
+**Data correction in migration 0003:**
+- Retain the ten programme-specific 2026/2027 UTME draft rules as previous-cycle drafts.
+- Set all ten programme O'Level rules to unverified until the exact five subjects for each programme are captured from the course checker.
+- Set all ten dependent aggregate rules to unverified because their O'Level subject keys cannot yet be substantiated programme by programme.
+- Keep all records unpublished. The candidate-facing checker and aggregate calculator must not consume these rows as verified rules.
+- The general one-sitting/no-combination policy is now documented without the earlier false conflict.
+
+This is a safety downgrade, not a removal of the research drafts. It avoids presenting one generic O'Level subject set as correct for every FUSTECH programme.
+
+### FUTMINNA — official programme information cross-check
+
+Official pages inspected:
+- General application and programme requirements: https://futminna.edu.ng/apply-to-futminna/
+- Newly approved programme UPASE table: https://futminna.edu.ng/universitys-pre-admission-screening-exercise-upase-2/
+
+The general page states first-choice eligibility, course-specific UTME minimum scores, five relevant O'Level credits including English and Mathematics at not more than two sittings, and provides programme-level O'Level/UTME subject tables. The UPASE page separately lists some newly approved programmes and their subject structures.
+
+**Limitation:** the general page does not clearly identify its applicable admission cycle in the extracted content, and the newly approved-programmes page is not a complete dated 2027/2028 notice. Do not silently overwrite the existing 2026/2027 draft set with this undated page or relabel it as 2027/2028. The current checker also cannot represent every FUTMINNA O'Level structure safely (including pass-only conditions and multiple alternatives). Retain the ten 2026/2027 UTME drafts as historical/provisional research only; no O'Level or aggregate rule is added.
+
+### FUNAAB — official programme and formula source cross-check
+
+Official 2026/2027 programme requirements PDF:
+https://admission.funaab.edu.ng/2026/files/FUNAABAdmissionRequirements.pdf
+
+The PDF's programme table confirms course-grouped UTME subject combinations and O'Level requirements. Some table rows share requirements across named programmes, and special-consideration notes add course-specific conditions. This supports the existing decision to transcribe only explicit UTME rows and not flatten the PDF's merged cells or special remarks into a generic rule.
+
+FUNAAB's official current-cycle UTME information page:
+https://admission.funaab.edu.ng/2026/utme-information.php
+
+It states five credits in English, Mathematics, Chemistry, Physics and Biology at up to two sittings for specified programme groups, and a different Social/Management Science subject pattern. The existing FUNAAB draft deliberately leaves O'Level rules unencoded because the current rule model cannot represent all relevant group-specific and subject-variation details safely.
+
+A separate FUNAAB Helpdesk article describes a 50/50 UTME/O'Level composite formula and detailed O'Level point treatment:
+https://helpdesk.funaab.edu.ng/knowledgebase.php?article=30
+
+However, that article is approximately nine years old. It is not evidence that the 50/50 formula remains in force for 2026/2027 or 2027/2028. Do not import it into the live Aggregate Calculator or describe it as a current formula. It is only a research lead for a future dated institutional confirmation.
+
+### Prime University Abuja — prospect retained, not seeded
+
+Official general admission page:
+https://primeuniversity.edu.ng/admission/
+
+It states a general minimum UTME score of 150, five relevant O'Level credits including English and Mathematics, and up to two sittings. Its December 2026 programme overview lists a range of undergraduate courses and says candidates should confirm programme-specific requirements for 2027/2028:
+https://primeuniversity.edu.ng/why-choose-prime-university-abuja/
+
+But the linked application portal surfaced during this check is labelled “2026 Session” and gives a 31 December 2026 deadline:
+https://admissions.primeuniversity.edu.ng/
+
+This creates a cycle-label ambiguity: the university's general/marketing content refers to 2027/2028 candidate preparation, while the application portal itself identifies a 2026 session. No programme-specific current-cycle UTME/O'Level mapping or aggregate formula was established in this check.
+
+**Decision:** keep Prime University as a prospect only. Do not seed it as a 2027/2028 catalogue institution until the admissions office or a clearly dated 2027/2028 notice confirms the cycle and programme-level requirements. The general score of 150 must not be applied as a universal programme threshold.
+
+### Batch 2 decision after this pass
+
+- FUSTECH: ten 2026/2027 UTME drafts retained; ten O'Level and ten aggregate drafts downgraded to unverified pending programme-level subject evidence.
+- FUTMINNA: ten 2026/2027 UTME drafts retained as provisional; no new current-cycle rules added from undated pages.
+- FUNAAB: ten 2026/2027 UTME drafts retained; O'Level and aggregate remain unencoded/unavailable; the old 50/50 helpdesk formula is not accepted as current evidence.
+- FUOYE: three 2026/2027 UTME drafts remain historical/provisional; no current-cycle O'Level or aggregate rule added.
+- Prime University: prospect only; not seeded.
+- No 2027/2028 institution-specific rule is approved for publication by this research pass. No remote D1 migration or deployment was performed.
