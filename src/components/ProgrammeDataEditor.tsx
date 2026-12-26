@@ -112,9 +112,9 @@ export default function ProgrammeDataEditor() {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
       const rules: Record<string, unknown>[] = [];
-      if (form.minScore.trim() || form.utmeSubjects.trim()) {
+      if (form.minScore.trim() || form.utmeSubjects.trim() || form.alternativeGroups.trim()) {
         const required_subjects = split(form.utmeSubjects);
-        if (!form.minScore.trim() || !required_subjects.length) throw new Error("Complete both the minimum UTME score and required UTME subjects.");
+        if (!required_subjects.length) throw new Error("Enter the required UTME subjects. A minimum score is optional when the institution has not published one.");
         const alternative_subject_groups = form.alternativeGroups.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
           const parts = line.split("|");
           const minimumText = parts.length > 1 ? parts[0].trim() : "1";
@@ -127,7 +127,7 @@ export default function ProgrammeDataEditor() {
           return { subjects, minimum };
         });
         const source = ruleSourceOverride(form.utmeSourceTitle, form.utmeSourceUrl, form.utmeSourcePublicationDate, form.utmeSourceType);
-        rules.push({ rule_type: "utme", rule_data: { min_utme_score: Number(form.minScore), required_subjects, alternative_subject_groups, other_conditions: form.otherConditions.split(/\r?\n/).map(item => item.trim()).filter(Boolean) }, ...(source ? { source } : {}) });
+        rules.push({ rule_type: "utme", rule_data: { ...(form.minScore.trim() ? { min_utme_score: Number(form.minScore) } : {}), required_subjects, alternative_subject_groups, other_conditions: form.otherConditions.split(/\r?\n/).map(item => item.trim()).filter(Boolean) }, ...(source ? { source } : {}) });
       }
       if (form.olevelSubjects.trim()) {
         const required_credits = split(form.olevelSubjects);
@@ -196,7 +196,7 @@ export default function ProgrammeDataEditor() {
     <div className="data-rule-section">
       <h4>UTME requirements <span className="muted">Optional</span></h4>
       <div className="admin-fields-two">
-        <label>Minimum UTME score<input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
+        <label>Minimum UTME score <span className="muted">Optional if not published</span><input type="number" min="0" max="400" value={form.minScore} onChange={e => change("minScore",e.target.value)} placeholder="e.g. 180" /></label>
         <label>Required subjects <span className="muted">Comma-separated</span><input value={form.utmeSubjects} onChange={e => change("utmeSubjects",e.target.value)} placeholder="English Language, Physics, Chemistry, Biology" /></label>
         <label>Alternative subject groups <span className="muted">Optional — one group per line</span><textarea rows={3} value={form.alternativeGroups} onChange={e => change("alternativeGroups",e.target.value)} placeholder={"1 | Government, History, Economics\n2 | Biology, Chemistry, Physics"} /></label>
         <label>Other eligibility conditions <span className="muted">Optional — one condition per line</span><textarea rows={3} value={form.otherConditions} onChange={e => change("otherConditions",e.target.value)} placeholder={"Institution must be first choice\nOLevel results must be uploaded to JAMB CAPS"} /></label>
