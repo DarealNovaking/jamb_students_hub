@@ -46,3 +46,9 @@ test("Admission Finder continues to exclude rules without a published minimum sc
   const worker = readFileSync(new URL("../worker/index.ts", import.meta.url), "utf8");
   assert.match(worker, /typeof rule\.min_utme_score\s*!==\s*"number"/);
 });
+
+test("Requirements Checker tells candidates when a minimum score is not stated", () => {
+  const checker = readFileSync(new URL("../src/components/RequirementsChecker.tsx", import.meta.url), "utf8");
+  assert.match(checker, /Minimum UTME score:\s*<b>Not stated in this source\.<\/b>/);
+  assert.match(checker, /does not confirm a score threshold/);
+});
