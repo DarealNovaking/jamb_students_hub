@@ -696,3 +696,9 @@ undefined
 - Added `tests/ibass-guidance-link.test.mjs` to guard the official destination, accessible link wording and no-data-transfer disclosure.
 - This is a safe cross-check link, not an integration with JAMB's reported subject-combination engine and not a substitute for course-level source verification in the Hub catalogue.
 - Await GitHub Actions on the latest code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba`; require install, typecheck, all tests and production build to pass. No deployment or database migration was performed.
+
+
+## 2026-12-26 — Repository visibility documentation correction
+
+- Corrected the remaining forward-looking roadmap, technology-plan and release-checklist references that still described the repository as private. The owner intentionally made it public while the GitHub Actions allowance is exhausted.
+- Earlier development-log entries that record the initial mistaken assumption are retained as historical audit notes; the later correction supersedes them. Do not ask the owner to restore private visibility.
