@@ -716,3 +716,15 @@ Official application guide: https://fuoye.edu.ng/wp-content/uploads/2026/02/FOUY
 The portal's 2026/2027 requirements table explicitly states that English Language and Mathematics are compulsory O'Level requirements for all programmes. It also exposes programme-specific O'Level core and optional subject pools. The application guide's academic-data workflow includes First Sitting details and Second Sitting details; the portal instructions separately describe selecting a first result or a second sitting. This is evidence that the 2026/2027 workflow accommodates up to two O'Level sittings.
 
 **Remaining limitation:** the table's optional O'Level subject pools do not always state the exact number of optional subjects required for each programme, and the portal's static output does not establish a scoring/aggregate formula. Therefore the current 13-programme migration remains UTME-only. Do not infer that every listed option is required, do not invent an option count, and do not add an O'Level or aggregate rule until the programme-specific selection logic is confirmed. The one/two-sitting evidence is 2026/2027 only and must be rechecked for 2027/2028.
+
+
+## 26. FUOYE portal table reinspection — subject-pool semantics (26 December 2026)
+
+Official 2026/2027 sources rechecked:
+- Programme minimum-score announcement: https://fuoye.edu.ng/programme-minimum-entry-score-for-2026-2027-admission/
+- Official 2026/2027 portal table: https://www.putme.fuoye.edu.ng/utme/index.php
+- University-hosted programme requirements PDF: https://fuoye.edu.ng/wp-content/uploads/2026/02/FUOYE_2026_2027_UPASE_Admission_Requirements_A4_Bold.pdf
+
+The portal is more explicit than the PDF extraction on the universal O'Level baseline: English Language and Mathematics are compulsory for all programmes. It also exposes programme-specific O'Level core subjects and optional subject pools. The optional pool is a list of acceptable alternatives, not proof that every listed subject is required. The static page does not consistently specify how many options must be selected to complete the required five credits, nor does it expose a complete course-specific result payload. The application guide contains first- and second-sitting fields, supporting the 2026/2027 two-sitting workflow, but this does not resolve each programme's subject-count logic.
+
+**Implementation decision:** keep FUOYE's 13 UTME-only historical drafts unchanged. Do not encode the optional pool as an “all required” list, and do not invent a minimum option count. The current O'Level schema can represent explicit required credits and supported alternative groups with a stated minimum; it must not be used when the source does not state that minimum. No aggregate formula is supported by these sources. Recheck against 2027/2028 notices and actual programme-level IBASS results before activating any FUOYE record.
