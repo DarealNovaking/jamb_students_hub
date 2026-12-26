@@ -785,3 +785,12 @@ undefined
 - Cross-checked the official 2026/2027 FUOYE screening portal and application guide after expanding the programme-level UTME drafts.
 - Confirmed the portal states English Language and Mathematics are compulsory O'Level requirements across programmes; the candidate workflow exposes first- and second-sitting fields, supporting up to two sittings for that cycle.
 - Kept all FUOYE O'Level rules unencoded because programme-specific optional-subject counts remain unclear in the static source view. No aggregate formula was found. No current-cycle 2027/2028 claim was made.
+
+
+### 26 December 2026 — FUOYE subject-pool semantics audit
+
+- Re-inspected the official 2026/2027 FUOYE portal table, university-hosted admission requirements PDF and programme minimum-score announcement.
+- Confirmed English Language and Mathematics as universal O'Level requirements; the portal distinguishes programme-level O'Level core subjects from optional subject pools.
+- Clarified the data-model boundary: an optional pool does not mean every listed subject is required. The source does not consistently state the number of optional credits needed, so no guessed O'Level alternatives/count or aggregate rule was added.
+- Kept all 13 FUOYE UTME drafts cycle-labelled 2026/2027 and unpublished. These are historical research records, not current-cycle advice.
+- Exact-head Actions run #428 passed installation, typecheck, automated tests and production build before this documentation checkpoint. No application code, remote D1 data or deployment was changed in this pass.
