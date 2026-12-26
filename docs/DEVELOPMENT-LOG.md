@@ -695,7 +695,7 @@ undefined
 - The guidance tells candidates to repeat their institution, programme and subject selections in JAMB's checker before finalising registration choices. It explicitly states that JAMB opens separately and no candidate selections are transferred from JAMB Match Hub.
 - Added `tests/ibass-guidance-link.test.mjs` to guard the official destination, accessible link wording and no-data-transfer disclosure.
 - This is a safe cross-check link, not an integration with JAMB's reported subject-combination engine and not a substitute for course-level source verification in the Hub catalogue.
-- Await GitHub Actions on the latest code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba`; require install, typecheck, all tests and production build to pass. No deployment or database migration was performed.
+- Verified GitHub Actions run #370 on code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba`: install, TypeScript typecheck, all tests (including the new IBASS link regression test) and production build all passed. No deployment or database migration was performed.
 
 
 ## 2026-12-26 — Repository visibility documentation correction
