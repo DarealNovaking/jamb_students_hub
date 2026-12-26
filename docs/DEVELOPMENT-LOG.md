@@ -636,3 +636,11 @@ undefined
 - Rechecked GitHub Actions for the latest recorded checklist head babb32d28af7e26c221bac10c07d56adce3a5af5: Build check run #346 completed with failure; its only job record reports steps=null and no logs URL. This is another pre-step/runner-stage failure, not evidence of a source-code, test or build failure. No root cause is established; do not blindly rerun the same run.
 - Research register and release checklist updated with the JAMB-wide 2027/2028 evidence and the remaining course-level verification gates. No application code, D1 records, migrations, deployment, Access policies, paid services or main branch changes were made.
 - Next: investigate the Actions workflow/runner configuration and obtain a useful diagnostic run; in parallel, carry out exact 2027/2028 IBASS checks for a small institution/programme shortlist. Do not import or publish any draft catalogue rows until the source and CI gates are satisfied.
+
+
+### GitHub Actions diagnostic inspection — 26 December 2026
+
+- Inspected .github/workflows/build.yml on development. It uses the standard ubuntu-latest hosted runner, checkout@v4, setup-node@v4 with Node 22, then npm install, typecheck, tests and production build. No custom runner labels, container image or unusual workflow-level environment configuration are present.
+- Rechecked run #346's job steps: GitHub returned an empty step list. Downloading the job log returned BlobNotFound. Therefore the failure remains upstream of the first workflow step, and the available repository workflow file does not expose a cause.
+- The documentation commit that updated the research register, development log and release checklist did not have an associated push workflow run when checked. No claim of fresh CI validation is made.
+- Next diagnostic: inspect repository Actions settings/hosted-runner availability and workflow run metadata through the GitHub account UI/API; if the linked integration cannot expose those settings or diagnostics, owner attention may be required. Do not change build commands or downgrade Node without evidence.
