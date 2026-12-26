@@ -273,3 +273,10 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - **FUSTECH:** retained the conservative verification gate (programme UTME drafts verified as previous-cycle source-backed; O'Level and dependent aggregate rules unverified and unpublished). Corrected a failing test assertion whose expected source-note wording did not match the migration text.
 - **FUTMINNA / FUNAAB:** source pages remain cycle-limited; no unsupported O'Level/aggregate records promoted.
 - **Release gate:** confirm CI on the latest `development` head. Do not apply remote D1 migrations or deploy during research.
+
+
+### FUOYE evidence expansion — 26 December 2026
+
+- Official 2026/2027 candidate requirements PDF reviewed. FUOYE's unpublished historical UTME draft set is expanded from 3 to 13 programmes, each with an explicit three-subject UTME core and programme-specific minimum score.
+- O'Level rules remain absent because optional-subject count and sitting logic are not established safely from the source extraction. Aggregate rules remain absent because no reproducible formula is documented.
+- All 13 programme records remain unpublished and cycle-labelled 2026/2027; they are not presented as 2027/2028 data.
