@@ -848,3 +848,7 @@ undefined
 - Rechecked Shanahan University's official entry-requirements page. It carries a 2027/2028 admission banner and detailed course rows, but several descriptions remain too open-ended (for example, “any other 2 Science subjects”), some require a pass rather than a credit, and the page does not settle accepted examination bodies or combining results. The new group support does not make those incomplete cases publishable. No Shanahan rules were seeded.
 - Latest code head for this batch: `31ba45e3318818465dc6f82480d67572c406ecae`. GitHub Actions run #469 is pending; do not mark this batch green until install, typecheck, tests and build all complete.
 - No catalogue publication, remote D1 migration or deployment.
+
+ 
+- Final CI verification for the O'Level choice-group work: GitHub Actions Build check run #478 passed on exact code commit `4070fe5b2e6f5ac117142b10038b8b0742576320`. Dependency installation, TypeScript typecheck, full automated test suite and production build all completed successfully.
+- The final UI/editor guard commits are included in that tested SHA. Documentation-only follow-ups do not alter the tested application code.
