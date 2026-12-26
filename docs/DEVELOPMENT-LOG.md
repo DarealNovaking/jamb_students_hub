@@ -663,3 +663,10 @@ undefined
 - Corrected both assertions to allow whitespace/newline between the wrapped comment fragments. FUNAAB now checks `O'Level sitting/body\s+details are not encoded here`; FUOYE checks `O'Level option-count logic and the\s+aggregate formula are not inferred`. The assertions still require the exact safety caveats and continue to reject encoded O'Level/aggregate rule rows.
 - Final test-file commits are `43592e9ad424b9fe2ea198214ec008a6af13fb72` and `2a98fc964fe634c1f25e19813658e24e90130ed8`. Their new Actions runs are still pending/in progress at the time of this entry. Do not mark CI green until a run on the final branch head completes all steps successfully, including `npm run build`.
 - The repository visibility finding remains unresolved: GitHub reports the repository as public. Owner must restore private visibility; no settings mutation was attempted.
+
+
+## 2026-12-26 — Final adjustment to source-caveat tests
+
+- Run #358 confirmed the earlier whitespace regex still did not account for SQL comment prefixes (`--`) on the wrapped second line. The two test failures remained limited to the same caveat assertions; typecheck passed and 45/47 tests passed.
+- Simplified the checks to assert the two required caveat fragments independently rather than assuming comment-line formatting: FUNAAB checks for both `O'Level sitting/body` and `details are not encoded here`; FUOYE checks for both `O'Level option-count logic` and `aggregate formula are not inferred`. Existing negative assertions against O'Level/aggregate rule rows remain.
+- Updated tests are committed at `3a38db75ffcaf6b138de46ddc7e2439ff2c7123c` and `418a8e8a8a6e98d7a626f56d7d153a1cb4418730`. Await the final Actions run on the current development head before reporting success.
