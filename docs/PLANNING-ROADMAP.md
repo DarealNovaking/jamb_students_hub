@@ -323,3 +323,11 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - Updated the rule schema/editor so a source-verified subject combination may be stored without a minimum UTME score. Any score that is supplied must still be a valid 0–400 integer.
 - Kept Admission Finder conservative: it excludes records with no numeric minimum score rather than treating an unknown threshold as zero. The Requirements Checker remains independently capable of checking the subject combination.
 - Added cross-migration regression coverage for all 43 records. All remain unpublished historical drafts; no remote D1 import or deployment.
+
+
+### Shanahan University prospect review — 26 December 2026
+
+- Identified an official 2027/2028 admission statement and a dated (30 October 2026) programme-level entry-requirements table for Shanahan University, Onitsha.
+- The table contains explicit UTME combinations and O'Level requirements across several faculties, but includes flexible subject groups and special O'Level conditions not fully represented by the current checker.
+- No programme-level minimum UTME scores or reproducible aggregate formula were found in the reviewed pages; no IBASS course-specific result was captured.
+- Added Shanahan to the research queue only. No migration rows were seeded and no rule was promoted to verified/published catalogue status.
