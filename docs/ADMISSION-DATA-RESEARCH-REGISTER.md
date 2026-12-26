@@ -751,3 +751,19 @@ A cross-migration audit parsed all UTME rule rows in the current FUSTECH, FUTMIN
 **Candidate-tool boundary:** the Requirements Checker can present and check the verified subject combination independently. The Admission Finder continues to exclude a programme from score-based matching when no numeric minimum score exists; it must not treat a missing threshold as zero or imply that the candidate meets an unknown score requirement.
 
 The new regression test covers all 43 current migration UTME rows (10 FUSTECH, 10 FUTMINNA, 10 FUNAAB and 13 FUOYE), confirms they remain unpublished, and asserts that FUNAAB's scoreless records stay scoreless. These are still previous-cycle records, not 2027/2028 live guidance.
+
+
+## 28. Shanahan University Onitsha — 2027/2028 discovery candidate, not approved data
+
+Official sources checked on 26 December 2026:
+- Admissions overview: https://shanahanuni.edu.ng/admissions-3/
+- Entry requirements table (page dated 30 October 2026): https://shanahanuni.edu.ng/entry-requirements/
+- Undergraduate programme listing: https://shanahanuni.edu.ng/undergraduate/
+
+The official admissions overview explicitly says admission for the **2027/2028 academic session begins with JAMB**. The entry-requirements page, dated 30 October 2026, lists programme-level UTME subject combinations and O'Level requirements across medicine, allied health, nursing, pharmaceutical sciences, natural sciences/computing, social/management sciences and law. It explicitly states that English Language is compulsory for all UTME candidates.
+
+Examples of clearly stated UTME combinations include Physics/Chemistry/Biology for Medicine, Nursing, Radiography and Medical Laboratory Science; Biology/Chemistry plus Physics or Mathematics for Biochemistry; and Mathematics/Physics plus a science subject for Computer Science and related computing programmes. Some courses have alternatives or broader subject groups.
+
+**Limitations:** the checked pages do not establish programme-specific minimum UTME scores or a reproducible aggregate formula. Several O'Level rules use flexible “any other” subjects, special pass conditions or alternative structures that the current O'Level checker cannot yet represent faithfully. No course-specific JAMB IBASS result has been captured in this research pass.
+
+**Decision:** add Shanahan University to the 2027/2028 research queue only. Do not seed programme rules or mark the institution's catalogue record verified until each chosen programme is cross-checked in current IBASS and the exact O'Level structure is mapped to supported checker logic. Do not invent minimum scores or aggregate calculations.
