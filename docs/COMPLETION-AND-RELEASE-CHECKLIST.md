@@ -229,3 +229,11 @@ undefined
 - [x] Record that repository visibility is intentionally public by owner decision while GitHub Actions allowance is exhausted; do not request a visibility change.
 - [ ] Continue 2027/2028 IBASS course-level verification; do not publish old-cycle drafts or apply their migrations until source/data review is complete.
 - [ ] Keep the successful CI result tied to its exact commit. Any later code changes require a new successful run before release.
+
+
+### Official IBASS cross-check UX
+
+- [x] Add a direct official JAMB IBASS eligibility-checker link to the selected-programme Requirements Checker view.
+- [x] Make clear that the candidate must repeat selections on JAMB's site and that no data is transferred from JAMB Match Hub.
+- [x] Add an automated regression test for the link and disclosure.
+- [ ] Confirm a full successful Actions run on the code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba` before treating the UX change as validated.
