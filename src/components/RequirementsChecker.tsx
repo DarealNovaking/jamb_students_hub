@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { findProgrammes, getProgrammeRequirements, type ProgrammeOption, type PublishedRequirement } from "../lib/requirements";
 import { normalizeUtmeSubject } from "../lib/utme-subjects";
-import { selectSittingGrade } from "../lib/olevel-sitting";
-import { isValidOlevelRule } from "../lib/olevel-validation";
+import { evaluateOlevelRule, isValidOlevelRule } from "../lib/olevel-validation";
 
 function parseRule(value: string): Record<string, unknown> {
   try {
@@ -62,19 +61,8 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
     }
     onGradesChange(next); setChecked(false);
   };
-  const selectedResults = allSubjects.map(subject => ({
-    subject,
-    ...selectSittingGrade(grades, subject, sittings, bodyOne, bodyTwo, minimumGrade)
-  }));
-  const missing = selectedResults.filter(item => required.includes(item.subject) && !item.passed).map(item => item.subject);
-  const missingGroups = groups.filter(group => group.subjects.filter(subject => selectedResults.some(item => item.subject === subject && item.passed)).length < group.minimum);
-  const usedBodies = [...new Set(selectedResults.filter(item => item.passed).map(item => item.body))];
-  const sittingIssue = sittings > maxSittings;
-  const hasSittingOneGrades = allSubjects.some(subject => Boolean(grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined)));
-  const hasSittingTwoGrades = sittings === 2 && allSubjects.some(subject => Boolean(grades[`2|${subject}`]));
-  const bodyIssue = (hasSittingOneGrades && !bodyOne) || (hasSittingTwoGrades && !bodyTwo) ||
-    (sittings === 2 && !Boolean(data.allow_combined_bodies) && bodyOne !== bodyTwo && usedBodies.length > 1);
-  const passed = !unsupported && !sittingIssue && !bodyIssue && missing.length === 0 && missingGroups.length === 0;
+  const evaluation = evaluateOlevelRule(data, grades, sittings, bodyOne, bodyTwo);
+  const passed = evaluation.passed;
   return <div className="rule-checker olevel-checker">
     <strong>Check your O'Level results</strong>
     <p>Enter grades for every required subject and the accepted alternatives you have. You must meet each choice group's minimum.</p>
@@ -89,7 +77,7 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
         })}
       </div>
       <button className="secondary-action" type="button" onClick={() => setChecked(true)}>Check my O'Level results</button>
-      {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, choice-group, sitting and examination-body rules." : `${sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${missing.length ? `Required credits not met in: ${missing.join(", ")}. ` : ""}${missingGroups.length ? missingGroups.map(group => `Choose at least ${group.minimum} credit(s) from: ${group.subjects.join(", ")}.`).join(" ") : ""}`}</p>}
+      {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, choice-group, sitting and examination-body rules." : `${evaluation.sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${evaluation.bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${evaluation.missingRequired.length ? `Required credits not met in: ${evaluation.missingRequired.join(", ")}. ` : ""}${evaluation.missingGroups.length ? evaluation.missingGroups.map(group => `Choose at least ${group.minimum} credit(s) from: ${group.subjects.join(", ")}.`).join(" ") : ""}`}</p>}
     </>}
     <small>Grade comparison uses the published minimum of {minimumGrade || "not specified"} for {rule.applicable_cycle}. Results are checked in your browser and are not saved.</small>{rule.is_provisional && <p className="check-warning">Provisional guidance: these are the latest official previous-cycle requirements available. Confirm with the institution when the new session requirements are released.</p>}
   </div>;
