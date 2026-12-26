@@ -14,20 +14,25 @@ export function includesCompulsoryEnglish(subjects: unknown): boolean {
   );
 }
 
-/** Strict server-side admission-rule validation for the supported UTME schema. */
+/**
+ * Strict server-side admission-rule validation for the supported UTME schema.
+ * Use of English is enforced globally by the candidate form, so institution
+ * rules may list either three additional subjects or all four UTME subjects.
+ */
 export function isValidUtmeRule(data: Record<string, unknown>): boolean {
   if (typeof data.min_utme_score !== "number" || !Number.isInteger(data.min_utme_score) ||
       data.min_utme_score < 0 || data.min_utme_score > 400 ||
       !Array.isArray(data.required_subjects) || data.required_subjects.length === 0 ||
       !data.required_subjects.every(subject => typeof subject === "string" && subject.trim().length > 0)) return false;
 
-  const seen = new Set(data.required_subjects.map(subject => normalizeUtmeSubject(subject as string)));
-  if (seen.size !== data.required_subjects.length || seen.has("") ||
-      !includesCompulsoryEnglish(data.required_subjects)) return false;
+  const required = data.required_subjects.map(subject => normalizeUtmeSubject(subject as string));
+  const nonEnglishRequired = required.filter(subject => subject !== "englishlanguage");
+  const seen = new Set(nonEnglishRequired);
+  if (new Set(required).size !== required.length || seen.has("") || nonEnglishRequired.length === 0) return false;
 
   const groups = data.alternative_subject_groups ?? [];
   if (!Array.isArray(groups)) return false;
-  let minimumSelections = data.required_subjects.length;
+  let minimumSelections = nonEnglishRequired.length;
   for (const group of groups) {
     const subjects = Array.isArray(group) ? group :
       group && typeof group === "object" ? (group as Record<string, unknown>).subjects : null;
@@ -39,9 +44,11 @@ export function isValidUtmeRule(data: Record<string, unknown>): boolean {
         minimum < 1 || minimum > subjects.length) return false;
     const normalized = subjects.map(subject => normalizeUtmeSubject(subject as string));
     if (new Set(normalized).size !== normalized.length ||
-        normalized.some(subject => !subject || seen.has(subject))) return false;
+        normalized.some(subject => !subject || subject === "englishlanguage" || seen.has(subject))) return false;
     normalized.forEach(subject => seen.add(subject));
     minimumSelections += minimum;
   }
-  return minimumSelections <= 4;
+  // English is supplied by the candidate form; only three additional UTME
+  // subjects can be required or selected from alternative groups.
+  return minimumSelections <= 3;
 }
