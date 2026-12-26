@@ -307,3 +307,11 @@ JAMB IBASS is an internal official source used during admission-data research. I
 
 - Added a cross-check between the official university admissions landing page (which says current-session admission has not commenced) and the separate applicant portal (which still displays 2026/2027 guidelines).
 - Existing FUSTECH rules remain unpublished historical drafts. No 2027/2028 rules are inferred from a stale or cycle-ambiguous portal page.
+
+
+### UTME minimum-score independence correction — 26 December 2026
+
+- Audited 43 UTME draft rows across FUSTECH, FUTMINNA, FUNAAB and FUOYE against the production validator. The ten FUNAAB subject-combination rows had no published minimum score and were incorrectly rejected by the admin validation path.
+- Updated the rule schema/editor so a source-verified subject combination may be stored without a minimum UTME score. Any score that is supplied must still be a valid 0–400 integer.
+- Kept Admission Finder conservative: it excludes records with no numeric minimum score rather than treating an unknown threshold as zero. The Requirements Checker remains independently capable of checking the subject combination.
+- Added cross-migration regression coverage for all 43 records. All remain unpublished historical drafts; no remote D1 import or deployment.
