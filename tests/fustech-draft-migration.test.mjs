@@ -44,7 +44,7 @@ test("only programme-level UTME drafts are verified; O'Level and dependent aggre
         break;
       }
     }
-    assert.ok(statusLine, \`Missing verification status for \${match[1]}\`);
+    assert.ok(statusLine, "Missing verification status for " + match[1]);
     ruleRows.push({ id: match[1], type: match[2], verified: /(?:^\s*1,\s*0,|,\s*1,0,)/.test(statusLine) });
   }
   assert.equal(ruleRows.length, 30);
