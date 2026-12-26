@@ -242,3 +242,11 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - Added explicit provisional labelling to the Requirements Checker, Aggregate Calculator and Admission Finder response/UI. Aggregate outputs based on a previous cycle are labelled provisional estimates, not confirmed current-session aggregates.
 - Owner will update the catalogue via the admin dashboard when current-cycle institutional rules are released. Publishing the new verified cycle automatically supersedes provisional previous-cycle guidance; old records remain retained.
 - No D1 data has been inserted yet. This change enables safe fallback but does not make incomplete or ambiguous old-cycle data publishable. Batch 2 continues with the source-completeness gate.
+
+
+## 2026-12-26 — CI and research continuation checkpoint
+
+- The latest documented code commit `922ddecf2556f8d700a9bd758d4edb981f0e9f1a` passed the complete GitHub Actions build job: dependency install, TypeScript typecheck, all automated tests and production build.
+- The repository is intentionally public by owner decision while the GitHub Actions allowance is exhausted. Keep this as the accepted operating choice; never place credentials, secrets or private candidate data in the public repository.
+- Batch 2 remains the active phase. The next blocking work is programme-level 2027/2028 IBASS verification and a small owner-reviewable catalogue, not deployment or bulk insertion of prior-cycle drafts.
+- Static search can confirm the official checker workflow and expose its form fields, but it cannot provide the dynamic programme-level result. No course-specific current-cycle rule is to be marked verified until the live result is actually observed and corroborated.
