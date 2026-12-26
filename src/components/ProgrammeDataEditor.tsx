@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { formatLocalDate } from "../lib/local-date";
 
 const split = (value: string) => value.split(",").map(item => item.trim()).filter(Boolean);
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => formatLocalDate();
 const sourceTypes = ["official_admission_notice","jamb_ibass","official_admissions_portal","prospectus","written_admissions_clarification"];
 function ruleSourceOverride(title: string, url: string, publicationDate: string, sourceType: string) {
   if (!title.trim() && !url.trim()) return undefined;
