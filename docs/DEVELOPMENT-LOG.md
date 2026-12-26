@@ -625,3 +625,14 @@ undefined
 - Latest checklist commit: `babb32d28af7e26c221bac10c07d56adce3a5af5`. No Actions run was returned for that documentation commit at the time of this check. The most recent observed workflow attempts (#337–#340) failed before any workflow steps and have no downloadable logs; cause remains unknown.
 - Earlier confirmed run #311 passed on its exact FUTMINNA test commit only. Do not describe the new FUNAAB/FUOYE migrations or latest branch head as CI-validated.
 - Still on `development`; `main` unchanged. No deployment, Access app/secrets, spend or candidate-facing publication.
+
+
+## 2026-12-26 — 2027/2028 cycle verification and CI runner follow-up
+
+- Rechecked the official JAMB 2027 UTME application notice and activity schedule. JAMB explicitly identifies the 2027 UTME as serving the 2027/2028 admission session; the official schedule gives ePIN sales (3 Dec 2026–15 Jan 2027), registration (7 Dec 2026–17 Jan 2027), mock UTME (20 Feb 2027) and UTME (15–25 Mar 2027).
+- Reviewed JAMB's 2026 bi-annual report: institutions were directed to update the 2027 UTME brochure requirements through IBASS, with amendment/addition requests due before 31 Oct 2026; published requirements become binding. The report says collation of the 2027 brochure had commenced.
+- Reviewed JAMB Bulletin dated 16 Nov 2026: JAMB reported that 50% of universities had not updated IBASS at that point and extended the update window to 27 Nov 2026. This is only a dated snapshot; no evidence was found in this source set confirming the final completion rate after the extension.
+- Decision: 2027/2028 is the target data cycle for 2027 UTME candidates, but do not assume institution-level IBASS completeness. Continue course-specific verification and keep the candidate-facing session selector removed. Preserve exact cycle/source metadata internally and label any previous-cycle fallback as provisional.
+- Rechecked GitHub Actions for the latest recorded checklist head babb32d28af7e26c221bac10c07d56adce3a5af5: Build check run #346 completed with failure; its only job record reports steps=null and no logs URL. This is another pre-step/runner-stage failure, not evidence of a source-code, test or build failure. No root cause is established; do not blindly rerun the same run.
+- Research register and release checklist updated with the JAMB-wide 2027/2028 evidence and the remaining course-level verification gates. No application code, D1 records, migrations, deployment, Access policies, paid services or main branch changes were made.
+- Next: investigate the Actions workflow/runner configuration and obtain a useful diagnostic run; in parallel, carry out exact 2027/2028 IBASS checks for a small institution/programme shortlist. Do not import or publish any draft catalogue rows until the source and CI gates are satisfied.
