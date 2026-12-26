@@ -20,7 +20,13 @@ VALUES
    'https://www.putme.fuoye.edu.ng/utme/index.php',
    'Federal University Oye-Ekiti', '2026/2027', NULL, '2026-12-24',
    'official_admissions_portal',
-   'Official 2026/2027 portal lists programme-specific UTME core/option subjects, O''Level core/option pools and cut-off marks. The portal states the 2026/2027 UTME portal is closed. O''Level option-count logic is not clear enough for the current checker and is not encoded. No official aggregate formula/scoring mechanics are established by this portal. Previous-cycle provisional guidance only.'),\n  ('fuoye-2026-27-requirements-pdf',\n   'FUOYE 2026/2027 Undergraduate Admission Screening Requirements PDF',\n   'https://fuoye.edu.ng/wp-content/uploads/2026/02/FUOYE_2026_2027_UPASE_Admission_Requirements_A4_Bold.pdf',\n   'Federal University Oye-Ekiti', '2026/2027', NULL, '2026-12-26',\n   'official_admission_requirements_pdf',\n   'Official university-hosted 2026/2027 candidate guide lists programme-level minimum scores, UTME core/optional subjects and O''Level core/optional subject pools. Only rows with three explicit UTME core subjects and no UTME option group are encoded in this migration. O''Level option-count/sitting rules and aggregate scoring are not inferred. Previous-cycle guidance only.');
+   'Official 2026/2027 portal lists programme-specific UTME core/option subjects, O''Level core/option pools and cut-off marks. The portal states the 2026/2027 UTME portal is closed. O''Level option-count logic is not clear enough for the current checker and is not encoded. No official aggregate formula/scoring mechanics are established by this portal. Previous-cycle provisional guidance only.'),
+  ('fuoye-2026-27-requirements-pdf',
+   'FUOYE 2026/2027 Undergraduate Admission Screening Requirements PDF',
+   'https://fuoye.edu.ng/wp-content/uploads/2026/02/FUOYE_2026_2027_UPASE_Admission_Requirements_A4_Bold.pdf',
+   'Federal University Oye-Ekiti', '2026/2027', NULL, '2026-12-26',
+   'official_admission_requirements_pdf',
+   'Official university-hosted 2026/2027 candidate guide lists programme-level minimum scores, UTME core/optional subjects and O''Level core/optional subject pools. Only rows with three explicit UTME core subjects and no UTME option group are encoded in this migration. O''Level option-count/sitting rules and aggregate scoring are not inferred. Previous-cycle guidance only.');
 
 INSERT OR IGNORE INTO programmes
   (id, institution_id, name, aliases, faculty, department, campus_variant, entry_mode, is_currently_offered, is_published)
