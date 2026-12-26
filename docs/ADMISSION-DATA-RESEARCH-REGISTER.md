@@ -684,3 +684,14 @@ This creates a cycle-label ambiguity: the university's general/marketing content
 - FUOYE: three 2026/2027 UTME drafts remain historical/provisional; no current-cycle O'Level or aggregate rule added.
 - Prime University: prospect only; not seeded.
 - No 2027/2028 institution-specific rule is approved for publication by this research pass. No remote D1 migration or deployment was performed.
+
+
+## 23. FUOYE 2026/2027 programme minimum-score evidence — 26 December 2026
+
+Official source: https://fuoye.edu.ng/programme-minimum-entry-score-for-2026-2027-admission/
+
+FUOYE's official page explicitly identifies the table as the approved minimum entry scores for its 2026/2027 academic programmes. It includes materially different programme thresholds, for example Medicine and Surgery 280, Nursing Science 240, Medical Laboratory Science 230, Doctor of Pharmacy 230, Accounting 200, Computer Science 200, and a number of programmes at 150. The page says the 2026 UTME candidates must have selected FUOYE as their choice institution and directs applicants to the online UPASE portal.
+
+**Data decision:** This is useful programme-specific previous-cycle cut-off evidence, but it is not a complete course eligibility rule or aggregate formula. Do not convert the values into 2027/2028 thresholds, do not treat the 150 minimum as universal, and do not add a calculator rule from this table. Keep the existing FUOYE 2026/2027 draft records cycle-labelled and unpublished until a 2027/2028 institutional notice and course-specific IBASS checks support them.
+
+The same review reconfirmed that FUTMINNA's general programme-requirements page exposes a substantial O'Level/UTME table but is not itself labelled with the 2027/2028 cycle; the 2026/2027 screening notice remains the dated previous-cycle anchor. FUNAAB's current located UTME page and programme PDF are explicitly 2026/2027. These are retained as previous-cycle research evidence only.
