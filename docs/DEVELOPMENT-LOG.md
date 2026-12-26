@@ -835,3 +835,5 @@ undefined
 - Reviewed Shanahan University's official admissions overview, undergraduate programme list and entry-requirements table. The admissions overview explicitly identifies the 2027/2028 academic session; the programme requirements page is dated 30 October 2026.
 - The requirements page provides course-level UTME combinations and O'Level conditions across several faculties, with English compulsory. Some O'Level rules contain flexible subject pools, alternatives and special pass conditions beyond the current checker model.
 - No programme-level minimum UTME scores or reproducible aggregate formula were found, and no interactive course-specific IBASS result was captured. Recorded Shanahan as a discovery candidate only; no catalogue rows or migrations were added.
+
+- Final validation: GitHub Actions Build check run #458 passed on commit `efdf4c5e3c6d674da905b55018ad003b602a1bb2`. `npm install`, `npm run typecheck`, `npm test` (including the 43-row cross-migration audit and missing-score UI/editor regressions) and `npm run build` all passed.
