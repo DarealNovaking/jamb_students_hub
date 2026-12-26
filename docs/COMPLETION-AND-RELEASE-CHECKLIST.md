@@ -213,12 +213,12 @@ undefined
 - [ ] Keep 2026/2027 FUNAAB, FUOYE, FUTMINNA and other draft records unpublished/provisional; do not promote old-cycle rules to current-cycle status.
 - [ ] Record exact IBASS check date, campus, course, UTME subjects, O'Level requirements and source evidence for every candidate-facing programme.
 
-### CI runner follow-up — 26 December 2026
+### CI runner follow-up — resolved 26 December 2026
 
-- Latest inspected run #346 on commit babb32d28af7e26c221bac10c07d56adce3a5af5 completed as failure before workflow steps were reported; the job has no step list or downloadable logs.
-- [ ] Inspect the workflow YAML, trigger configuration, GitHub Actions environment and available runner/job metadata to determine why jobs fail before steps start.
-- [ ] Obtain a diagnostic workflow run with actual step output before treating the current migrations/tests as CI-validated.
-- Do not repeatedly rerun identical no-step failures, and do not describe them as code/test/build failures without logs.
+- [x] Historical run #346 had no usable step logs; later diagnostic run #351 started normally and exposed two stale migration-test assertions (not a runner-startup problem).
+- [x] Corrected the FUNAAB/FUOYE assertions without weakening the safety checks.
+- [x] Confirmed complete pipeline success on run #362 and subsequent code validation on run #394 (install, typecheck, tests and production build).
+- [x] Added branch-level concurrency so newer pushes supersede stale validation runs.
 
 
 ### CI validation checkpoint — 26 December 2026
@@ -244,7 +244,14 @@ undefined
 - [x] Add unit tests for local date formatting.
 - [x] Add an official JAMB 2027 UTME / 2027/2028 admission-cycle notice seed with its source and registration deadline.
 - [x] Add regression tests for the notice migration.
-- [ ] Confirm the newest Actions run passes install, typecheck, all tests and production build.
+- [x] Confirm GitHub Actions run #392 passed install, typecheck, all tests (including the JAMB notice and local-date regressions) and production build.
 - [ ] Apply migration 0007 only as part of the planned controlled deployment after all release gates are met; do not run it against remote D1 now.
 
-- [ ] Re-run the migration regression suite after correcting its expected human-readable UTME date range; require all tests and the production build to pass on the current branch head.
+- [x] Re-run the migration regression suite after correcting its expected human-readable UTME date range; run #392 passed all tests and the production build.
+
+
+### Public-repository safety check — 26 December 2026
+
+- [x] Searched the public repository for common private-key, GitHub-token and API-secret patterns; no matches were returned by the repository code searches.
+- [x] Keep credentials in Cloudflare/GitHub environment settings only; never commit secret values or candidate personal data.
+- [ ] Re-run a secret scan before any public release or major repository import.
