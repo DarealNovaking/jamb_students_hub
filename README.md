@@ -4,7 +4,7 @@ A standalone, mobile-first admission-guidance website for Nigerian UTME candidat
 
 ## Project status
 
-**Stage 5 — Development in progress; release gates remain open (2026-12-24).** The application foundation and the first versions of all four candidate-facing sections are implemented on the private `development` branch. The site is not deployed and is not production-ready.
+**Stage 5 — Development in progress; release gates remain open (2026-12-26).** The application foundation and the first versions of all four candidate-facing sections are implemented on the `development` branch. The repository is intentionally public by owner decision while the GitHub Actions allowance is exhausted. The site is not deployed and is not production-ready.
 
 ## Implemented so far
 
@@ -24,7 +24,7 @@ A standalone, mobile-first admission-guidance website for Nigerian UTME candidat
 - React + TypeScript + Vite
 - Cloudflare Workers + Workers Static Assets
 - Cloudflare D1
-- Private GitHub repository
+- Public GitHub repository by owner decision (do not commit secrets or private candidate data)
 
 ## Local development
 
