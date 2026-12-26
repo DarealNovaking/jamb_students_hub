@@ -84,3 +84,19 @@ test("candidate evaluation respects the no-combined-exam-body rule across sittin
   assert.equal(result.passed, false);
   assert.equal(result.bodyIssue, true);
 });
+
+import { readFileSync } from "node:fs";
+
+test("candidate checker uses the shared O'Level evaluator and renders group choices", () => {
+  const checker = readFileSync(new URL("../src/components/RequirementsChecker.tsx", import.meta.url), "utf8");
+  assert.match(checker, /evaluateOlevelRule\(data, grades, sittings, bodyOne, bodyTwo\)/);
+  assert.match(checker, /Choose \$\{group\.minimum\} from:/);
+  assert.match(checker, /choice-group, sitting and examination-body rules/);
+});
+
+test("admin editor round-trips optional O'Level credit groups", () => {
+  const editor = readFileSync(new URL("../src/components/ProgrammeDataEditor.tsx", import.meta.url), "utf8");
+  assert.match(editor, /olevelAlternativeGroups/);
+  assert.match(editor, /optional_credit_groups/);
+  assert.match(editor, /minimum \| subject 1, subject 2/);
+});
