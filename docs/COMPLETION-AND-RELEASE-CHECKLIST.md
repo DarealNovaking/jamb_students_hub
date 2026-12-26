@@ -246,3 +246,5 @@ undefined
 - [x] Add regression tests for the notice migration.
 - [ ] Confirm the newest Actions run passes install, typecheck, all tests and production build.
 - [ ] Apply migration 0007 only as part of the planned controlled deployment after all release gates are met; do not run it against remote D1 now.
+
+- [ ] Re-run the migration regression suite after correcting its expected human-readable UTME date range; require all tests and the production build to pass on the current branch head.
