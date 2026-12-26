@@ -702,3 +702,13 @@ undefined
 
 - Corrected the remaining forward-looking roadmap, technology-plan and release-checklist references that still described the repository as private. The owner intentionally made it public while the GitHub Actions allowance is exhausted.
 - Earlier development-log entries that record the initial mistaken assumption are retained as historical audit notes; the later correction supersedes them. Do not ask the owner to restore private visibility.
+
+
+## 2026-12-26 — Local date defaults and first current-cycle JAMB notice
+
+- Fixed date-input defaults in the admission-notice editor and programme/source editor. They now use the browser's local calendar date instead of slicing a UTC ISO timestamp, which could prefill the previous day for Nigerian users during the first hour after local midnight.
+- Added `src/lib/local-date.ts` and tests for local date formatting and zero-padding.
+- Added migration `0007_jamb_2027_utme_notice.sql` to seed the official JAMB 2027 UTME announcement for the 2027/2028 cycle in Admission Updates. The notice records ePIN vending (3 Dec 2026–15 Jan 2027), candidate registration (7 Dec 2026–17 Jan 2027), UTME (15–25 Mar 2027), mock (20 Feb 2027), and the general age threshold with JAMB's exceptional underage process. Source: https://www.jamb.gov.ng/uploads/news/4e9e0d7e-3c1c-48ad-8c50-36264d9670b0.pdf
+- Added a migration regression test. The seed is source-backed and has a deadline of 17 January 2027 so the existing public-feed query automatically hides it after the registration close unless an administrator rechecks and updates the notice.
+- Migration 0007 is committed to the development branch only. It has NOT been applied to remote D1 and has NOT been deployed.
+- The previous IBASS link code commit passed Actions run #370. The latest branch now includes additional date and migration changes; wait for the latest full workflow run before considering this batch validated.
