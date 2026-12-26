@@ -16,7 +16,8 @@ test("every FUSTECH draft has UTME, O'Level and aggregate rules for 2026/2027", 
 
 test("all draft programme and rule records remain unpublished", () => {
   assert.equal((sql.match(/,\s*'UTME'\s*,\s*1\s*,\s*0\)/g) ?? []).length, 10);
-  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 30);
+  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-26'\)/g) ?? []).length, 10);
+  assert.equal((sql.match(/,\s*0\s*,\s*0\s*,\s*'2026-12-26'\)/g) ?? []).length, 20);
 });
 
 test("each draft aggregate formula has two supported components", () => {
@@ -30,7 +31,15 @@ test("every FUSTECH O'Level rule preserves the one-sitting restriction", () => {
   assert.equal((sql.match(/"allow_combined_bodies":false/g) ?? []).length, 10);
 });
 
-test("migration retains the sitting-policy source caveat for owner review", () => {
-  assert.match(sql, /conflicts with the one-sitting rule/);
+test("only programme-level UTME drafts are verified; O'Level and dependent aggregate rules stay blocked", () => {
+  assert.equal((sql.match(/'fustech-[^']+-utme'[\\s\\S]*?1, 0, '2026-12-26'/g) ?? []).length, 10);
+  assert.equal((sql.match(/'fustech-[^']+-(?:olevel|aggregate)'[\\s\\S]*?0, 0, '2026-12-26'/g) ?? []).length, 20);
+  assert.match(sql, /does not expose each programme''s exact five O''Level subjects/);
+  assert.match(sql, /Dependent aggregate rules remain unverified/);
+});
+
+test("FUSTECH source note distinguishes CAPS document upload from combining results", () => {
+  assert.match(sql, /FAQ explicitly says the results cannot be combined for admission/);
+  assert.doesNotMatch(sql, /conflicts with the one-sitting rule/);
   assert.match(sql, /Provisional previous-cycle guidance only/);
 });
