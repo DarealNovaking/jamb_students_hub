@@ -44,5 +44,5 @@ test("FUNAAB subject-combination drafts do not invent a minimum UTME score", () 
 
 test("Admission Finder continues to exclude rules without a published minimum score", () => {
   const worker = readFileSync(new URL("../worker/index.ts", import.meta.url), "utf8");
-  assert.match(worker, /typeof rule\.min_utme_score !== "number"/);
+  assert.match(worker, /typeof rule\.min_utme_score\s*!==\s*"number"/);
 });
