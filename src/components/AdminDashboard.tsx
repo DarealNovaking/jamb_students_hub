@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import ProgrammeDataEditor from "./ProgrammeDataEditor";
+import { formatLocalDate } from "../lib/local-date";
 
 type Notice = {
   id: string; headline: string; issuer: string; category: string; summary: string;
@@ -10,8 +11,8 @@ type Notice = {
 type Draft = Omit<Notice, "id" | "is_published"> & { is_published: boolean };
 const emptyDraft = (): Draft => ({
   headline: "", issuer: "", category: "Admission screening", summary: "", source_url: "",
-  published_at: new Date().toISOString().slice(0,10), applicable_cycle: "",
-  deadline: "", last_checked_at: new Date().toISOString().slice(0,10), status: "current", is_published: false
+  published_at: formatLocalDate(), applicable_cycle: "",
+  deadline: "", last_checked_at: formatLocalDate(), status: "current", is_published: false
 });
 async function apiError(response: Response): Promise<string> {
   try { const payload = await response.json() as { error?: string }; return payload.error ?? "The request could not be completed."; }
