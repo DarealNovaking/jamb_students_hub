@@ -269,3 +269,6 @@ undefined
 
  
 - [x] GitHub Actions run #478 passed for code commit `4070fe5b2e6f5ac117142b10038b8b0742576320` (install, typecheck, tests, build).
+
+- [x] Verify all ten existing FUSTECH O'Level draft rows against the expanded shared validator and assert they remain unverified/unpublished.
+- [x] GitHub Actions run #483 passed install, typecheck, full tests and production build on code commit `0175fca8399706c38d2f4991e06ebe9d309255f7`.
