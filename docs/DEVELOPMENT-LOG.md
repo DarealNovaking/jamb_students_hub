@@ -745,3 +745,18 @@ undefined
 - Replaced the previous link-presence test with a regression test that prevents the external IBASS handoff from returning and confirms the in-site checks and unavailable-data state remain present.
 - No admission rules were inferred, no candidate data was transferred, and no D1 records were changed.
 - Full CI on the final commit in this correction batch is required before marking the change validated.
+
+
+
+## 2026-12-26 — Batch 2 institution evidence review and FUSTECH data-safety correction
+
+- Rechecked FUSTECH's official 2026/2027 screening guidelines and its programme requirements checker. The guideline confirms minimum UTME 185, first-choice requirement, five relevant O'Level credits including English and Mathematics, WAEC/NECO/NABTEB, maximum one sitting, no combination, and a 70/30 UTME/O'Level screening structure with A1–C6 points.
+- Corrected the previous interpretation of the CAPS upload reminder: uploading both sitting-result documents to CAPS does not override the explicit one-sitting admission rule; the same page's FAQ says the results cannot be combined.
+- The programme-specific checker is interactive and its static page output does not expose each selected programme's full O'Level subject list. The existing generic five-subject mapping therefore cannot safely support every programme's O'Level check or aggregate calculation.
+- Updated the FUSTECH draft migration: retained ten 2026/2027 UTME drafts, but set all ten O'Level and all ten dependent aggregate rules to unverified. All records remain unpublished. This prevents the candidate tools from consuming unsupported course-specific O'Level subject assumptions.
+- Updated the FUSTECH migration tests to enforce the verification boundary and the correct distinction between uploading result documents and combining results.
+- Cross-checked FUTMINNA's official undated programme page and newly approved-programme table. They are useful research leads, but no 2027/2028 cycle label or complete current formula was established; no draft rows were relabelled or added.
+- Cross-checked FUNAAB's official 2026/2027 programme PDF and UTME page. Merged course rows and special conditions require careful transcription; the existing UTME-only draft decision remains. A roughly nine-year-old FUNAAB helpdesk article describes 50/50 scoring, but is not accepted as a current formula.
+- Checked Prime University's official general requirements and December 2026 programme overview. Its current application portal still labels the session “2026 Session” with a 31 December deadline, so it remains a prospect only rather than a 2027/2028 seed.
+- Recorded all findings and decisions in the Admission Data Research Register. No current-cycle programme rule is approved for publication by this pass. No remote D1 migration, candidate data import or deployment was performed.
+- Full CI for the final Batch 2 correction commit is required before validation.
