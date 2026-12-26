@@ -22,10 +22,17 @@ test("accepts a complete UTME rule with compulsory English and four subject slot
   }), true);
 });
 
-test("rejects an otherwise valid UTME rule that omits compulsory English", () => {
+test("accepts three programme subjects because Use of English is enforced globally", () => {
   assert.equal(isValidUtmeRule({
     min_utme_score: 180,
     required_subjects: ["Physics", "Chemistry", "Biology"]
+  }), true);
+});
+
+test("rejects a rule that requires four additional subjects beyond compulsory English", () => {
+  assert.equal(isValidUtmeRule({
+    min_utme_score: 180,
+    required_subjects: ["Physics", "Chemistry", "Biology", "Mathematics"]
   }), false);
 });
 
