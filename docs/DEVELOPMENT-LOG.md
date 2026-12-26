@@ -815,3 +815,13 @@ undefined
 - Cross-checked the official university undergraduate admissions landing page against its separate applicant screening portal.
 - The university landing page says admission has not yet commenced for the current academic session, while the applicant portal still exposes 2026/2027 screening guidelines. These pages do not establish a current 2027/2028 admission rule set.
 - Kept all FUSTECH 2026/2027 rows historical, unpublished drafts. No cycle refresh or publication based on the portal alone.
+
+
+### UTME migration-to-validator audit and optional minimum-score support — 26 December 2026
+
+- Verified exact-head GitHub Actions run #441 on commit `377679d6b4984530be2eb253faebb305b2fccc41`: checkout, Node setup, `npm install`, TypeScript typecheck, all tests and production build completed successfully.
+- Audited all 43 existing UTME rule rows across the FUSTECH, FUTMINNA, FUNAAB and FUOYE starter migrations against the production `isValidUtmeRule` validator. FUSTECH (10), FUTMINNA (10) and FUOYE (13) passed. All ten FUNAAB rows failed only because the validator required a minimum UTME score that the official source-backed records do not contain.
+- Confirmed the product boundary: a subject-combination rule can be valid even when the institution has not published a minimum score. The admin editor and Worker validator now accept a missing minimum score, while still rejecting an invalid score when one is supplied.
+- Preserved Finder safety: the Admission Finder continues to exclude any rule without a numeric published minimum score, because it cannot honestly apply a score threshold that the institution has not supplied. The Requirements Checker can still use a separately verified subject-combination rule once it is published.
+- Added unit coverage for scoreless subject rules and invalid supplied scores, plus a migration-level regression that validates all 43 UTME draft rows, checks their verified/unpublished state, and protects the Finder's missing-score exclusion.
+- All 43 programme rule records remain unpublished historical drafts. No current-cycle claim was added, no remote D1 migration was applied, and no deployment occurred. Validate the latest branch head with full CI before treating this correction as complete.
