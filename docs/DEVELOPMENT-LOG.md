@@ -825,3 +825,6 @@ undefined
 - Preserved Finder safety: the Admission Finder continues to exclude any rule without a numeric published minimum score, because it cannot honestly apply a score threshold that the institution has not supplied. The Requirements Checker can still use a separately verified subject-combination rule once it is published.
 - Added unit coverage for scoreless subject rules and invalid supplied scores, plus a migration-level regression that validates all 43 UTME draft rows, checks their verified/unpublished state, and protects the Finder's missing-score exclusion.
 - All 43 programme rule records remain unpublished historical drafts. No current-cycle claim was added, no remote D1 migration was applied, and no deployment occurred. Validate the latest branch head with full CI before treating this correction as complete.
+
+
+- Follow-up UX safeguard: the Requirements Checker now explicitly says when the source does not state a minimum UTME score, and clarifies that the subject-combination check does not establish a score threshold. This prevents a verified subject combination from being mistaken for a complete score-eligibility rule. Added a regression assertion for that disclosure.
