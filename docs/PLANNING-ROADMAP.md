@@ -341,3 +341,6 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - Added automated coverage for group validation and candidate evaluation, including minimum counts and exam-body combination restrictions.
 - This makes the model more expressive but does not justify guessing unspecified subject pools, pass-only conditions, or examination-body policies. Shanahan remains research-only pending IBASS and source completeness.
 - Await full CI on commit `31ba45e3318818465dc6f82480d67572c406ecae` (run #469 pending at the time of this entry).
+
+ 
+- **O'Level choice-group validation:** complete on code commit `4070fe5b2e6f5ac117142b10038b8b0742576320`; GitHub Actions run #478 passed install, typecheck, all tests and production build.
