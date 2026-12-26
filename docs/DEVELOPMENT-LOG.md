@@ -720,3 +720,10 @@ undefined
 - Updated the regression test to assert the actual human-readable date range. The migration content itself was correct; no source fact or candidate-facing date was changed.
 - Earlier typecheck failures occurred on intermediate commits that updated component imports before the shared local-date module was present in that commit snapshot. The later migration run confirmed typecheck passed with the helper present.
 - Await the newest full run for the current branch head before treating the batch as complete.
+
+
+## 2026-12-26 — FUSTECH status recheck and CI efficiency
+
+- Rechecked FUSTECH's official undergraduate portal and admissions page. The screening portal currently says there is no active 2026/2027 session; the university page says admission has not yet commenced for the current academic session. The detailed screening notice located remains 2026/2027. Kept all FUSTECH formula/cut-off records historical/provisional and did not infer a 2027/2028 rule.
+- Updated the Build check workflow with branch-level concurrency and `cancel-in-progress: true`, so newer pushes supersede stale validation runs rather than keeping a queue of obsolete builds. This is an efficiency improvement; the current head still requires its own successful run.
+- JAMB 2027/2028 official registration and age guidance is now seeded in migration 0007 for the Admission Updates feed, pending controlled deployment only.
