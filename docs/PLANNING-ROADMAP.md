@@ -57,7 +57,7 @@ Selected stack:
 - Cloudflare Workers + Workers Static Assets.
 - Cloudflare D1 for the shared admissions dataset.
 - Cloudflare Access for private admin access.
-- Private GitHub repository; development work stays on the `development` branch.
+- Public GitHub repository by owner decision; development work stays on the `development` branch. Never commit secrets or private candidate data.
 - Free provider-issued `workers.dev` address; no purchased domain.
 
 The D1 database `jamb-match-hub-db` has been created and the initial schema applied. The owner has completed Cloudflare Zero Trust onboarding. Confirmed team domain: `lami-lakes.cloudflareaccess.com`; sole authorised admin email: `oluwafemimayowa480@gmail.com`. The JAMB Match Hub Worker is not deployed, so path-scoped Access policies and Worker secrets are intentionally deferred until the actual Worker hostname exists. Public candidate routes must remain unprotected. See `docs/ADMIN-ACCESS-SETUP.md`.
