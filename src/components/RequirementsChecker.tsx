@@ -129,7 +129,6 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
     {selected && <div className="requirements-results">
       <span className="section-kicker">REQUIREMENTS / {selected.institution}</span>
       <h2>{selected.programme}</h2>
-      <p className="muted">Before finalising your JAMB choices, repeat your institution, programme and subject selections in <a href="https://eligibility.jamb.gov.ng/" target="_blank" rel="noreferrer">JAMB's official IBASS eligibility checker ↗</a>. This link opens JAMB separately; your selections here are not transferred.</p>
       {loading && <p className="muted">Loading verified requirements…</p>}
       {!loading && rules.length === 0 && !error && <p className="muted">No verified requirements are available yet.</p>}
       {!rules.some(rule => rule.rule_type === "utme") && <article className="requirement-card"><div className="requirement-heading"><strong>UTME subject combination</strong><span>Not verified</span></div><p>A verified UTME subject-combination rule is not available for the latest published programme cycle. We do not mix UTME and O'Level requirements from different admission cycles.</p></article>}
