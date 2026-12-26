@@ -32,20 +32,20 @@ test("every FUSTECH O'Level rule preserves the one-sitting restriction", () => {
 });
 
 test("only programme-level UTME drafts are verified; O'Level and dependent aggregate rules stay blocked", () => {
-  const lines = sql.split("\\n");
+  const lines = sql.split("\n");
   const ruleRows = [];
   for (let i = 0; i < lines.length; i += 1) {
-    const match = lines[i].match(/^\\s*\\('(fustech-[^']+-(utme|olevel|aggregate))'/);
+    const match = lines[i].match(/^\s*\('(fustech-[^']+-(utme|olevel|aggregate))'/);
     if (!match) continue;
     let statusLine = "";
     for (let j = i; j < lines.length && j <= i + 4; j += 1) {
-      if (/[01],\\s*0,\\s*'2026-12-26'\\)/.test(lines[j])) {
+      if (/[01],\s*0,\s*'2026-12-26'\)/.test(lines[j])) {
         statusLine = lines[j];
         break;
       }
     }
-    assert.ok(statusLine, `Missing verification status for ${match[1]}`);
-    ruleRows.push({ id: match[1], type: match[2], verified: /^\\s*1,/.test(statusLine) });
+    assert.ok(statusLine, \`Missing verification status for \${match[1]}\`);
+    ruleRows.push({ id: match[1], type: match[2], verified: /^\s*1,/.test(statusLine) });
   }
   assert.equal(ruleRows.length, 30);
   assert.equal(ruleRows.filter(row => row.type === "utme" && row.verified).length, 10);
@@ -55,7 +55,6 @@ test("only programme-level UTME drafts are verified; O'Level and dependent aggre
   assert.match(sql, /does not expose each programme''s exact five O''Level subjects/);
   assert.match(sql, /Dependent aggregate rules remain unverified/);
 });
-
 test("FUSTECH source note distinguishes CAPS document upload from combining results", () => {
   assert.match(sql, /FAQ explicitly says the results cannot be combined for admission/);
   assert.doesNotMatch(sql, /conflicts with the one-sitting rule/);
