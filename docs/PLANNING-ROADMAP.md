@@ -34,7 +34,7 @@ Data rules:
 - Every published rule needs its source, applicable cycle and checked date. Owner verifies the source before publication.
 - Begin with a small, reliable programme set and expand gradually.
 
-**Provisional draft candidate:** FUSTECH, Epe, 2026/2027. Ten programmes have been prepared in a draft-only migration using the official portal's programme requirements and published 70/30 UTME/O'Level formula. The records remain unpublished and have not been applied to remote D1. A sitting-policy wording conflict in the guidelines is documented for owner review.
+**FUSTECH provisional drafts:** Ten 2026/2027 programme-specific UTME drafts remain unpublished. The official guideline confirms the general 70/30 screening structure and one-sitting/no-combination policy, but the static programme checker does not expose each programme's exact five O'Level subjects. All ten O'Level rules and their dependent aggregate rules are therefore explicitly unverified and blocked from candidate use until the exact programme-level subject sets are captured. The earlier claim of a sitting-policy contradiction has been corrected: the instruction to upload both result documents to CAPS does not permit combining them.
 
 **FUHSI status:** Biochemistry is research lead only. Its previously cited 2026/2027 admissions page now returns 404; the current programme page does not state an admission cycle or aggregate formula. Do not seed FUHSI or use its search-indexed historical formula until a reliable official source is recovered.
 
@@ -255,3 +255,13 @@ No Worker has been deployed. No candidate or admission records have been inserte
 ### Candidate-facing verification boundary
 
 JAMB IBASS is an internal official source used during admission-data research. It is not a candidate-facing destination, and JAMB Match Hub does not claim an integration with JAMB. The Requirements Checker must perform its own supported UTME-subject and O'Level checks using verified records. Where evidence is incomplete or the data model cannot safely represent a rule, show a clear unavailable/not-verified state rather than redirecting candidates away or guessing.
+
+
+## 2026-12-26 — Batch 2 source-review checkpoint
+
+- FUSTECH: 10 UTME drafts retained; 10 O'Level and 10 dependent aggregate rules now unverified because programme-specific scored subjects are not visible in the static official checker output.
+- FUTMINNA: official undated programme pages provide useful course data, but no current-cycle relabelling or formula import is allowed without a dated 2027/2028 source.
+- FUNAAB: official 2026/2027 programme and O'Level information supports the existing UTME-only draft scope; a nine-year-old helpdesk formula is not accepted as current.
+- FUOYE: three 2026/2027 UTME drafts remain historical/provisional.
+- Prime University: prospect only; its general 2027/2028 messaging and 2026-session application portal need a dated cycle clarification.
+- Batch 2 remains IN PROGRESS. No institution-specific 2027/2028 rule is approved for publication from this pass. No D1 data import or deployment.
