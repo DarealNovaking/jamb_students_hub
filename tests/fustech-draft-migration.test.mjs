@@ -58,5 +58,5 @@ test("only programme-level UTME drafts are verified; O'Level and dependent aggre
 test("FUSTECH source note distinguishes CAPS document upload from combining results", () => {
   assert.match(sql, /FAQ explicitly says the results cannot be combined for admission/);
   assert.doesNotMatch(sql, /conflicts with the one-sitting rule/);
-  assert.match(sql, /Provisional previous-cycle guidance only/);
+  assert.match(sql, /Previous-cycle guidance only/);
 });
