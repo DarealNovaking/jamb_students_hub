@@ -655,3 +655,11 @@ undefined
 - Independently rechecked repository metadata: GitHub currently reports `private: false` / visibility `public`. The original project setup intended a private repository. This is an owner-controlled security setting; no visibility change was made through this session. The repository owner should change it back to private in GitHub Settings → General → Danger Zone → Change repository visibility. Recheck visibility after the owner action.
 - The `development` branch head is `13ea38d477f6f3dfc7ab81c8e265509020db5e37`. No deployment, remote D1 migration, publication of draft rows, or changes to `main` were made.
 - Next: confirm the latest Actions run after both test edits; if green, inspect and run the full build step. Then resume course-by-course 2027/2028 IBASS verification. Treat all prior-cycle institution drafts as unpublished provisional guidance until current-cycle evidence is verified.
+
+
+## 2026-12-26 — CI assertion whitespace correction
+
+- The first test wording update still failed because the caveat sentences are line-wrapped across adjacent SQL comment lines; the initial regular expressions expected the phrase on one line. Run #353 confirmed this precisely: the same two tests failed only on those regex matches, while 45/47 tests still passed.
+- Corrected both assertions to allow whitespace/newline between the wrapped comment fragments. FUNAAB now checks `O'Level sitting/body\s+details are not encoded here`; FUOYE checks `O'Level option-count logic and the\s+aggregate formula are not inferred`. The assertions still require the exact safety caveats and continue to reject encoded O'Level/aggregate rule rows.
+- Final test-file commits are `43592e9ad424b9fe2ea198214ec008a6af13fb72` and `2a98fc964fe634c1f25e19813658e24e90130ed8`. Their new Actions runs are still pending/in progress at the time of this entry. Do not mark CI green until a run on the final branch head completes all steps successfully, including `npm run build`.
+- The repository visibility finding remains unresolved: GitHub reports the repository as public. Owner must restore private visibility; no settings mutation was attempted.
