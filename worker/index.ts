@@ -1,6 +1,7 @@
 import { calculateAggregate, AggregateInputError, type FormulaComponent } from "../src/lib/aggregate";
 import { normalizeUtmeSubject, includesCompulsoryEnglish, isValidUtmeRule } from "../src/lib/utme-subjects";
 import { isValidAdmissionCycle, isValidIsoDate } from "../src/lib/admission-validation";
+import { isValidOlevelRule } from "../src/lib/olevel-validation";
 import { isProvisionalAdmissionCycle } from "../src/lib/admission-cycle";
 
 interface Env { ASSETS: Fetcher; DB: D1Database; ACCESS_TEAM_DOMAIN?: string; ACCESS_AUD?: string; ADMIN_EMAILS?: string; }
@@ -54,17 +55,7 @@ function sameOrigin(request: Request): boolean {
   return origin === new URL(request.url).origin;
 }
 function validOlevelRule(data: Record<string, unknown>): boolean {
-  const credits = data.required_credits;
-  const bodies = data.accepted_exam_bodies;
-  const minimumGrade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
-  return Array.isArray(credits) && credits.length > 0 &&
-    credits.every(subject => typeof subject === "string" && subject.trim().length > 0) &&
-    new Set(credits).size === credits.length &&
-    ["A1", "B2", "B3", "C4", "C5", "C6"].includes(minimumGrade) &&
-    (data.max_sittings === 1 || data.max_sittings === 2) &&
-    Array.isArray(bodies) && bodies.length > 0 &&
-    bodies.every(body => typeof body === "string" && body.trim().length > 0) &&
-    typeof data.allow_combined_bodies === "boolean";
+  return isValidOlevelRule(data);
 }
 function validFormulaComponent(item: Record<string, unknown>): boolean {
   if (typeof item.key !== "string" || !item.key.trim() ||
