@@ -8,7 +8,7 @@ test("seeds the official 2027 UTME announcement for the 2027/2028 cycle", () => 
   assert.match(sql, /jamb-2027-utme-registration/);
   assert.match(sql, /2027\/2028/);
   assert.match(sql, /2027-01-17/);
-  assert.match(sql, /2027-03-25/);
+  assert.match(sql, /15–25 March 2027/);
 });
 
 test("uses JAMB's official source and keeps the notice current and published", () => {
