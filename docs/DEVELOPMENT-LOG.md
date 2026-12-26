@@ -802,3 +802,9 @@ undefined
 - Updated `isValidUtmeRule` so an institution rule may list either the three additional subjects or all four subjects; Use of English remains compulsory in the candidate input, and only three additional subject slots are available for required/alternative subjects.
 - Added regression coverage for three-subject rules without a duplicated English entry and rejection of four additional subjects. This makes the existing FUOYE 2026/2027 UTME-only draft schema compatible with the supported checker model without changing its source claims or publication status.
 - No admission data was published, and no remote D1 migration or deployment was performed. CI must pass on the exact resulting branch head before this change is treated as verified.
+
+
+### FUOYE validator integration regression — 26 December 2026
+
+- Added a migration-level regression test that parses all 13 FUOYE UTME rule rows and passes each through the production `isValidUtmeRule` validator. This protects the migration/schema alignment from regressing independently of the lower-level unit tests.
+- Exact-head CI is pending; no deployment or remote migration.
