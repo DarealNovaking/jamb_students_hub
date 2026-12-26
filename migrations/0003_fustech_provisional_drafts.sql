@@ -13,12 +13,12 @@ INSERT OR IGNORE INTO sources
 VALUES
   ('fustech-2026-27-portal', '2026/2027 FUSTECH Programme Requirements',
    'https://admissions.fustech.edu.ng/', 'Federal University of Science and Technology, Epe',
-   '2026/2027', NULL, '2026-12-24', 'official_admissions_portal',
-   'Official portal page labels the 2026/2027 session and lists programme-specific UTME and O''Level requirements. Provisional previous-cycle guidance only. The university's main site later posted the 2026/2027 merit list on 28 November 2026; do not describe this cycle's screening as open.'),
+   '2026/2027', NULL, '2026-12-26', 'official_admissions_portal',
+   'Official portal labels the exercise 2026/2027. The programme-requirements page is an interactive checker; static page output exposes the selector but not each selected programme result. Existing UTME rows are retained as previous-cycle source-backed drafts. The general O''Level page confirms five relevant credits, English and Mathematics, accepted WAEC/NECO/NABTEB, and a one-sitting/no-combination policy, but does not expose each programme''s exact five O''Level subjects in the static output. Keep O''Level and dependent aggregate rows unverified until those programme-specific subjects are captured. Previous-cycle guidance only; do not describe the screening as open.'),
   ('fustech-2026-27-guidelines', '2026/2027 FUSTECH Admission Screening Guidelines',
    'https://admissions.fustech.edu.ng/applicant/guidelines', 'Federal University of Science and Technology, Epe',
-   '2026/2027', NULL, '2026-12-24', 'official_admission_notice',
-   'Official guidelines state the 70% UTME + 30% O''Level formula and A1-C6 point scale. They state 185 minimum UTME and one sitting/no combination, but a later reminder asks candidates to upload both first and second sitting results, which conflicts with the one-sitting rule. The university's dated 7 November 2026 main-site notice and the portal's eligibility section also state one sitting. Keep this draft unpublished pending owner review. Provisional previous-cycle guidance only.');
+   '2026/2027', NULL, '2026-12-26', 'official_admission_notice',
+   'Official guidelines state the 70% UTME + 30% O''Level screening structure, A1-C6 points, and 185 minimum UTME. The one-sitting rule is not contradicted by the reminder to upload first and second sitting result documents to CAPS: the FAQ explicitly says the results cannot be combined for admission. However, the exact five O''Level subjects scored for each programme are not exposed in the static course-checker output. Dependent aggregate rules remain unverified until the programme-specific scored subjects are captured. Previous-cycle guidance only.');
 
 INSERT OR IGNORE INTO programmes
   (id, institution_id, name, aliases, faculty, department, campus_variant, entry_mode, is_currently_offered, is_published)
@@ -37,19 +37,19 @@ VALUES
    1, 0, '2026-12-24'),
   ('fustech-biotech-olevel', 'fustech-biotechnology', 'fustech-2026-27-portal', '2026/2027', 'olevel',
    '{"required_credits":["English Language","Mathematics","Biology","Chemistry","Physics"],"minimum_grade":"C6","max_sittings":1,"accepted_exam_bodies":["WAEC","NECO","NABTEB"],"allow_combined_bodies":false}',
-   1, 0, '2026-12-24'),
+   0, 0, '2026-12-26'),
   ('fustech-biotech-aggregate', 'fustech-biotechnology', 'fustech-2026-27-guidelines', '2026/2027', 'aggregate',
    '{"method":"weighted_components","formula_note":"UTME score / 400 × 70 + O''Level points across the five relevant programme subjects / 30 × 30. A1=6, B2=5, B3=4, C4=3, C5=2, C6=1."}',
-   1, 0, '2026-12-24'),
+   0, 0, '2026-12-26'),
   ('fustech-nursing-utme', 'fustech-nursing-science', 'fustech-2026-27-portal', '2026/2027', 'utme',
    '{"min_utme_score":185,"required_subjects":["English Language","Physics","Chemistry","Biology"],"alternative_subject_groups":[],"other_conditions":["FUSTECH must be selected as first-choice institution on JAMB CAPS.","O''Level results must be uploaded and verified on JAMB CAPS."]}',
    1, 0, '2026-12-24'),
   ('fustech-nursing-olevel', 'fustech-nursing-science', 'fustech-2026-27-portal', '2026/2027', 'olevel',
    '{"required_credits":["English Language","Mathematics","Physics","Chemistry","Biology"],"minimum_grade":"C6","max_sittings":1,"accepted_exam_bodies":["WAEC","NECO","NABTEB"],"allow_combined_bodies":false}',
-   1, 0, '2026-12-24'),
+   0, 0, '2026-12-26'),
   ('fustech-nursing-aggregate', 'fustech-nursing-science', 'fustech-2026-27-guidelines', '2026/2027', 'aggregate',
    '{"method":"weighted_components","formula_note":"UTME score / 400 × 70 + O''Level points across the five relevant programme subjects / 30 × 30. A1=6, B2=5, B3=4, C4=3, C5=2, C6=1."}',
-   1, 0, '2026-12-24');
+   0, 0, '2026-12-26');
 
 INSERT OR IGNORE INTO aggregate_formula_components
   (id, rule_id, component_key, label, weight, configuration, sort_order)
