@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { findProgrammes, getProgrammeRequirements, type ProgrammeOption, type PublishedRequirement } from "../lib/requirements";
 import { normalizeUtmeSubject } from "../lib/utme-subjects";
 import { selectSittingGrade } from "../lib/olevel-sitting";
+import { isValidOlevelRule } from "../lib/olevel-validation";
 
 function parseRule(value: string): Record<string, unknown> {
   try {
@@ -47,37 +48,48 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_credits) ? data.required_credits as string[] : [];
+  const groups = Array.isArray(data.optional_credit_groups) ? data.optional_credit_groups as { subjects: string[]; minimum: number }[] : [];
+  const allSubjects = [...required, ...groups.flatMap(group => group.subjects)];
   const bodies = Array.isArray(data.accepted_exam_bodies) ? data.accepted_exam_bodies as string[] : [];
   const maxSittings = typeof data.max_sittings === "number" ? data.max_sittings : 0;
   const minimumGrade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
-  const minimumRank = gradeRank[minimumGrade] ?? Number.POSITIVE_INFINITY;
-  const unsupported = !required.length || !bodies.length || !["A1","B2","B3","C4","C5","C6"].includes(minimumGrade) || !Number.isFinite(minimumRank) || maxSittings < 1;
-  const runCheck = () => setChecked(true);
-  const updateGrade = (key: string, value: string) => { const next = { ...grades, [key]: value }; for (const subject of required) { const candidates = [next[`1|${subject}`], next[`2|${subject}`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]); if (candidates[0]) next[subject] = candidates[0]; else delete next[subject]; } onGradesChange(next); setChecked(false); };
-  const selectedResults = required.map(subject => ({
+  const unsupported = !isValidOlevelRule(data);
+  const updateGrade = (key: string, value: string) => {
+    const next = { ...grades, [key]: value };
+    for (const subject of allSubjects) {
+      const candidates = [next[`1|${subject}`], next[`2|${subject}`]].filter((grade): grade is string => Boolean(grade) && Boolean(gradeRank[grade])).sort((a,b) => gradeRank[a] - gradeRank[b]);
+      if (candidates[0]) next[subject] = candidates[0]; else delete next[subject];
+    }
+    onGradesChange(next); setChecked(false);
+  };
+  const selectedResults = allSubjects.map(subject => ({
     subject,
     ...selectSittingGrade(grades, subject, sittings, bodyOne, bodyTwo, minimumGrade)
   }));
-  const missing = selectedResults.filter(item => !item.passed).map(item => item.subject);
+  const missing = selectedResults.filter(item => required.includes(item.subject) && !item.passed).map(item => item.subject);
+  const missingGroups = groups.filter(group => group.subjects.filter(subject => selectedResults.some(item => item.subject === subject && item.passed)).length < group.minimum);
   const usedBodies = [...new Set(selectedResults.filter(item => item.passed).map(item => item.body))];
   const sittingIssue = sittings > maxSittings;
-  const hasSittingOneGrades = required.some(subject => Boolean(grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined)));
-  const hasSittingTwoGrades = sittings === 2 && required.some(subject => Boolean(grades[`2|${subject}`]));
+  const hasSittingOneGrades = allSubjects.some(subject => Boolean(grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined)));
+  const hasSittingTwoGrades = sittings === 2 && allSubjects.some(subject => Boolean(grades[`2|${subject}`]));
   const bodyIssue = (hasSittingOneGrades && !bodyOne) || (hasSittingTwoGrades && !bodyTwo) ||
     (sittings === 2 && !Boolean(data.allow_combined_bodies) && bodyOne !== bodyTwo && usedBodies.length > 1);
-  const passed = !unsupported && !sittingIssue && !bodyIssue && missing.length === 0;
+  const passed = !unsupported && !sittingIssue && !bodyIssue && missing.length === 0 && missingGroups.length === 0;
   return <div className="rule-checker olevel-checker">
     <strong>Check your O'Level results</strong>
-    <p>Enter grades for the required subjects. You can use up to {Math.min(maxSittings || 1, 2)} sitting(s) under this published rule.</p>
-    {unsupported ? <p className="check-warning">This programme's O'Level rule is missing information needed for a reliable automated check.</p> : <>
+    <p>Enter grades for every required subject and the accepted alternatives you have. You must meet each choice group's minimum.</p>
+    {unsupported ? <p className="check-warning">This programme's O'Level rule is missing information or contains a condition this checker cannot safely calculate.</p> : <>
       <label>Number of sittings<select value={sittings} onChange={e => { setSittings(Number(e.target.value) as 1 | 2); setChecked(false); }}>{[1,2].filter(n => n <= Math.min(maxSittings,2)).map(n => <option key={n} value={n}>{n}</option>)}</select></label>
       <label>Examination body — sitting 1<select value={bodyOne} onChange={e => { setBodyOne(e.target.value); setChecked(false); }}><option value="">Choose body</option>{bodies.map(body => <option key={body}>{body}</option>)}</select></label>
       {sittings === 2 && <label>Examination body — sitting 2<select value={bodyTwo} onChange={e => { setBodyTwo(e.target.value); setChecked(false); }}><option value="">Choose body</option>{bodies.map(body => <option key={body}>{body}</option>)}</select></label>}
-      <div className="olevel-grade-grid"><div className="olevel-grade-head"><span>Required subject</span><span>Sitting 1</span>{sittings === 2 && <span>Sitting 2</span>}</div>
-        {required.map(subject => <div className="olevel-grade-row" key={subject}><strong>{subject}</strong><select aria-label={`${subject} sitting 1 grade`} value={grades[`1|${subject}`] ?? grades[subject] ?? ""} onChange={e => updateGrade(`1|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>{sittings === 2 && <select aria-label={`${subject} sitting 2 grade`} value={grades[`2|${subject}`] ?? ""} onChange={e => updateGrade(`2|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>}</div>)}
+      <div className="olevel-grade-grid"><div className="olevel-grade-head"><span>Subject / credit rule</span><span>Sitting 1</span>{sittings === 2 && <span>Sitting 2</span>}</div>
+        {allSubjects.map(subject => {
+          const group = groups.find(item => item.subjects.includes(subject));
+          return <div className="olevel-grade-row" key={subject}><strong>{subject}{required.includes(subject) ? " · required" : ` · choose ${group?.minimum ?? 1} from group`}</strong><select aria-label={`${subject} sitting 1 grade`} value={grades[`1|${subject}`] ?? grades[subject] ?? ""} onChange={e => updateGrade(`1|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>{sittings === 2 && <select aria-label={`${subject} sitting 2 grade`} value={grades[`2|${subject}`] ?? ""} onChange={e => updateGrade(`2|${subject}`,e.target.value)}><option value="">Grade</option>{gradeOptions.map(g => <option key={g}>{g}</option>)}</select>}</div>;
+        })}
       </div>
-      <button className="secondary-action" type="button" onClick={runCheck}>Check my O'Level results</button>
-      {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, sitting and examination-body rules." : `${sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${missing.length ? `Required credits not met in: ${missing.join(", ")}.` : ""}`}</p>}
+      <button className="secondary-action" type="button" onClick={() => setChecked(true)}>Check my O'Level results</button>
+      {checked && <p className={passed ? "check-pass" : "check-warning"}>{passed ? "Your entered grades satisfy the published O'Level credit, choice-group, sitting and examination-body rules." : `${sittingIssue ? `This programme allows a maximum of ${maxSittings} sitting(s). ` : ""}${bodyIssue ? "Your selected examination bodies or sitting details do not satisfy the published rule. " : ""}${missing.length ? `Required credits not met in: ${missing.join(", ")}. ` : ""}${missingGroups.length ? missingGroups.map(group => `Choose at least ${group.minimum} credit(s) from: ${group.subjects.join(", ")}.`).join(" ") : ""}`}</p>}
     </>}
     <small>Grade comparison uses the published minimum of {minimumGrade || "not specified"} for {rule.applicable_cycle}. Results are checked in your browser and are not saved.</small>{rule.is_provisional && <p className="check-warning">Provisional guidance: these are the latest official previous-cycle requirements available. Confirm with the institution when the new session requirements are released.</p>}
   </div>;
@@ -148,6 +160,7 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
           {rule.rule_type === "utme" && Array.isArray(data.other_conditions) && data.other_conditions.length > 0 && <p>Other eligibility conditions: <b>{(data.other_conditions as string[]).join("; ")}</b></p>}
           {rule.rule_type === "olevel" && <>
             {Array.isArray(data.required_credits) && <p>Required credits: <b>{(data.required_credits as string[]).join(", ")}</b></p>}
+            {Array.isArray(data.optional_credit_groups) && data.optional_credit_groups.length > 0 && <p>Additional choice requirements: <b>{(data.optional_credit_groups as {minimum:number;subjects:string[]}[]).map(group => `Choose ${group.minimum} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}
             {typeof data.max_sittings === "number" && <p>Maximum sittings: <b>{data.max_sittings}</b></p>}
             {Array.isArray(data.accepted_exam_bodies) && <p>Accepted examination bodies: <b>{(data.accepted_exam_bodies as string[]).join(", ")}</b></p>}
             {typeof data.allow_combined_bodies === "boolean" && <p>Combining examination bodies: <b>{data.allow_combined_bodies ? "Allowed" : "Not allowed"}</b></p>}
