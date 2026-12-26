@@ -581,3 +581,23 @@ JAMB's official News page lists the 2027 UTME application-document notice on 4 D
 Migration `0007_jamb_2027_utme_notice.sql` adds this as a published, current Admission Updates notice with a 17 January 2027 deadline. The public API automatically stops showing it after the deadline until it is rechecked and updated. A regression test checks the seed's cycle, dates, official JAMB source and published/current state.
 
 **Release boundary:** the migration is committed to `development` only. It has not been applied to remote D1 and the notice has not been deployed. Recheck JAMB's official page before any later deployment if the registration window is extended or amended.
+
+
+## 21. FUSTECH official portal status recheck — 26 December 2026
+
+### Official pages checked
+
+- Undergraduate screening portal: https://admissions.fustech.edu.ng/undergraduate
+- University admissions page: https://www.fustech.edu.ng/admissions/undergraduate
+- Official 2026/2027 screening notice and extension remain in the institution's news archive.
+
+### What the pages currently say
+
+The screening portal currently labels the 2026/2027 academic session as having **no active session**, with opening/deadline shown as TBA. The university's admissions page says admission has not yet commenced for the current academic session and that announcements will be communicated only through the official university website. The most recent detailed screening notice located in this pass is still explicitly for 2026/2027, not 2027/2028.
+
+### Data decision
+
+- Keep FUSTECH's existing 2026/2027 source material as historical/provisional evidence only.
+- Do not treat the 2026/2027 minimum UTME score, one-sitting condition, subject rules or 70/30 screening formula as verified 2027/2028 rules.
+- Do not infer that the university has opened or closed its 2027/2028 admission exercise from a page that still labels 2026/2027 or says “current academic session” without naming the cycle.
+- Recheck after JAMB UTME and the university publishes a clearly identified 2027/2028 screening notice. Until then, no 2027/2028 FUSTECH aggregate formula should be enabled.
