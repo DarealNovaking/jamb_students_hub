@@ -219,3 +219,13 @@ undefined
 - [ ] Inspect the workflow YAML, trigger configuration, GitHub Actions environment and available runner/job metadata to determine why jobs fail before steps start.
 - [ ] Obtain a diagnostic workflow run with actual step output before treating the current migrations/tests as CI-validated.
 - Do not repeatedly rerun identical no-step failures, and do not describe them as code/test/build failures without logs.
+
+
+### CI validation checkpoint — 26 December 2026
+
+- [x] Confirm GitHub Actions run #362 on development commit `922ddecf2556f8d700a9bd758d4edb981f0e9f1a` completed successfully.
+- [x] Confirm `npm install`, `npm run typecheck`, `npm test`, and `npm run build` all passed in the same successful job.
+- [x] Resolve the earlier FUNAAB/FUOYE migration-test assertion failures without weakening checks for unsupported O'Level or aggregate rows.
+- [x] Record that repository visibility is intentionally public by owner decision while GitHub Actions allowance is exhausted; do not request a visibility change.
+- [ ] Continue 2027/2028 IBASS course-level verification; do not publish old-cycle drafts or apply their migrations until source/data review is complete.
+- [ ] Keep the successful CI result tied to its exact commit. Any later code changes require a new successful run before release.
