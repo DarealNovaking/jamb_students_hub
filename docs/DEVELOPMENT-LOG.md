@@ -828,3 +828,10 @@ undefined
 
 
 - Follow-up UX safeguard: the Requirements Checker now explicitly says when the source does not state a minimum UTME score, and clarifies that the subject-combination check does not establish a score threshold. This prevents a verified subject combination from being mistaken for a complete score-eligibility rule. Added a regression assertion for that disclosure.
+
+
+### Shanahan University 2027/2028 discovery check — 26 December 2026
+
+- Reviewed Shanahan University's official admissions overview, undergraduate programme list and entry-requirements table. The admissions overview explicitly identifies the 2027/2028 academic session; the programme requirements page is dated 30 October 2026.
+- The requirements page provides course-level UTME combinations and O'Level conditions across several faculties, with English compulsory. Some O'Level rules contain flexible subject pools, alternatives and special pass conditions beyond the current checker model.
+- No programme-level minimum UTME scores or reproducible aggregate formula were found, and no interactive course-specific IBASS result was captured. Recorded Shanahan as a discovery candidate only; no catalogue rows or migrations were added.
