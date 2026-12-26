@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isValidOlevelRule } from "../src/lib/olevel-validation.ts";
+import { evaluateOlevelRule, isValidOlevelRule } from "../src/lib/olevel-validation.ts";
 
 const base = {
   required_credits: ["English Language", "Mathematics", "Physics"],
@@ -35,4 +35,52 @@ test("rejects malformed groups and unsupported grade/sitting/body rules", () => 
   assert.equal(isValidOlevelRule({ ...base, minimum_grade: "D7" }), false);
   assert.equal(isValidOlevelRule({ ...base, max_sittings: 3 }), false);
   assert.equal(isValidOlevelRule({ ...base, accepted_exam_bodies: [] }), false);
+});
+
+
+const groupedRule = {
+  ...base,
+  optional_credit_groups: [{ minimum: 2, subjects: ["Chemistry", "Biology", "Agricultural Science", "Geography"] }]
+};
+
+test("candidate evaluation passes when enough optional-group subjects meet the credit grade", () => {
+  const grades = {
+    "1|English Language": "C6",
+    "1|Mathematics": "B3",
+    "1|Physics": "C5",
+    "1|Chemistry": "C6",
+    "1|Biology": "A1"
+  };
+  const result = evaluateOlevelRule(groupedRule, grades, 1, "WAEC", "");
+  assert.equal(result.supported, true);
+  assert.equal(result.passed, true);
+  assert.deepEqual(result.missingRequired, []);
+  assert.deepEqual(result.missingGroups, []);
+});
+
+test("candidate evaluation does not pass when the optional-group minimum is unmet", () => {
+  const grades = {
+    "1|English Language": "C6",
+    "1|Mathematics": "B3",
+    "1|Physics": "C5",
+    "1|Chemistry": "C6",
+    "1|Biology": "D7"
+  };
+  const result = evaluateOlevelRule(groupedRule, grades, 1, "WAEC", "");
+  assert.equal(result.passed, false);
+  assert.deepEqual(result.missingGroups, [{ minimum: 2, subjects: ["Chemistry", "Biology", "Agricultural Science", "Geography"] }]);
+});
+
+test("candidate evaluation respects the no-combined-exam-body rule across sittings", () => {
+  const rule = { ...groupedRule, allow_combined_bodies: false };
+  const grades = {
+    "1|English Language": "C6",
+    "1|Mathematics": "B3",
+    "1|Physics": "C5",
+    "1|Chemistry": "C6",
+    "2|Biology": "A1"
+  };
+  const result = evaluateOlevelRule(rule, grades, 2, "WAEC", "NECO");
+  assert.equal(result.passed, false);
+  assert.equal(result.bodyIssue, true);
 });
