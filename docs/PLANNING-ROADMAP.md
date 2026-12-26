@@ -331,3 +331,5 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - The table contains explicit UTME combinations and O'Level requirements across several faculties, but includes flexible subject groups and special O'Level conditions not fully represented by the current checker.
 - No programme-level minimum UTME scores or reproducible aggregate formula were found in the reviewed pages; no IBASS course-specific result was captured.
 - Added Shanahan to the research queue only. No migration rows were seeded and no rule was promoted to verified/published catalogue status.
+
+- **Validation:** Build check run #458 passed on the completed UTME score-independence correction commit. Install, typecheck, full test suite and production build all succeeded.
