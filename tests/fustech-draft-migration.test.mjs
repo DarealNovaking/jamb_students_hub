@@ -32,8 +32,8 @@ test("every FUSTECH O'Level rule preserves the one-sitting restriction", () => {
 });
 
 test("only programme-level UTME drafts are verified; O'Level and dependent aggregate rules stay blocked", () => {
-  assert.equal((sql.match(/'fustech-[^']+-utme'[\\s\\S]*?1, 0, '2026-12-26'/g) ?? []).length, 10);
-  assert.equal((sql.match(/'fustech-[^']+-(?:olevel|aggregate)'[\\s\\S]*?0, 0, '2026-12-26'/g) ?? []).length, 20);
+  assert.equal((sql.match(/'fustech-[^']+-utme'[\s\S]*?1, 0, '2026-12-26'/g) ?? []).length, 10);
+  assert.equal((sql.match(/'fustech-[^']+-(?:olevel|aggregate)'[\s\S]*?0, 0, '2026-12-26'/g) ?? []).length, 20);
   assert.match(sql, /does not expose each programme''s exact five O''Level subjects/);
   assert.match(sql, /Dependent aggregate rules remain unverified/);
 });
