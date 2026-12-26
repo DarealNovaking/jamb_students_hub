@@ -333,3 +333,11 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - Added Shanahan to the research queue only. No migration rows were seeded and no rule was promoted to verified/published catalogue status.
 
 - **Validation:** Build check run #458 passed on the completed UTME score-independence correction commit. Install, typecheck, full test suite and production build all succeeded.
+
+ 
+### O'Level rule-model expansion — 26 December 2026
+
+- Added support for explicit optional-credit groups with a minimum selection count, alongside fixed required credits. The admin editor, shared validation, Worker API and candidate checker now use the same rule shape.
+- Added automated coverage for group validation and candidate evaluation, including minimum counts and exam-body combination restrictions.
+- This makes the model more expressive but does not justify guessing unspecified subject pools, pass-only conditions, or examination-body policies. Shanahan remains research-only pending IBASS and source completeness.
+- Await full CI on commit `31ba45e3318818465dc6f82480d67572c406ecae` (run #469 pending at the time of this entry).
