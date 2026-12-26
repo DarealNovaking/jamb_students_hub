@@ -52,3 +52,9 @@ test("Requirements Checker tells candidates when a minimum score is not stated",
   assert.match(checker, /Minimum UTME score:\s*<b>Not stated in this source\.<\/b>/);
   assert.match(checker, /does not confirm a score threshold/);
 });
+
+test("admin editor allows subject-only UTME rules without converting a blank score to zero", () => {
+  const editor = readFileSync(new URL("../src/components/ProgrammeDataEditor.tsx", import.meta.url), "utf8");
+  assert.match(editor, /form\.minScore\.trim\(\) \|\| form\.utmeSubjects\.trim\(\)/);
+  assert.match(editor, /\.\.\.\(form\.minScore\.trim\(\) \? \{ min_utme_score: Number\(form\.minScore\) \} : \{\}\)/);
+});
