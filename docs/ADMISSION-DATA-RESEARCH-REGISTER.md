@@ -740,3 +740,14 @@ The candidate-facing form always includes Use of English and asks candidates to 
 The official university undergraduate admissions landing page currently says undergraduate admission has not yet commenced for the current academic session and that screening announcements will be communicated only through the university website: https://www.fustech.edu.ng/admissions/undergraduate. The separate official applicant portal still exposes a 2026/2027 screening-guidelines page: https://admissions.fustech.edu.ng/applicant/guidelines. These official pages do not establish that the 2026/2027 portal rules are the current cycle's operative notice as of this check, and they do not establish 2027/2028 rules.
 
 **Decision:** retain the existing FUSTECH 2026/2027 records strictly as historical, unpublished research drafts. Do not promote them, refresh their cycle, or infer 2027/2028 thresholds/formulas from the applicant portal until the university's main admissions channel publishes a dated matching notice. The applicant portal's own 2026/2027 guideline details (185 minimum, one-sitting policy, 70/30 screening weights) remain source evidence for that prior cycle only.
+
+
+## 27. UTME rule validation: minimum score is independently optional — 26 December 2026
+
+A cross-migration audit parsed all UTME rule rows in the current FUSTECH, FUTMINNA, FUNAAB and FUOYE draft migrations and ran them through the production server validator. It found that all ten FUNAAB rows were rejected because their verified source-backed subject combinations do not include a published minimum UTME score. The institution's official 2026/2027 programme requirements support the listed subject combinations, but the draft rows intentionally do not invent a minimum score.
+
+**Data-model decision:** a verified UTME subject-combination rule does not require a minimum score to be present. The minimum score is a separate eligibility fact and is optional when the institution has not published one. The admin editor and server-side rule validator now support this distinction. If a score is supplied, it must still be an integer from 0 through 400.
+
+**Candidate-tool boundary:** the Requirements Checker can present and check the verified subject combination independently. The Admission Finder continues to exclude a programme from score-based matching when no numeric minimum score exists; it must not treat a missing threshold as zero or imply that the candidate meets an unknown score requirement.
+
+The new regression test covers all 43 current migration UTME rows (10 FUSTECH, 10 FUTMINNA, 10 FUNAAB and 13 FUOYE), confirms they remain unpublished, and asserts that FUNAAB's scoreless records stay scoreless. These are still previous-cycle records, not 2027/2028 live guidance.
