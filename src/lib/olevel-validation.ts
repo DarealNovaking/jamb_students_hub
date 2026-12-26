@@ -36,3 +36,58 @@ export function isValidOlevelRule(data: Record<string, unknown>): boolean {
   }
   return true;
 }
+
+
+export type OlevelCheckResult = {
+  supported: boolean;
+  passed: boolean;
+  missingRequired: string[];
+  missingGroups: { minimum: number; subjects: string[] }[];
+  sittingIssue: boolean;
+  bodyIssue: boolean;
+};
+
+/** Apply a validated O'Level rule to candidate-entered grades without saving them. */
+export function evaluateOlevelRule(
+  data: Record<string, unknown>,
+  grades: Record<string, string>,
+  sittings: 1 | 2,
+  bodyOne: string,
+  bodyTwo: string
+): OlevelCheckResult {
+  if (!isValidOlevelRule(data)) {
+    return { supported: false, passed: false, missingRequired: [], missingGroups: [], sittingIssue: false, bodyIssue: false };
+  }
+  const required = data.required_credits as string[];
+  const groups = data.optional_credit_groups as { subjects: string[]; minimum: number }[];
+  const allSubjects = [...required, ...groups.flatMap(group => group.subjects)];
+  const minimumGrade = String(data.minimum_grade);
+  const gradeRank: Record<string, number> = { A1: 1, B2: 2, B3: 3, C4: 4, C5: 5, C6: 6, D7: 7, E8: 8, F9: 9 };
+  const rank = gradeRank[minimumGrade];
+  const selected = allSubjects.map(subject => {
+    const options = [
+      { grade: grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined), body: bodyOne },
+      ...(sittings === 2 ? [{ grade: grades[`2|${subject}`], body: bodyTwo }] : [])
+    ].filter(item => typeof item.grade === "string" && Boolean(gradeRank[item.grade]) && gradeRank[item.grade] <= rank)
+      .sort((a, b) => gradeRank[a.grade as string] - gradeRank[b.grade as string]);
+    return { subject, passed: options.length > 0, body: options[0]?.body ?? "" };
+  });
+  const missingRequired = selected.filter(item => required.includes(item.subject) && !item.passed).map(item => item.subject);
+  const missingGroups = groups.filter(group =>
+    group.subjects.filter(subject => selected.some(item => item.subject === subject && item.passed)).length < group.minimum
+  );
+  const usedBodies = [...new Set(selected.filter(item => item.passed).map(item => item.body))];
+  const hasSittingOneGrades = allSubjects.some(subject => Boolean(grades[`1|${subject}`] ?? (sittings === 1 ? grades[subject] : undefined)));
+  const hasSittingTwoGrades = sittings === 2 && allSubjects.some(subject => Boolean(grades[`2|${subject}`]));
+  const bodyIssue = (hasSittingOneGrades && !bodyOne) || (hasSittingTwoGrades && !bodyTwo) ||
+    (sittings === 2 && data.allow_combined_bodies === false && bodyOne !== bodyTwo && usedBodies.length > 1);
+  const sittingIssue = sittings > Number(data.max_sittings);
+  return {
+    supported: true,
+    passed: !sittingIssue && !bodyIssue && missingRequired.length === 0 && missingGroups.length === 0,
+    missingRequired,
+    missingGroups,
+    sittingIssue,
+    bodyIssue
+  };
+}
