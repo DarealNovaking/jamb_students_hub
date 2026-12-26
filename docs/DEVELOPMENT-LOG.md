@@ -808,3 +808,10 @@ undefined
 
 - Added a migration-level regression test that parses all 13 FUOYE UTME rule rows and passes each through the production `isValidUtmeRule` validator. This protects the migration/schema alignment from regressing independently of the lower-level unit tests.
 - Exact-head CI is pending; no deployment or remote migration.
+
+
+### FUSTECH current-session source conflict — 26 December 2026
+
+- Cross-checked the official university undergraduate admissions landing page against its separate applicant screening portal.
+- The university landing page says admission has not yet commenced for the current academic session, while the applicant portal still exposes 2026/2027 screening guidelines. These pages do not establish a current 2027/2028 admission rule set.
+- Kept all FUSTECH 2026/2027 rows historical, unpublished drafts. No cycle refresh or publication based on the portal alone.
