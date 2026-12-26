@@ -4,19 +4,19 @@ import { readFileSync } from "node:fs";
 
 const sql = readFileSync(new URL("../migrations/0006_fuoye_utme_drafts.sql", import.meta.url), "utf8");
 
-test("FUOYE migration contains only the three fully explicit UTME combinations", () => {
-  assert.equal((sql.match(/\('fuoye-[^']+'\s*,\s*'fuoye'\s*,/g) ?? []).length, 3);
-  assert.equal((sql.match(/'fuoye-[^']+-utme'\s*,\s*'fuoye-[^']+'\s*,\s*'fuoye-2026-27-screening-portal'\s*,\s*'2026\/2027'\s*,\s*'utme'/g) ?? []).length, 3);
+test("FUOYE migration contains only programmes with explicit three-subject UTME core combinations", () => {
+  assert.equal((sql.match(/\('fuoye-[^']+'\s*,\s*'fuoye'\s*,/g) ?? []).length, 13);
+  assert.equal((sql.match(/'fuoye-[^']+-utme'\s*,\s*'fuoye-[^']+'\s*,\s*'fuoye-2026-27-requirements-pdf'\s*,\s*'2026\/2027'\s*,\s*'utme'/g) ?? []).length, 13);
 });
 
 test("all FUOYE draft rows remain unpublished and source-linked", () => {
-  assert.equal((sql.match(/,\s*'UTME'\s*,\s*1\s*,\s*0\)/g) ?? []).length, 3);
-  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 3);
+  assert.equal((sql.match(/,\s*'UTME'\s*,\s*1\s*,\s*0\)/g) ?? []).length, 13);
+  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 3);\n  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-26'\)/g) ?? []).length, 10);
   assert.match(sql, /portal is closed/);
 });
 
 test("the three programme cut-offs and core subject combinations are explicit", () => {
-  assert.equal((sql.match(/"min_utme_score":150/g) ?? []).length, 3);
+  assert.equal((sql.match(/"min_utme_score":150/g) ?? []).length, 13);
   assert.match(sql, /"required_subjects":\["Physics","Chemistry","Mathematics"\]/);
   assert.match(sql, /"required_subjects":\["Mathematics","Physics","Chemistry"\]/);
   assert.match(sql, /"required_subjects":\["Physics","Mathematics","Chemistry"\]/);
