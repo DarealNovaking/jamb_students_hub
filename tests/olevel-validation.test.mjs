@@ -100,3 +100,7 @@ test("admin editor round-trips optional O'Level credit groups", () => {
   assert.match(editor, /optional_credit_groups/);
   assert.match(editor, /minimum \| subject 1, subject 2/);
 });
+
+test("rejects required subject labels that normalize to an empty value", () => {
+  assert.equal(isValidOlevelRule({ ...base, required_credits: ["---", "Mathematics"] }), false);
+});
