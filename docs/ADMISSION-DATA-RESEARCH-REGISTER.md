@@ -706,3 +706,13 @@ The PDF is labelled as the 2026/2027 Undergraduate Admission Screening Requireme
 **Migration update:** the FUOYE draft migration now carries 13 programme records with explicit three-subject UTME core combinations and no UTME option group: the original Geophysics, Mathematics and Physics rows plus Medicine and Surgery, Doctor of Pharmacy, Nursing Science, Medical Laboratory Science, Computer Science, Biochemistry, Microbiology, Civil Engineering, Computer Engineering and Electrical and Electronics Engineering. Their 2026/2027 UTME rules are source-linked to the official PDF, verified as previous-cycle evidence, and remain unpublished.
 
 **What remains blocked:** the same PDF has programme-specific O'Level core/optional pools, but the exact option-count logic and sitting policy are not consistently explicit in the extracted evidence. The migration therefore does not invent an O'Level fifth-subject rule or sitting rule. No reproducible aggregate formula is stated in the located source, so no aggregate rules are added. These are not 2027/2028 rules.
+
+
+## 25. FUOYE 2026/2027 portal cross-check — O'Level and sitting details (26 December 2026)
+
+Official current-cycle portal: https://www.putme.fuoye.edu.ng/utme/index.php
+Official application guide: https://fuoye.edu.ng/wp-content/uploads/2026/02/FOUYE-Post-UTME-Admission-Screening-Registration-GUIDE.pdf
+
+The portal's 2026/2027 requirements table explicitly states that English Language and Mathematics are compulsory O'Level requirements for all programmes. It also exposes programme-specific O'Level core and optional subject pools. The application guide's academic-data workflow includes First Sitting details and Second Sitting details; the portal instructions separately describe selecting a first result or a second sitting. This is evidence that the 2026/2027 workflow accommodates up to two O'Level sittings.
+
+**Remaining limitation:** the table's optional O'Level subject pools do not always state the exact number of optional subjects required for each programme, and the portal's static output does not establish a scoring/aggregate formula. Therefore the current 13-programme migration remains UTME-only. Do not infer that every listed option is required, do not invent an option count, and do not add an O'Level or aggregate rule until the programme-specific selection logic is confirmed. The one/two-sitting evidence is 2026/2027 only and must be rechecked for 2027/2028.
