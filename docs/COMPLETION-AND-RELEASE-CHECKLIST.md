@@ -4,7 +4,7 @@ This is the single consolidated remaining-work register for JAMB Match Hub. It s
 
 ## Current truth
 
-- The application and all four candidate-facing sections are implemented on the private `development` branch.
+- The application and all four candidate-facing sections are implemented on the public `development` branch; repository visibility is intentional.
 - GitHub Actions run #191 passed dependency installation, TypeScript type-checking, automated tests and the production build on commit `e12b53cc508d672c164131e3ac50cfc3f8d97c28`.
 - D1 database `jamb-match-hub-db` exists, its initial schema is applied, and migration `0002_case_insensitive_catalogue_uniqueness.sql` was applied successfully on 2026-12-24.
 - The D1 catalogue intentionally remains empty. No unverified admission data has been inserted.
