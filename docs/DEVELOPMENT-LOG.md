@@ -837,3 +837,14 @@ undefined
 - No programme-level minimum UTME scores or reproducible aggregate formula were found, and no interactive course-specific IBASS result was captured. Recorded Shanahan as a discovery candidate only; no catalogue rows or migrations were added.
 
 - Final validation: GitHub Actions Build check run #458 passed on commit `efdf4c5e3c6d674da905b55018ad003b602a1bb2`. `npm install`, `npm run typecheck`, `npm test` (including the 43-row cross-migration audit and missing-score UI/editor regressions) and `npm run build` all passed.
+
+ 
+### O'Level choice-group rule support — 26 December 2026
+
+- Extended the O'Level rule model to support fixed required credits plus one or more explicit optional-credit groups with a stated minimum selection count. This covers patterns such as “English, Mathematics and Physics, plus any two from this named list” without pretending every listed option is compulsory.
+- Added shared `isValidOlevelRule` validation and `evaluateOlevelRule` candidate evaluation. Validation rejects empty/duplicate subjects, overlapping required/optional subjects, invalid choice counts, unsupported grade thresholds, invalid sitting limits, duplicate/empty exam bodies and missing combined-result policy.
+- Updated the admin editor to load, edit and save O'Level choice groups in the format `minimum | subject 1, subject 2`, one group per line. Updated the candidate Requirements Checker to collect grades for the required and optional subjects and enforce each group's minimum.
+- Worker-side admin validation now uses the same shared validator as the candidate UI, avoiding schema drift. Added unit and integration regression tests for valid groups, impossible counts, overlapping subjects, credit selection, insufficient options and mixed exam bodies where combining is prohibited.
+- Rechecked Shanahan University's official entry-requirements page. It carries a 2027/2028 admission banner and detailed course rows, but several descriptions remain too open-ended (for example, “any other 2 Science subjects”), some require a pass rather than a credit, and the page does not settle accepted examination bodies or combining results. The new group support does not make those incomplete cases publishable. No Shanahan rules were seeded.
+- Latest code head for this batch: `31ba45e3318818465dc6f82480d67572c406ecae`. GitHub Actions run #469 is pending; do not mark this batch green until install, typecheck, tests and build all complete.
+- No catalogue publication, remote D1 migration or deployment.
