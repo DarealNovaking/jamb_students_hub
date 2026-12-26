@@ -679,3 +679,11 @@ undefined
 - The repository is intentionally public by owner decision so the project can continue while the owner's GitHub Actions allowance is exhausted. Do not recommend changing visibility to private as a corrective action. Public visibility is an accepted project setting for now; avoid committing secrets or private candidate data.
 - No deployment, remote D1 migration, publication of draft catalogue records, or changes to `main` were made.
 - Next: continue current-cycle programme-level IBASS verification. The public JAMB eligibility checker is interactive; static retrieval exposes its input fields but not its result dataset. Record only exact results that can be observed and corroborated. Keep all previous-cycle starter drafts unpublished/provisional.
+
+
+## 2026-12-26 — JAMB subject-combination engine report reviewed
+
+- Reviewed JAMB Bulletin Vol. 4 No. 114 dated 14 December 2026. Its Education in the Media section reproduces a Punch report dated 6 December describing an enhanced JAMB 2027 UTME subject-combination engine that considers candidate institution/course choices and applicable requirements across first, second and third choices.
+- Evidence qualification: the bulletin reproduces press coverage; it is not a technical specification or direct public API announcement. No public integration contract was found. The live JAMB IBASS checker remains the directly observable official eligibility workflow.
+- Product decision: preserve an institution/course-aware, source-backed Subject Combination Checker. Do not claim integration with JAMB's engine or depend on an undocumented endpoint. Revisit only if JAMB publishes an official interface or detailed operational guidance.
+- Updated the README to reflect the owner's intentional public-repository decision; the repo visibility is not a blocker and must not be changed back to private as a supposed CI fix.
