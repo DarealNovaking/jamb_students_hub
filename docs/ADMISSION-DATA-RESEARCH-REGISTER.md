@@ -548,3 +548,12 @@ The indexed/static rendering of the live checker does not expose the dynamic ins
 - Prioritise the already researched starter institutions (FUSTECH, FUTMINNA, FUNAAB, FUOYE and FUTA) for a small, manageable course shortlist; do not expand the catalogue just to increase record counts.
 
 **Next action:** obtain actual live-checker outputs for a deliberately small set of high-demand programmes and capture the complete O'Level/UTME requirements. Do not create new rule rows from incomplete or search-snippet-only evidence.
+
+
+## 19. JAMB's reported 2027 UTME subject-combination engine — 26 December 2026
+
+JAMB Bulletin Vol. 4 No. 114, dated 14 December 2026, reproduces a press report headed “2027 UTME: JAMB Unveils Tool to Resolve Subject Combination Differences” (Punch, 6 December 2026). The report says JAMB has developed an enhanced subject-combination engine that considers candidates' selected institutions, proposed courses and applicable subject requirements, to identify combinations suitable for their first, second and third choices. Source: https://jamb.gov.ng/uploads/bulletins/0f2a1aca-79d0-4b7b-b4d3-f51b7044d951.pdf (Education in the Media, page 15).
+
+**Evidence qualification:** this is a JAMB-hosted bulletin reproducing a Punch report, not a technical specification or a direct product launch notice for the engine. It does not document a public API, integration mechanism, exact supported institution choices or the engine's final validation logic. The live JAMB IBASS eligibility checker remains the directly observable official workflow.
+
+**Product decision:** keep JAMB Match Hub's Subject Combination Checker institution/course-aware and independently source-backed. Do not claim integration with JAMB's new engine, scrape or depend on a private endpoint, or replace the checker with an unverified interpretation of the press report. Reassess only if JAMB publishes an official public interface or detailed operational guidance. The feature should continue to explain institution-specific variation and warn candidates to confirm their selected choices in JAMB's own official registration flow.
