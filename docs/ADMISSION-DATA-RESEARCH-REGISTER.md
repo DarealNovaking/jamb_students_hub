@@ -557,3 +557,27 @@ JAMB Bulletin Vol. 4 No. 114, dated 14 December 2026, reproduces a press report 
 **Evidence qualification:** this is a JAMB-hosted bulletin reproducing a Punch report, not a technical specification or a direct product launch notice for the engine. It does not document a public API, integration mechanism, exact supported institution choices or the engine's final validation logic. The live JAMB IBASS eligibility checker remains the directly observable official workflow.
 
 **Product decision:** keep JAMB Match Hub's Subject Combination Checker institution/course-aware and independently source-backed. Do not claim integration with JAMB's new engine, scrape or depend on a private endpoint, or replace the checker with an unverified interpretation of the press report. Reassess only if JAMB publishes an official public interface or detailed operational guidance. The feature should continue to explain institution-specific variation and warn candidates to confirm their selected choices in JAMB's own official registration flow.
+
+## 20. Official JAMB 2027 UTME notice added to Admission Updates — 26 December 2026
+
+### Primary source
+
+JAMB's official notice: https://www.jamb.gov.ng/uploads/news/4e9e0d7e-3c1c-48ad-8c50-36264d9670b0.pdf
+
+JAMB's official News page lists the 2027 UTME application-document notice on 4 December 2026: https://www.jamb.gov.ng/News
+
+### Verified details recorded
+
+- Admission cycle: 2027/2028.
+- General age threshold: candidate should be 16 by 30 September 2027. The notice separately describes an exceptional underage assessment/waiver process; do not flatten this into an absolute ban or imply that every underage candidate qualifies.
+- ePIN vending: 3 December 2026–15 January 2027.
+- UTME registration: 7 December 2026–17 January 2027.
+- Optional mock UTME: 20 February 2027.
+- UTME: 15–25 March 2027.
+- Notice publication date: 4 December 2026 (JAMB News listing); last checked: 26 December 2026.
+
+### Implementation
+
+Migration `0007_jamb_2027_utme_notice.sql` adds this as a published, current Admission Updates notice with a 17 January 2027 deadline. The public API automatically stops showing it after the deadline until it is rechecked and updated. A regression test checks the seed's cycle, dates, official JAMB source and published/current state.
+
+**Release boundary:** the migration is committed to `development` only. It has not been applied to remote D1 and the notice has not been deployed. Recheck JAMB's official page before any later deployment if the registration window is extended or amended.
