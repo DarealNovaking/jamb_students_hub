@@ -115,3 +115,20 @@ test("admin editor does not silently ignore optional groups without fixed requir
   assert.match(editor, /form\.olevelSubjects\.trim\(\) \|\| form\.olevelAlternativeGroups\.trim\(\)/);
   assert.match(editor, /Add at least one fixed required O'Level credit/);
 });
+
+test("all FUSTECH O'Level draft rules remain valid but unpublished under the expanded schema", () => {
+  const sql = readFileSync(new URL("../migrations/0003_fustech_provisional_drafts.sql", import.meta.url), "utf8");
+  const pattern = /\('([^']+-olevel)'\s*,\s*'[^']+'\s*,\s*'[^']+'\s*,\s*'[^']+'\s*,\s*'olevel'\s*,\s*'((?:[^']|'')*)'\s*,\s*([01])\s*,\s*([01])\s*,\s*'[^']+'\)/g;
+  const rows = [...sql.matchAll(pattern)].map(match => ({
+    id: match[1],
+    data: JSON.parse(match[2].replace(/''/g, "'")),
+    verified: Number(match[3]),
+    published: Number(match[4])
+  }));
+  assert.equal(rows.length, 10);
+  for (const row of rows) {
+    assert.equal(isValidOlevelRule(row.data), true, row.id);
+    assert.equal(row.verified, 0, row.id + " verification state");
+    assert.equal(row.published, 0, row.id + " publication state");
+  }
+});
