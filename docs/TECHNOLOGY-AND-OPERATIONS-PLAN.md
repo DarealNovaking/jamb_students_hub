@@ -13,7 +13,7 @@
 | Database | Cloudflare D1 | Shared institution, programme, requirements, formula, source and update records |
 | Admin gate | Cloudflare Access, path-scoped | Restricts only admin pages and admin API paths |
 | Admin API defence | Worker-side Access JWT signature, issuer, audience, expiry and email allowlist checks; same-origin checks for writes | Defence in depth; API remains closed if secrets are absent or invalid |
-| Source control | Private GitHub repository | Planning, migrations, code and change history |
+| Source control | Public GitHub repository by owner decision | Planning, migrations, code and change history; never commit secrets or private candidate data |
 | Build validation | GitHub Actions | Install, TypeScript check, tests and production build |
 | Public address | Cloudflare-issued `workers.dev` hostname | No purchased domain |
 
@@ -180,7 +180,7 @@ The owner has explicitly set total project spend to ₦0 / $0, now and in the fu
 - [x] React + TypeScript + Vite selected and implemented.
 - [x] Cloudflare Workers + Workers Static Assets selected and configured in the repository.
 - [x] Cloudflare D1 selected, created and initial schema applied.
-- [x] Private GitHub repository and development branch established.
+- [x] Public GitHub repository by owner decision and development branch established.
 - [x] Zero Trust onboarding completed; administrator email confirmed.
 - [ ] Worker deployed and actual hostname confirmed.
 - [ ] Path-scoped Access applications created for admin page and admin API only.
