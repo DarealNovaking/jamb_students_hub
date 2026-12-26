@@ -49,3 +49,7 @@ The project has a permanent **₦0/$0 spend limit**. Do not pay for a service, d
 ### Preserve source notes and caveats
 
 When creating or editing a programme, use the **Source notes / caveats** field to preserve contradictions, unclear wording, scope limits, and any reason a record must remain unpublished. Do not remove an existing caveat simply to make a form look complete. Recheck the official source before changing a sitting rule, subject alternative, formula or eligibility condition.
+
+## 2026-12-26 — Date-input maintenance note
+
+The admin notice editor and programme source editor use the browser's local calendar date for default date values. Do not replace `formatLocalDate()` with `new Date().toISOString().slice(0, 10)`: UTC conversion can display the previous calendar day for a user in Nigeria shortly after midnight. Dates saved to the database remain ISO calendar dates.
