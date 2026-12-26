@@ -47,7 +47,8 @@ function OlevelRuleCheck({ rule, grades, onGradesChange }: { rule: PublishedRequ
   const [checked, setChecked] = useState(false);
   const data = parseRule(rule.rule_data);
   const required = Array.isArray(data.required_credits) ? data.required_credits as string[] : [];
-  const groups = Array.isArray(data.optional_credit_groups) ? data.optional_credit_groups as { subjects: string[]; minimum: number }[] : [];
+  const rawGroups = Array.isArray(data.optional_credit_groups) ? data.optional_credit_groups : [];
+  const groups = rawGroups.filter(group => group && typeof group === "object" && !Array.isArray(group) && Array.isArray((group as { subjects?: unknown }).subjects)) as { subjects: string[]; minimum: number }[];
   const allSubjects = [...required, ...groups.flatMap(group => group.subjects)];
   const bodies = Array.isArray(data.accepted_exam_bodies) ? data.accepted_exam_bodies as string[] : [];
   const maxSittings = typeof data.max_sittings === "number" ? data.max_sittings : 0;
