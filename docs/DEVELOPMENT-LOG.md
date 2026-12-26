@@ -794,3 +794,11 @@ undefined
 - Clarified the data-model boundary: an optional pool does not mean every listed subject is required. The source does not consistently state the number of optional credits needed, so no guessed O'Level alternatives/count or aggregate rule was added.
 - Kept all 13 FUOYE UTME drafts cycle-labelled 2026/2027 and unpublished. These are historical research records, not current-cycle advice.
 - Exact-head Actions run #428 passed installation, typecheck, automated tests and production build before this documentation checkpoint. No application code, remote D1 data or deployment was changed in this pass.
+
+
+### 26 December 2026 — UTME validator/schema alignment
+
+- Found a mismatch between the candidate UI and server-side UTME rule validator: the candidate form supplies Use of English globally and asks for the remaining three UTME subjects, while the validator previously required English to be repeated inside every institution rule and counted four subject slots there.
+- Updated `isValidUtmeRule` so an institution rule may list either the three additional subjects or all four subjects; Use of English remains compulsory in the candidate input, and only three additional subject slots are available for required/alternative subjects.
+- Added regression coverage for three-subject rules without a duplicated English entry and rejection of four additional subjects. This makes the existing FUOYE 2026/2027 UTME-only draft schema compatible with the supported checker model without changing its source claims or publication status.
+- No admission data was published, and no remote D1 migration or deployment was performed. CI must pass on the exact resulting branch head before this change is treated as verified.
