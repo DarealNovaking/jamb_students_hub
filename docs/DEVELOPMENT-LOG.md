@@ -769,3 +769,12 @@ undefined
 - Added a fresh official FUOYE 2026/2027 minimum-score source review to the admission research register. The programme thresholds vary materially, so this table must not be flattened into a single institution-wide cut-off or reused as 2027/2028 data.
 - Reconfirmed that FUTMINNA and FUNAAB source pages found in this pass are previous-cycle or cycle-ambiguous; no current-cycle catalogue records were promoted.
 - Next: verify the new branch-head CI run, then continue checking source coverage and migration/test consistency. No remote D1 migration or deployment.
+
+
+### 26 December 2026 — FUOYE programme evidence expanded
+
+- Located and reviewed FUOYE's official university-hosted 2026/2027 admission requirements PDF, which contains programme-level cut-offs and UTME/O'Level core and option subject pools.
+- Expanded `migrations/0006_fuoye_utme_drafts.sql` from 3 to 13 programme-level UTME-only drafts. Added ten clear no-option three-subject combinations (including Medicine, Nursing, Medical Laboratory Science, Pharmacy, Computer Science and selected engineering/science programmes). All remain 2026/2027, source-linked, verified as historical evidence, and unpublished.
+- Deliberately did not add O'Level or aggregate rules: the PDF's optional O'Level subject pools do not by themselves settle option counts/sittings, and no reproducible aggregate formula was found.
+- Expanded the FUOYE migration test to assert 13 programme rows, source linkage, historical dates, selected programme thresholds and the absence of fabricated O'Level/aggregate rows.
+- CI must be checked on the latest branch head after these changes; no migration has been applied to remote D1 and no deployment has occurred.
