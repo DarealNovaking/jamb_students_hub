@@ -265,3 +265,11 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - FUOYE: three 2026/2027 UTME drafts remain historical/provisional.
 - Prime University: prospect only; its general 2027/2028 messaging and 2026-session application portal need a dated cycle clarification.
 - Batch 2 remains IN PROGRESS. No institution-specific 2027/2028 rule is approved for publication from this pass. No D1 data import or deployment.
+
+
+### Batch 2 checkpoint — 26 December 2026
+
+- **FUOYE:** added official 2026/2027 programme-level minimum-score evidence to the research register. Keep it historical; no 2027/2028 thresholds or aggregate formula inferred.
+- **FUSTECH:** retained the conservative verification gate (programme UTME drafts verified as previous-cycle source-backed; O'Level and dependent aggregate rules unverified and unpublished). Corrected a failing test assertion whose expected source-note wording did not match the migration text.
+- **FUTMINNA / FUNAAB:** source pages remain cycle-limited; no unsupported O'Level/aggregate records promoted.
+- **Release gate:** confirm CI on the latest `development` head. Do not apply remote D1 migrations or deploy during research.
