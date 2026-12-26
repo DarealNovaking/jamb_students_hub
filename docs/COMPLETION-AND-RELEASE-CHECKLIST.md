@@ -236,4 +236,4 @@ undefined
 - [x] Add a direct official JAMB IBASS eligibility-checker link to the selected-programme Requirements Checker view.
 - [x] Make clear that the candidate must repeat selections on JAMB's site and that no data is transferred from JAMB Match Hub.
 - [x] Add an automated regression test for the link and disclosure.
-- [ ] Confirm a full successful Actions run on the code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba` before treating the UX change as validated.
+- [x] Confirm GitHub Actions run #370 on code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba` passed install, typecheck, all tests and production build.
