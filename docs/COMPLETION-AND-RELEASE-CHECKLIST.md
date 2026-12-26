@@ -266,3 +266,6 @@ undefined
 - [x] Add automated tests for valid/invalid groups, credit selection, and combined-exam-body restrictions.
 - [ ] Confirm GitHub Actions run #469 succeeds on the exact development head.
 - [ ] Do not seed Shanahan O'Level rules until accepted exam bodies, combination policy and every course's exact subject/pool/pass requirements are source-confirmed.
+
+ 
+- [x] GitHub Actions run #478 passed for code commit `4070fe5b2e6f5ac117142b10038b8b0742576320` (install, typecheck, tests, build).
