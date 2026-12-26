@@ -301,3 +301,9 @@ JAMB IBASS is an internal official source used during admission-data research. I
 - Corrected the server-side rule validator to match the candidate form: Use of English is a globally enforced compulsory subject, while institution rules specify up to three additional subjects and/or alternative groups.
 - The validator now accepts rules with three additional programme subjects without duplicating English and rejects rules that require four additional subjects. This resolves a mismatch that would otherwise block the existing FUOYE draft rules from future admin verification.
 - Regression tests added. Await exact-head CI result; no catalogue records were published.
+
+
+### FUSTECH source conflict — 26 December 2026
+
+- Added a cross-check between the official university admissions landing page (which says current-session admission has not commenced) and the separate applicant portal (which still displays 2026/2027 guidelines).
+- Existing FUSTECH rules remain unpublished historical drafts. No 2027/2028 rules are inferred from a stale or cycle-ambiguous portal page.
