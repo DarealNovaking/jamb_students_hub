@@ -201,3 +201,21 @@ undefined
 - [ ] Obtain current IBASS results and complete programme-specific UTME/O'Level subject requirements before adding FUTA catalogue records.
 - [ ] Obtain a complete official aggregate formula and scoring mechanics before enabling any FUTA calculator.
 - [ ] Do not present the 2026/2027 screening exercise as open; the official notice's registration deadline was 31 July 2026.
+
+
+## Batch 2 — JAMB 2027/2028 cycle verification — 26 December 2026
+
+- [x] Confirm from JAMB's official 2027 UTME application notice that the 2027 UTME is for the 2027/2028 academic session.
+- [x] Record JAMB's official 2027 UTME registration and examination schedule.
+- [x] Record the 2027 UTME brochure/IBASS update policy: institution updates through IBASS, 31 October 2026 amendment/addition deadline, and published requirements become binding.
+- [x] Record JAMB's 16 November 2026 report that 50% of universities had not updated IBASS at that time and that the update window was extended to 27 November 2026; do not infer final completion after that dated snapshot.
+- [ ] Verify individual institution/programme entries in current 2027/2028 IBASS and cross-check the institution's official programme/admission material.
+- [ ] Keep 2026/2027 FUNAAB, FUOYE, FUTMINNA and other draft records unpublished/provisional; do not promote old-cycle rules to current-cycle status.
+- [ ] Record exact IBASS check date, campus, course, UTME subjects, O'Level requirements and source evidence for every candidate-facing programme.
+
+### CI runner follow-up — 26 December 2026
+
+- Latest inspected run #346 on commit babb32d28af7e26c221bac10c07d56adce3a5af5 completed as failure before workflow steps were reported; the job has no step list or downloadable logs.
+- [ ] Inspect the workflow YAML, trigger configuration, GitHub Actions environment and available runner/job metadata to determine why jobs fail before steps start.
+- [ ] Obtain a diagnostic workflow run with actual step output before treating the current migrations/tests as CI-validated.
+- Do not repeatedly rerun identical no-step failures, and do not describe them as code/test/build failures without logs.
