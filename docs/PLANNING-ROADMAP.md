@@ -22,7 +22,7 @@ JAMB Match Hub is fully separate from ÑØVÃ ACE JAMB. The WhatsApp channel int
 **Status: IN PROGRESS — pilot cross-check and launch dataset remain open.**
 
 Source hierarchy:
-- JAMB IBASS and JAMB official guidance for national/programme-level eligibility, UTME subjects and O'Level requirements.
+- JAMB IBASS and JAMB official guidance are internal research/reference sources for national/programme-level eligibility, UTME subjects and O'Level requirements. Candidates use JAMB Match Hub's own checkers; do not send them to IBASS as a substitute for our product.
 - Current institution-specific official notices, prospectuses, admissions portals and dated admissions-office clarifications for institutional requirements and aggregate formulas.
 - Secondary websites and social posts may help discover information but cannot be the sole source for a current rule or formula.
 
@@ -250,3 +250,8 @@ No Worker has been deployed. No candidate or admission records have been inserte
 - The repository is intentionally public by owner decision while the GitHub Actions allowance is exhausted. Keep this as the accepted operating choice; never place credentials, secrets or private candidate data in the public repository.
 - Batch 2 remains the active phase. The next blocking work is programme-level 2027/2028 IBASS verification and a small owner-reviewable catalogue, not deployment or bulk insertion of prior-cycle drafts.
 - Static search can confirm the official checker workflow and expose its form fields, but it cannot provide the dynamic programme-level result. No course-specific current-cycle rule is to be marked verified until the live result is actually observed and corroborated.
+
+
+### Candidate-facing verification boundary
+
+JAMB IBASS is an internal official source used during admission-data research. It is not a candidate-facing destination, and JAMB Match Hub does not claim an integration with JAMB. The Requirements Checker must perform its own supported UTME-subject and O'Level checks using verified records. Where evidence is incomplete or the data model cannot safely represent a rule, show a clear unavailable/not-verified state rather than redirecting candidates away or guessing.
