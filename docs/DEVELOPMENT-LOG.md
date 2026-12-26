@@ -687,3 +687,12 @@ undefined
 - Evidence qualification: the bulletin reproduces press coverage; it is not a technical specification or direct public API announcement. No public integration contract was found. The live JAMB IBASS checker remains the directly observable official eligibility workflow.
 - Product decision: preserve an institution/course-aware, source-backed Subject Combination Checker. Do not claim integration with JAMB's engine or depend on an undocumented endpoint. Revisit only if JAMB publishes an official interface or detailed operational guidance.
 - Updated the README to reflect the owner's intentional public-repository decision; the repo visibility is not a blocker and must not be changed back to private as a supposed CI fix.
+
+
+## 2026-12-26 — Official IBASS cross-check link added to Requirements Checker
+
+- Added a direct link from each selected programme's Requirements Checker view to JAMB's official live IBASS eligibility checker: https://eligibility.jamb.gov.ng/.
+- The guidance tells candidates to repeat their institution, programme and subject selections in JAMB's checker before finalising registration choices. It explicitly states that JAMB opens separately and no candidate selections are transferred from JAMB Match Hub.
+- Added `tests/ibass-guidance-link.test.mjs` to guard the official destination, accessible link wording and no-data-transfer disclosure.
+- This is a safe cross-check link, not an integration with JAMB's reported subject-combination engine and not a substitute for course-level source verification in the Hub catalogue.
+- Await GitHub Actions on the latest code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba`; require install, typecheck, all tests and production build to pass. No deployment or database migration was performed.
