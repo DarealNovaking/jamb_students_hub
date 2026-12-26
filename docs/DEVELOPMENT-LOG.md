@@ -760,3 +760,12 @@ undefined
 - Checked Prime University's official general requirements and December 2026 programme overview. Its current application portal still labels the session “2026 Session” with a 31 December deadline, so it remains a prospect only rather than a 2027/2028 seed.
 - Recorded all findings and decisions in the Admission Data Research Register. No current-cycle programme rule is approved for publication by this pass. No remote D1 migration, candidate data import or deployment was performed.
 - Full CI for the final Batch 2 correction commit is required before validation.
+
+
+### 26 December 2026 — Batch 2 follow-up: CI diagnosis and FUOYE evidence
+
+- Checked the latest Actions run against the exact `development` branch head. Run #414 failed in the FUSTECH migration test after 52/53 tests passed; typecheck passed and build was skipped because tests failed.
+- Root cause was a test-only wording mismatch: the migration source note says `Previous-cycle guidance only`, while the assertion expected `Provisional previous-cycle guidance only`. Corrected the assertion to match the source note's actual wording; no admission data was changed by this fix.
+- Added a fresh official FUOYE 2026/2027 minimum-score source review to the admission research register. The programme thresholds vary materially, so this table must not be flattened into a single institution-wide cut-off or reused as 2027/2028 data.
+- Reconfirmed that FUTMINNA and FUNAAB source pages found in this pass are previous-cycle or cycle-ambiguous; no current-cycle catalogue records were promoted.
+- Next: verify the new branch-head CI run, then continue checking source coverage and migration/test consistency. No remote D1 migration or deployment.
