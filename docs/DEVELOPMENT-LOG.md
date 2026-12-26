@@ -727,3 +727,12 @@ undefined
 - Rechecked FUSTECH's official undergraduate portal and admissions page. The screening portal currently says there is no active 2026/2027 session; the university page says admission has not yet commenced for the current academic session. The detailed screening notice located remains 2026/2027. Kept all FUSTECH formula/cut-off records historical/provisional and did not infer a 2027/2028 rule.
 - Updated the Build check workflow with branch-level concurrency and `cancel-in-progress: true`, so newer pushes supersede stale validation runs rather than keeping a queue of obsolete builds. This is an efficiency improvement; the current head still requires its own successful run.
 - JAMB 2027/2028 official registration and age guidance is now seeded in migration 0007 for the Admission Updates feed, pending controlled deployment only.
+
+
+## 2026-12-26 — CI green after JAMB notice/date fixes; public repo check
+
+- GitHub Actions run #392 passed the complete pipeline on commit `271acee15abbe7f38e3822633f38b2985e466678`: install, typecheck, all tests (including the corrected JAMB notice migration assertion) and production build.
+- Run #394 also passed the complete pipeline on commit `16f7f76422b8417b495145a644c9318aad1eff14`, including the branch-level concurrency workflow change. Latest documentation-only commits follow this validated code/workflow state; they do not alter application code.
+- Added branch-level concurrency to cancel stale branch validation runs when a newer commit arrives.
+- Searched the public repository for common private-key, GitHub-token and API-secret patterns; no matches were returned. This is a pattern-based check, not a guarantee that every possible secret is absent. Keep all real credentials in platform environment settings.
+- Verified migration 0007's INSERT against a SQLite table matching the `admission_updates` schema; it inserted one current, published 2027/2028 notice with the expected 17 January 2027 deadline. This was a local in-memory validation only; remote D1 remains untouched.
