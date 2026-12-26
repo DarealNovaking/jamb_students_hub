@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { isValidUtmeRule } from "../src/lib/utme-subjects.ts";
 
 const sql = readFileSync(new URL("../migrations/0006_fuoye_utme_drafts.sql", import.meta.url), "utf8");
 
@@ -35,4 +36,14 @@ test("FUOYE migration does not invent O'Level option counts or aggregate scoring
   assert.match(sql, /O'Level option-count logic/);
   assert.match(sql, /aggregate formula are not inferred/);
   assert.match(sql, /No official aggregate formula\/scoring mechanics are established/);
+});
+
+
+test("all FUOYE programme UTME drafts satisfy the supported three-subject rule schema", () => {
+  const rows = [...sql.matchAll(/\('fuoye-[^']+-utme','fuoye-[^']+','fuoye-2026-27-requirements-pdf','2026\/2027','utme',\s*'({[^']+})',1,0,'[^']+'\)/g)];
+  assert.equal(rows.length, 13);
+  for (const row of rows) {
+    const data = JSON.parse(row[1]);
+    assert.equal(isValidUtmeRule(data), true, row[0]);
+  }
 });
