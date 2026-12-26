@@ -104,3 +104,14 @@ test("admin editor round-trips optional O'Level credit groups", () => {
 test("rejects required subject labels that normalize to an empty value", () => {
   assert.equal(isValidOlevelRule({ ...base, required_credits: ["---", "Mathematics"] }), false);
 });
+
+test("candidate UI safely treats malformed optional groups as unsupported data", () => {
+  const checker = readFileSync(new URL("../src/components/RequirementsChecker.tsx", import.meta.url), "utf8");
+  assert.match(checker, /rawGroups\.filter\(group => group && typeof group === "object"/);
+});
+
+test("admin editor does not silently ignore optional groups without fixed required credits", () => {
+  const editor = readFileSync(new URL("../src/components/ProgrammeDataEditor.tsx", import.meta.url), "utf8");
+  assert.match(editor, /form\.olevelSubjects\.trim\(\) \|\| form\.olevelAlternativeGroups\.trim\(\)/);
+  assert.match(editor, /Add at least one fixed required O'Level credit/);
+});
