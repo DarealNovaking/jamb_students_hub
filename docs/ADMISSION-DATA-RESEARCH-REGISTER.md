@@ -503,3 +503,23 @@ The official extension notice confirms that the 2026/2027 screening exercise was
 **Important distinction:** the 180 score is the university-wide screening eligibility floor in this notice, not a programme-specific departmental admission cut-off or a guarantee of admission. The notice does not publish each programme's exact UTME subject combination, the remaining three course-specific O'Level subjects, or an aggregate formula/scoring method.
 
 **Decision:** FUTA is a relevant local research lead, but do not create course-level UTME/O'Level or aggregate rules from this notice alone. Do not encode the general five-credit baseline as if it supplied the missing course-specific subjects. Obtain current IBASS results and authoritative programme requirements, plus a complete official scoring method, before creating candidate-facing rules. The 2026/2027 screening deadline is historical; do not describe the exercise as open.
+
+
+## 17. JAMB 2027/2028 cycle and 2027 UTME brochure status — 26 December 2026
+
+### Official JAMB evidence reviewed
+
+- JAMB's 2027 UTME application notice states that the examination is for admission into the **2027/2028 academic session**: https://www.jamb.gov.ng/uploads/news/4e9e0d7e-3c1c-48ad-8c50-36264d9670b0.pdf
+- JAMB's 2027 UTME activity schedule lists ePIN sales from 3 December 2026 to 15 January 2027, UTME registration from 7 December 2026 to 17 January 2027, mock examination on 20 February 2027, and UTME from 15 to 25 March 2027: https://www.jamb.gov.ng/uploads/bulletins/6cdf0c79-08b9-4468-a12a-ea11929e75ad.pdf
+- JAMB's 2026 bi-annual report, in its record of the 2026 Policy Meeting, says institutions were to update programme requirements for the 2027 UTME brochure through IBASS; amendment/addition requests were due before 31 October 2026, and published requirements become binding. The same report says JAMB's Admissions Department had commenced collation of the 2027 UTME/DE brochure: https://www.jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62db.pdf
+- JAMB Bulletin dated 16 November 2026 reported that 50% of universities on record had not updated IBASS at that point. JAMB said it had left the update window open until 27 November 2026. This is a dated snapshot, not proof of the final completion rate after that date: https://www.jamb.gov.ng/uploads/bulletins/acda093c-80ff-4de6-b5d9-0eb7377325dd.pdf
+
+### Data and product decisions
+
+- Treat 2027/2028 as the target admission cycle for candidates registering for the 2027 UTME. Keep the candidate experience free of an admission-session selector as already decided; cycle remains internal data provenance and must be displayed where provisional or historical rules are shown.
+- Do not assume that every institution completed its 2027 brochure/IBASS update by 27 November. The last JAMB-wide completion figure located is the 16 November snapshot. Check the exact institution and programme in current IBASS and cross-check the institution's own current official material before drafting candidate-facing rules.
+- Do not roll 2026/2027 cut-offs, screening formulas, O'Level policies or programme offerings into 2027/2028 as though current. Where no complete 2027/2028 rule is published, the latest complete official prior-cycle rule may only be used as clearly labelled provisional guidance, with its exact source cycle and a reconfirmation warning.
+- JAMB's 2027 brochure policy makes published programme requirements binding; use the published IBASS programme rule as a core verification source, not an unofficial admission blog or an institution-wide general notice as a substitute for course-level evidence.
+- No new institution/programme records or migration were created from these JAMB-wide sources. They establish the target cycle and verification process, not institution-specific requirements or aggregate formulas.
+
+**Next research action:** perform course-specific 2027/2028 IBASS checks for a small shortlist of institutions/programmes and capture the exact result, date checked, programme identity/campus, UTME subjects and O'Level rules. If IBASS cannot be reliably inspected for a course, mark that course blocked rather than infer its requirements.
