@@ -130,8 +130,9 @@ export default function ProgrammeDataEditor() {
         const source = ruleSourceOverride(form.utmeSourceTitle, form.utmeSourceUrl, form.utmeSourcePublicationDate, form.utmeSourceType);
         rules.push({ rule_type: "utme", rule_data: { ...(form.minScore.trim() ? { min_utme_score: Number(form.minScore) } : {}), required_subjects, alternative_subject_groups, other_conditions: form.otherConditions.split(/\r?\n/).map(item => item.trim()).filter(Boolean) }, ...(source ? { source } : {}) });
       }
-      if (form.olevelSubjects.trim()) {
+      if (form.olevelSubjects.trim() || form.olevelAlternativeGroups.trim()) {
         const required_credits = split(form.olevelSubjects);
+        if (!required_credits.length) throw new Error("Add at least one fixed required O'Level credit before adding optional subject groups.");
         const optional_credit_groups = form.olevelAlternativeGroups.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
           const parts = line.split("|");
           const minimum = Number(parts[0]?.trim());
