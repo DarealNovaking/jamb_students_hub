@@ -255,3 +255,14 @@ undefined
 - [x] Searched the public repository for common private-key, GitHub-token and API-secret patterns; no matches were returned by the repository code searches.
 - [x] Keep credentials in Cloudflare/GitHub environment settings only; never commit secret values or candidate personal data.
 - [ ] Re-run a secret scan before any public release or major repository import.
+
+ 
+### O'Level optional-credit groups — engineering progress (26 December 2026)
+
+- [x] Add a structured optional-credit group schema with a minimum number of subjects to choose.
+- [x] Apply the same O'Level validation rules in the Worker admin API and candidate checker.
+- [x] Update the admin editor to load, save and edit optional-credit groups.
+- [x] Update candidate O'Level evaluation to enforce required credits and minimum choices from each group.
+- [x] Add automated tests for valid/invalid groups, credit selection, and combined-exam-body restrictions.
+- [ ] Confirm GitHub Actions run #469 succeeds on the exact development head.
+- [ ] Do not seed Shanahan O'Level rules until accepted exam bodies, combination policy and every course's exact subject/pool/pass requirements are source-confirmed.
