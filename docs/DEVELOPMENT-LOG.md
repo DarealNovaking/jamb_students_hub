@@ -712,3 +712,11 @@ undefined
 - Added a migration regression test. The seed is source-backed and has a deadline of 17 January 2027 so the existing public-feed query automatically hides it after the registration close unless an administrator rechecks and updates the notice.
 - Migration 0007 is committed to the development branch only. It has NOT been applied to remote D1 and has NOT been deployed.
 - The previous IBASS link code commit passed Actions run #370. The latest branch now includes additional date and migration changes; wait for the latest full workflow run before considering this batch validated.
+
+
+## 2026-12-26 — JAMB notice test assertion correction
+
+- The first CI run containing the new JAMB notice migration reached the test suite and exposed one test-only mismatch: the test expected the UTME end date in ISO format, while the candidate-facing summary correctly records the official date range as “15–25 March 2027”.
+- Updated the regression test to assert the actual human-readable date range. The migration content itself was correct; no source fact or candidate-facing date was changed.
+- Earlier typecheck failures occurred on intermediate commits that updated component imports before the shared local-date module was present in that commit snapshot. The later migration run confirmed typecheck passed with the helper present.
+- Await the newest full run for the current branch head before treating the batch as complete.
