@@ -141,7 +141,7 @@ export default function RequirementsChecker({ initialProgramme, onProgrammeChang
           {rule.rule_type === "utme" && <UtmeSubjectCheck rule={rule} chosen={subjects} onChosenChange={onSubjectsChange} />}
           {rule.rule_type === "olevel" && <OlevelRuleCheck rule={rule} grades={olevelGrades} onGradesChange={onOlevelGradesChange} />}
           {rule.rule_type === "utme" && <>
-            {typeof data.min_utme_score === "number" && <p>Minimum UTME score: <b>{data.min_utme_score}</b></p>}
+            {typeof data.min_utme_score === "number" ? <p>Minimum UTME score: <b>{data.min_utme_score}</b></p> : <p>Minimum UTME score: <b>Not stated in this source.</b> This subject-combination check does not confirm a score threshold.</p>}
             {Array.isArray(data.required_subjects) && <p>Required subjects: <b>{(data.required_subjects as string[]).join(", ")}</b></p>}
             {Array.isArray(data.alternative_subject_groups) && <p>Accepted alternatives: <b>{(data.alternative_subject_groups as (string[] | {subjects:string[];minimum?:number})[]).map(group => Array.isArray(group) ? group.join(" / ") : `Choose ${group.minimum ?? 1} from: ${group.subjects.join(", ")}`).join("; ")}</b></p>}
           </>}
