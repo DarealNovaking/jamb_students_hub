@@ -852,3 +852,5 @@ undefined
  
 - Final CI verification for the O'Level choice-group work: GitHub Actions Build check run #478 passed on exact code commit `4070fe5b2e6f5ac117142b10038b8b0742576320`. Dependency installation, TypeScript typecheck, full automated test suite and production build all completed successfully.
 - The final UI/editor guard commits are included in that tested SHA. Documentation-only follow-ups do not alter the tested application code.
+
+- Follow-up migration integrity check: all ten existing FUSTECH O'Level draft rows pass the expanded shared validator and remain explicitly unverified/unpublished. This is now enforced by a migration-level regression test. GitHub Actions Build check run #483 passed on exact code commit `0175fca8399706c38d2f4991e06ebe9d309255f7`: install, typecheck, full test suite and production build all succeeded.
