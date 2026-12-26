@@ -29,6 +29,18 @@ test("accepts three programme subjects because Use of English is enforced global
   }), true);
 });
 
+test("accepts a verified subject-combination rule when no minimum score is published", () => {
+  assert.equal(isValidUtmeRule({
+    required_subjects: ["Chemistry", "Biology", "Mathematics"],
+    alternative_subject_groups: []
+  }), true);
+});
+
+test("rejects an invalid minimum score when one is supplied", () => {
+  assert.equal(isValidUtmeRule({ min_utme_score: 401, required_subjects: ["Physics", "Chemistry", "Biology"] }), false);
+  assert.equal(isValidUtmeRule({ min_utme_score: "180", required_subjects: ["Physics", "Chemistry", "Biology"] }), false);
+});
+
 test("rejects a rule that requires four additional subjects beyond compulsory English", () => {
   assert.equal(isValidUtmeRule({
     min_utme_score: 180,
