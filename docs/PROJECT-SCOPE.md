@@ -40,6 +40,7 @@ One section with two independently usable functions:
 
 **UTME subject combination**
 - Check the four UTME subjects against JAMB guidance and institution/programme-specific requirements.
+- Link candidates to JAMB's official IBASS eligibility checker for an independent final cross-check; no candidate selections are transferred and no private JAMB integration is assumed.
 - Clearly distinguish general JAMB guidance from institution-confirmed rules.
 
 **O'Level results**
