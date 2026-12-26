@@ -20,7 +20,7 @@ test("all FUNAAB draft programme and rule records remain unpublished", () => {
 test("FUNAAB migration does not invent an O'Level rule or aggregate formula", () => {
   assert.doesNotMatch(sql, /'olevel'/);
   assert.doesNotMatch(sql, /'aggregate'/);
-  assert.match(sql, /O'Level sitting\/body details are not encoded here/);
+  assert.match(sql, /O'Level sitting\/body\s+details are not encoded here/);
   assert.match(sql, /No aggregate formula is confirmed by the current admission portal/);
 });
 
