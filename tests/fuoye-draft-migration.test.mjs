@@ -11,15 +11,22 @@ test("FUOYE migration contains only programmes with explicit three-subject UTME 
 
 test("all FUOYE draft rows remain unpublished and source-linked", () => {
   assert.equal((sql.match(/,\s*'UTME'\s*,\s*1\s*,\s*0\)/g) ?? []).length, 13);
-  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 3);\n  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-26'\)/g) ?? []).length, 10);
+  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-24'\)/g) ?? []).length, 3);
+  assert.equal((sql.match(/,\s*1\s*,\s*0\s*,\s*'2026-12-26'\)/g) ?? []).length, 10);
   assert.match(sql, /portal is closed/);
 });
 
-test("the three programme cut-offs and core subject combinations are explicit", () => {
-  assert.equal((sql.match(/"min_utme_score":150/g) ?? []).length, 13);
+test("programme cut-offs and core subject combinations are explicit", () => {
+  assert.equal((sql.match(/"min_utme_score":150/g) ?? []).length, 3);
   assert.match(sql, /"required_subjects":\["Physics","Chemistry","Mathematics"\]/);
   assert.match(sql, /"required_subjects":\["Mathematics","Physics","Chemistry"\]/);
   assert.match(sql, /"required_subjects":\["Physics","Mathematics","Chemistry"\]/);
+  assert.match(sql, /"min_utme_score":280/);
+  assert.match(sql, /"min_utme_score":240/);
+  assert.match(sql, /"min_utme_score":230/);
+  assert.match(sql, /"min_utme_score":200/);
+  assert.match(sql, /"min_utme_score":190/);
+  assert.match(sql, /FUOYE_2026_2027_UPASE_Admission_Requirements_A4_Bold\.pdf/);
 });
 
 test("FUOYE migration does not invent O'Level option counts or aggregate scoring", () => {
