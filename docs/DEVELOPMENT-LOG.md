@@ -670,3 +670,12 @@ undefined
 - Run #358 confirmed the earlier whitespace regex still did not account for SQL comment prefixes (`--`) on the wrapped second line. The two test failures remained limited to the same caveat assertions; typecheck passed and 45/47 tests passed.
 - Simplified the checks to assert the two required caveat fragments independently rather than assuming comment-line formatting: FUNAAB checks for both `O'Level sitting/body` and `details are not encoded here`; FUOYE checks for both `O'Level option-count logic` and `aggregate formula are not inferred`. Existing negative assertions against O'Level/aggregate rule rows remain.
 - Updated tests are committed at `3a38db75ffcaf6b138de46ddc7e2439ff2c7123c` and `418a8e8a8a6e98d7a626f56d7d153a1cb4418730`. Await the final Actions run on the current development head before reporting success.
+
+
+## 2026-12-26 — CI fully green on documented development head
+
+- Verified GitHub Actions Build check run #362 for commit `922ddecf2556f8d700a9bd758d4edb981f0e9f1a`: job completed successfully and every reported step passed — checkout, Node setup, `npm install`, `npm run typecheck`, `npm test`, and `npm run build`.
+- The final FUNAAB and FUOYE migration-test assertions now pass. The repeated failures in runs #352–#360 were stale SQL-comment text expectations; the final independent-fragment assertions resolved them without removing the negative checks against unsupported O'Level or aggregate rule rows.
+- The repository is intentionally public by owner decision so the project can continue while the owner's GitHub Actions allowance is exhausted. Do not recommend changing visibility to private as a corrective action. Public visibility is an accepted project setting for now; avoid committing secrets or private candidate data.
+- No deployment, remote D1 migration, publication of draft catalogue records, or changes to `main` were made.
+- Next: continue current-cycle programme-level IBASS verification. The public JAMB eligibility checker is interactive; static retrieval exposes its input fields but not its result dataset. Record only exact results that can be observed and corroborated. Keep all previous-cycle starter drafts unpublished/provisional.
