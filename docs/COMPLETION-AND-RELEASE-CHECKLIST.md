@@ -237,3 +237,12 @@ undefined
 - [x] Make clear that the candidate must repeat selections on JAMB's site and that no data is transferred from JAMB Match Hub.
 - [x] Add an automated regression test for the link and disclosure.
 - [x] Confirm GitHub Actions run #370 on code commit `38b58cc2f0b711eb8d22766a5579b2f8073538ba` passed install, typecheck, all tests and production build.
+
+### 2026-12-26 — Date handling and JAMB current-cycle notice
+
+- [x] Replace UTC-derived date-input defaults with browser-local calendar dates in both admin editors.
+- [x] Add unit tests for local date formatting.
+- [x] Add an official JAMB 2027 UTME / 2027/2028 admission-cycle notice seed with its source and registration deadline.
+- [x] Add regression tests for the notice migration.
+- [ ] Confirm the newest Actions run passes install, typecheck, all tests and production build.
+- [ ] Apply migration 0007 only as part of the planned controlled deployment after all release gates are met; do not run it against remote D1 now.
