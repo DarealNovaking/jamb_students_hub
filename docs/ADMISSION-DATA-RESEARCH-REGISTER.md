@@ -767,3 +767,16 @@ Examples of clearly stated UTME combinations include Physics/Chemistry/Biology f
 **Limitations:** the checked pages do not establish programme-specific minimum UTME scores or a reproducible aggregate formula. Several O'Level rules use flexible “any other” subjects, special pass conditions or alternative structures that the current O'Level checker cannot yet represent faithfully. No course-specific JAMB IBASS result has been captured in this research pass.
 
 **Decision:** add Shanahan University to the 2027/2028 research queue only. Do not seed programme rules or mark the institution's catalogue record verified until each chosen programme is cross-checked in current IBASS and the exact O'Level structure is mapped to supported checker logic. Do not invent minimum scores or aggregate calculations.
+
+ 
+## 29. Shanahan University — updated 2027/2028 source interpretation and O'Level model boundary
+
+Rechecked the official admissions page and the detailed entry-requirements page on 26 December 2026:
+- Admissions overview: https://shanahanuni.edu.ng/admissions-3/ — the current page banner states that admission for 2027/2028 begins with JAMB.
+- Programme entry requirements: https://shanahanuni.edu.ng/entry-requirements/ — page metadata dates the detailed table to 30 October 2026 and the current page itself carries the 2027/2028 banner.
+
+The page supplies course-level UTME combinations and O'Level requirements. Examples include fixed five-credit combinations for Medicine, Nursing, Radiography and Medical Laboratory Science. Other programmes use “any other 2 Science subjects”, “any other 2 subjects”, or require a pass in Chemistry alongside five credits. The phrase “any other 2 Science subjects” does not enumerate a closed accepted pool; the Chemistry pass condition is not a credit and is outside the current grade-check model. The source does not clearly settle accepted examination bodies or whether two different examination bodies may be combined.
+
+**Engineering response:** the O'Level schema now supports explicit choice groups (for example, three fixed credits plus a minimum of two credits from a named pool), but only when the source enumerates the pool and all other supported conditions. It does not support unspecified subject universes, pass-only subject conditions, or unstated exam-body/combination policies.
+
+**Decision:** Shanahan remains a research prospect, not catalogue data. Its explicit UTME combinations can be mapped for course-by-course IBASS cross-check, but no score thresholds or aggregate formula are published in the reviewed pages. Do not seed or publish any Shanahan programme until the course-specific IBASS result and all O'Level conditions are confirmed, including accepted exam bodies and sitting/combination policy.
