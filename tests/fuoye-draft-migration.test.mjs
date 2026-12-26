@@ -25,6 +25,6 @@ test("the three programme cut-offs and core subject combinations are explicit", 
 test("FUOYE migration does not invent O'Level option counts or aggregate scoring", () => {
   assert.doesNotMatch(sql, /'olevel'/);
   assert.doesNotMatch(sql, /'aggregate'/);
-  assert.match(sql, /O'Level option-count logic and the aggregate formula are not inferred/);
+  assert.match(sql, /O'Level option-count logic and the\\s+aggregate formula are not inferred/);
   assert.match(sql, /No official aggregate formula\/scoring mechanics are established/);
 });
