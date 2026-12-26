@@ -778,3 +778,10 @@ undefined
 - Deliberately did not add O'Level or aggregate rules: the PDF's optional O'Level subject pools do not by themselves settle option counts/sittings, and no reproducible aggregate formula was found.
 - Expanded the FUOYE migration test to assert 13 programme rows, source linkage, historical dates, selected programme thresholds and the absence of fabricated O'Level/aggregate rows.
 - CI must be checked on the latest branch head after these changes; no migration has been applied to remote D1 and no deployment has occurred.
+
+
+### 26 December 2026 — FUOYE portal cross-check
+
+- Cross-checked the official 2026/2027 FUOYE screening portal and application guide after expanding the programme-level UTME drafts.
+- Confirmed the portal states English Language and Mathematics are compulsory O'Level requirements across programmes; the candidate workflow exposes first- and second-sitting fields, supporting up to two sittings for that cycle.
+- Kept all FUOYE O'Level rules unencoded because programme-specific optional-subject counts remain unclear in the static source view. No aggregate formula was found. No current-cycle 2027/2028 claim was made.
