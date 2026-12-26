@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main, development]
 
+# Keep only the newest validation for a branch; avoid spending runner time on stale commits.
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
