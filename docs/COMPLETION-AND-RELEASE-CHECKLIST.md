@@ -63,7 +63,7 @@ This is the single consolidated remaining-work register for JAMB Match Hub. It s
 - [ ] Confirm privacy wording, no-admission-guarantee disclaimer, formula explanation, source links and WhatsApp gate disclosure.
 - [ ] Confirm no placeholder, test fixture or expired-cycle record appears as current candidate guidance.
 - [ ] Publish the final release notes and update README, roadmap and development log with the actual deployment URL and test evidence.
-- [ ] Keep the private repository and `development`/release history intact; merge to `main` only with explicit permission.
+- [x] Keep the intentionally public repository and `development`/release history intact; do not commit secrets or private candidate data. Merge to `main` only with explicit permission.
 - [ ] Hand over the admin URL, Access sign-in instructions, editing workflow and safe data-update rules.
 - [ ] After launch, no recurring owner maintenance is assumed. The site must fail closed when current verified data is absent; owner can return only when they choose to edit admin records.
 
