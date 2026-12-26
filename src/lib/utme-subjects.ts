@@ -20,8 +20,9 @@ export function includesCompulsoryEnglish(subjects: unknown): boolean {
  * rules may list either three additional subjects or all four UTME subjects.
  */
 export function isValidUtmeRule(data: Record<string, unknown>): boolean {
-  if (typeof data.min_utme_score !== "number" || !Number.isInteger(data.min_utme_score) ||
-      data.min_utme_score < 0 || data.min_utme_score > 400 ||
+  if ((data.min_utme_score !== undefined &&
+       (typeof data.min_utme_score !== "number" || !Number.isInteger(data.min_utme_score) ||
+        data.min_utme_score < 0 || data.min_utme_score > 400)) ||
       !Array.isArray(data.required_subjects) || data.required_subjects.length === 0 ||
       !data.required_subjects.every(subject => typeof subject === "string" && subject.trim().length > 0)) return false;
 
