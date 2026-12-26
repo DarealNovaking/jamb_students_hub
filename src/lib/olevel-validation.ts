@@ -9,6 +9,7 @@ export function isValidOlevelRule(data: Record<string, unknown>): boolean {
   const grade = typeof data.minimum_grade === "string" ? data.minimum_grade.toUpperCase() : "";
   if (!Array.isArray(required) || required.length === 0 ||
       !required.every(subject => typeof subject === "string" && subject.trim()) ||
+      required.some(subject => !normalize(subject as string)) ||
       new Set(required.map(subject => normalize(subject as string))).size !== required.length ||
       !Array.isArray(groups) ||
       !CREDIT_GRADES.has(grade) ||
